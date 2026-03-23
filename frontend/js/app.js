@@ -1227,6 +1227,9 @@ function _syncSelectionUI() {
 function clearFaceSelection() {
     state.selectedFaces.clear();
     stepViewer.clearAllGroupHighlights();
+    if (stepViewer.clearActiveFaceSelection) {
+        stepViewer.clearActiveFaceSelection();
+    }
     _syncSelectionUI();
 }
 

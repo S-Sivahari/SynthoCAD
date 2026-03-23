@@ -584,8 +584,10 @@ const stepViewer = (() => {
 
         if (isSelected) {
             if (_groupHighlightMeshes.has(faceId)) return; // already highlighted
-            // Save whatever material is currently on the mesh
-            const savedMat = mesh.material;
+            // Save the true base material. If this face is currently tooltip-selected,
+            // mesh.material is the temporary gold _selMat, while selectedOrigMat holds
+            // the real material we need to restore later.
+            const savedMat = (selectedMesh === mesh && selectedOrigMat) ? selectedOrigMat : mesh.material;
             _groupHighlightMeshes.set(faceId, { mesh, savedMat });
             mesh.material = _groupSelMat;
             // If this mesh is also the tooltip-selected one, update its saved origMat
