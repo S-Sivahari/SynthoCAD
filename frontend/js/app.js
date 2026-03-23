@@ -138,6 +138,7 @@ async function initApp() {
     syncEditDockVisibility();
     // Initialise the Three.js viewer (non-blocking — WASM loads in background)
     stepViewer.init();
+    stepViewer.setFaceSelectionEnabled(false);
     // Register face-click callback so 3D viewer clicks feed into group selection
     stepViewer.setFaceClickCallback((faceId) => {
         if (state.groupMode) _toggleFaceSelection(faceId);
@@ -211,6 +212,13 @@ function syncEditDockVisibility() {
 }
 
 function setupEventListeners() {
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.groupMode) {
+            e.preventDefault();
+            exitGroupMode({ clearSelection: true, notify: true });
+        }
+    });
+
     // Smart action button - will be updated dynamically by updateSmartActionButton()
     updateSmartActionButton();
 
@@ -438,6 +446,10 @@ function setupFileUpload() {
 // Tab Management
 // ========================================
 function switchTab(tabName) {
+    if (tabName !== 'viewer3d' && state.groupMode) {
+        exitGroupMode({ clearSelection: true, notify: false });
+    }
+
     document.querySelectorAll('.tab').forEach(tab => {
         tab.classList.toggle('active', tab.dataset.tab === tabName);
     });
@@ -993,25 +1005,62 @@ function renderNamedPointsList() {
 
 /** Toggle group-selection mode on/off. */
 function toggleGroupMode() {
-    state.groupMode = !state.groupMode;
+    if (state.groupMode) {
+        exitGroupMode({ clearSelection: true, notify: false });
+        return;
+    }
+
+    state.groupMode = true;
+    stepViewer.setFaceSelectionEnabled(true);
     const btn = DOM.groupModeBtn();
     const bar = DOM.groupModeBar();
 
-    if (state.groupMode) {
-        switchTab('viewer3d');
-        setSidepanelView('params');
+    switchTab('viewer3d');
+    setSidepanelView('params');
+    if (btn) {
         btn.textContent = '✓ Done';
         btn.classList.add('active');
+    }
+    if (bar) {
         bar.classList.remove('hidden');
-        showToast('Selection mode ON — click a face card to select it', 'info');
-    } else {
+    }
+    showToast('Selection mode ON — click a face card to select it', 'info');
+
+    _applyGroupModeToForm();
+}
+
+function exitGroupMode(options = {}) {
+    const { clearSelection = true, notify = false } = options;
+    state.groupMode = false;
+    stepViewer.setFaceSelectionEnabled(false);
+
+    const btn = DOM.groupModeBtn();
+    const bar = DOM.groupModeBar();
+    if (btn) {
         btn.textContent = '⊕ Select';
         btn.classList.remove('active');
+    }
+    if (bar) {
         bar.classList.add('hidden');
+    }
+
+    if (clearSelection) {
         clearFaceSelection();
     }
 
+    if (stepViewer.clearActiveFaceSelection) {
+        stepViewer.clearActiveFaceSelection();
+    }
+
     _applyGroupModeToForm();
+    if (notify) {
+        showToast('Selection mode OFF', 'info');
+    }
+}
+
+function _isSelectableFace(faceId) {
+    if (!faceId) return false;
+    return !!document.querySelector(`.ocp-card[data-face-id="${faceId}"]`);
 }
 
 function openGroupSelectionWorkflow() {
@@ -1046,6 +1095,10 @@ function handleFaceCardClick(event, faceId) {
 }
 
 function _toggleFaceSelection(faceId) {
+    if (!_isSelectableFace(faceId)) {
+        return;
+    }
+
     if (state.selectedFaces.has(faceId)) {
         state.selectedFaces.delete(faceId);
     } else {
@@ -1800,7 +1853,6 @@ async function loadTemplateIntoViewer(templateData) {
         updateSmartActionButton();
         renderEditTemplateGrid();
 
-        showToast(`Template "${name}" loaded successfully`, 'success');
     } finally {
         hideLoading();
     }

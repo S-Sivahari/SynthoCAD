@@ -26,9 +26,9 @@
     --font-mono: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', 'Consolas', monospace;
 
     --header-height: 72px;
-    --sidebar-width: 32%;
-    --center-width: 68%;
-    --ui-scale: 0.9;
+    --sidebar-width: 25%;
+    --center-width: 75%;
+    --ui-scale: 1;
 }
 
 html,
@@ -511,7 +511,8 @@ input:focus-visible {
 }
 
 .viewer3d-main {
-    flex: 1;
+    flex: 0 0 66.6667%;
+    width: 66.6667%;
     min-width: 0;
     min-height: 0;
     display: flex;
@@ -524,12 +525,13 @@ input:focus-visible {
 }
 
 .viewer-params-column {
-    width: 360px;
-    max-width: 38%;
-    min-width: 300px;
+    width: 33.3333%;
+    max-width: 33.3333%;
+    min-width: 0;
     border-left: 1px solid var(--border-gray);
     background: #f8fafc;
     color: #1f2937;
+    font-size: 15px;
     display: flex;
     flex-direction: column;
     min-height: 0;
@@ -542,11 +544,42 @@ input:focus-visible {
 }
 
 .viewer-params-column .section-label {
+    font-size: 12px;
     color: #4b5563;
 }
 
 .viewer-params-column .right-params-body {
     background: #f8fafc;
+}
+
+.viewer-params-column .params-placeholder,
+.viewer-params-column .feature-summary,
+.viewer-params-column .param-name,
+.viewer-params-column .param-value-ro,
+.viewer-params-column .param-input,
+.viewer-params-column .ocp-row,
+.viewer-params-column .ocp-input,
+.viewer-params-column .ocp-input-small,
+.viewer-params-column .group-card-name,
+.viewer-params-column .named-point-name,
+.viewer-params-column .named-point-coords,
+.viewer-params-column .named-points-empty {
+    font-size: 13px;
+}
+
+.viewer-params-column .param-type,
+.viewer-params-column .ocp-summary,
+.viewer-params-column .ocp-static,
+.viewer-params-column .groups-empty-msg,
+.viewer-params-column .named-points-hint,
+.viewer-params-column .group-face-chip,
+.viewer-params-column .group-face-badge,
+.viewer-params-column .group-mode-btn,
+.viewer-params-column .group-sel-clear,
+.viewer-params-column .group-name-input,
+.viewer-params-column .group-create-btn,
+.viewer-params-column .group-sel-exit {
+    font-size: 12px;
 }
 
 @media (max-width: 1200px) {
@@ -2489,6 +2522,12 @@ input:focus-visible {
     align-items: center;
     justify-content: space-between;
 }
+
+.group-sel-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
 .group-sel-info {
     font-size: 11px;
     color: #34d399;
@@ -2509,6 +2548,21 @@ input:focus-visible {
     transition: background 0.15s;
 }
 .group-sel-clear:hover { background: rgba(248,113,113,0.18); }
+
+.group-sel-exit {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(100,116,139,0.35);
+    background: rgba(100,116,139,0.08);
+    color: #475569;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.group-sel-exit:hover {
+    background: rgba(100,116,139,0.18);
+}
 
 .group-create-row {
     display: flex;

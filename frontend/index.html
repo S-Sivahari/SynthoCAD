@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SynthoCAD</title>
-    <link rel="stylesheet" href="css/style.css?v=28">
+    <link rel="stylesheet" href="css/style.css?v=29">
 
     <!-- Three.js r128 + OrbitControls via CDN (r128 is the last version with stable global THREE.OrbitControls) -->
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
@@ -191,7 +191,10 @@
                                             <span class="group-sel-info">
                                                 <span id="group-sel-count">0</span> face(s) selected
                                             </span>
-                                            <button class="group-sel-clear" onclick="clearFaceSelection()" title="Clear selection">✕ Clear</button>
+                                            <div class="group-sel-actions">
+                                                <button class="group-sel-clear" onclick="clearFaceSelection()" title="Clear selection">✕ Clear</button>
+                                                <button class="group-sel-exit" onclick="exitGroupMode()" title="Exit selection mode">Exit</button>
+                                            </div>
                                         </div>
                                         <div class="group-create-row">
                                             <input id="group-name-input" class="group-name-input" type="text"
@@ -345,9 +348,9 @@
 
     </div><!-- /.app -->
 
-    <script src="js/api.js?v=28"></script>
-    <script src="js/step-viewer.js?v=28"></script>
-    <script src="js/app.js?v=28"></script>
+    <script src="js/api.js?v=29"></script>
+    <script src="js/step-viewer.js?v=29"></script>
+    <script src="js/app.js?v=29"></script>
 </body>
 
 </html>

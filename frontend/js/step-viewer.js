@@ -30,6 +30,7 @@ const stepViewer = (() => {
     let _groupHighlightMeshes = new Map();
     // External callback fired whenever a face is clicked: fn(faceId)
     let _faceClickCb = null;
+    let _faceSelectionEnabled = true;
 
     // ── Point Pick State ─────────────────────────────────────────────────────
     let _pointPickMode = false;
@@ -514,6 +515,12 @@ const stepViewer = (() => {
             return;  // do not perform face selection
         }
 
+        if (!_faceSelectionEnabled) {
+            _deselectFace();
+            _hideFaceTooltip();
+            return;
+        }
+
         if (hits.length === 0) {
             _deselectFace();
             _hideFaceTooltip();
@@ -607,6 +614,14 @@ const stepViewer = (() => {
         _faceClickCb = fn;
     }
 
+    function setFaceSelectionEnabled(enabled) {
+        _faceSelectionEnabled = !!enabled;
+        if (!_faceSelectionEnabled) {
+            _deselectFace();
+            _hideFaceTooltip();
+        }
+    }
+
     // ── Point pick public API ─────────────────────────────────────────────────
 
     /** Enable / disable point-pick mode. While active, clicks capture surface coords. */
@@ -652,6 +667,11 @@ const stepViewer = (() => {
         selectedMesh.material = selectedOrigMat;
         selectedMesh = null;
         selectedOrigMat = null;
+    }
+
+    function clearActiveFaceSelection() {
+        _deselectFace();
+        _hideFaceTooltip();
     }
 
     // ── Point marker helpers ──────────────────────────────────────────────────
@@ -903,7 +923,7 @@ const stepViewer = (() => {
     return {
         init, loadStepFile, loadStepUrl, resetView, toggleWireframe, dispose, setFaceFeatures,
         // Group-selection integration
-        setFaceClickCallback, setGroupFaceSelected, clearAllGroupHighlights,
+        setFaceClickCallback, setFaceSelectionEnabled, setGroupFaceSelected, clearAllGroupHighlights, clearActiveFaceSelection,
         // Point-pick integration
         enablePointPick, setPointPickCallback,
         addNamedPointMarker, removeNamedPointMarker, clearAllPointMarkers,
