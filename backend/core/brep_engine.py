@@ -259,7 +259,7 @@ class BRepEngineError(Exception):
     pass
 
 class BRepEngine:
-    def __init__(self, timeout: int = 45):
+    def __init__(self, timeout: int = 120):
         self.timeout = timeout
         config.STEP_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
         self.per_step_export = bool(getattr(config, 'BREP_PER_STEP_EXPORT', False))

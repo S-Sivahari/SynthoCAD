@@ -12,9 +12,12 @@ const stepViewer = (() => {
     let controls = null;
     let animFrameId = null;
     let currentMeshes = [];
+    let gridHelper = null;
     let isWireframe = false;
     let occtReady = false;
     let occtInstance = null;
+
+    const GRID_STEP = 5;
 
     // ── Face Selection State ─────────────────────────────────────────────────
     let raycaster = null;
@@ -66,9 +69,9 @@ const stepViewer = (() => {
         scene = new THREE.Scene();
         scene.background = new THREE.Color(0x1a1a1a);
 
-        // Grid helper (subtle)
-        const grid = new THREE.GridHelper(200, 40, 0x2a2a2a, 0x2a2a2a);
-        scene.add(grid);
+        // Large grid + camera-follow gives an "infinite" ground-plane effect.
+        gridHelper = new THREE.GridHelper(2000, 400, 0x2a2a2a, 0x2a2a2a);
+        scene.add(gridHelper);
 
         // Lighting
         const ambient = new THREE.AmbientLight(0xffffff, 0.45);
@@ -213,7 +216,16 @@ const stepViewer = (() => {
     function _renderLoop() {
         animFrameId = requestAnimationFrame(_renderLoop);
         if (controls) controls.update();
+        _updateInfiniteGrid();
         if (renderer && scene && camera) renderer.render(scene, camera);
+    }
+
+    function _updateInfiniteGrid() {
+        if (!gridHelper || !camera) return;
+
+        // Snap to grid spacing to avoid shimmering while panning/orbiting.
+        gridHelper.position.x = Math.round(camera.position.x / GRID_STEP) * GRID_STEP;
+        gridHelper.position.z = Math.round(camera.position.z / GRID_STEP) * GRID_STEP;
     }
 
     function _resize() {
