@@ -161,14 +161,27 @@ async function initApp() {
     }
 
     const toolkitSection = document.querySelector('.template-toolkit-section');
+    const templateTree = document.getElementById('template-tree');
     const templateGrid = document.getElementById('template-grid');
-    if (toolkitSection && templateGrid) {
-        toolkitSection.addEventListener('wheel', (event) => {
-            const inScrollable = event.target.closest('#template-tree, #template-grid');
-            if (inScrollable) return;
-            event.preventDefault();
-            templateGrid.scrollTop += event.deltaY;
-        }, { passive: false });
+    const handleTemplateWheel = (event) => {
+        if (!templateTree || !templateGrid) return;
+
+        const fromTree = event.currentTarget === templateTree || !!event.target.closest('#template-tree');
+        const scrollTarget = fromTree ? templateTree : templateGrid;
+        const canScroll = scrollTarget.scrollHeight > scrollTarget.clientHeight;
+        if (!canScroll) return;
+
+        event.preventDefault();
+        if (event.currentTarget === templateTree || event.currentTarget === templateGrid) {
+            event.stopPropagation();
+        }
+        scrollTarget.scrollTop += event.deltaY;
+    };
+
+    if (toolkitSection && templateGrid && templateTree) {
+        toolkitSection.addEventListener('wheel', handleTemplateWheel, { passive: false });
+        templateTree.addEventListener('wheel', handleTemplateWheel, { passive: false });
+        templateGrid.addEventListener('wheel', handleTemplateWheel, { passive: false });
     }
 }
 

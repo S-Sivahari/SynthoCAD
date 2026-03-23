@@ -166,6 +166,8 @@ input:focus-visible {
 }
 
 .sidepanel-section {
+    display: flex;
+    flex-direction: column;
     flex: 1;
     min-height: 0;
     overflow: hidden;
@@ -1036,24 +1038,35 @@ input:focus-visible {
 .unified-top-section {
     padding: 12px 16px 8px;
     border-bottom: 1px solid var(--border-gray);
+    flex-shrink: 0;
 }
 
 .prompt-upload-row {
     display: flex;
     gap: 12px;
-    align-items: flex-start;
+    align-items: stretch;
 }
 
 .prompt-wrapper {
-    flex: 1;
+    flex: 0 0 60%;
+    max-width: 60%;
     min-width: 0;
+    display: flex;
 }
 
 .upload-controls {
     display: flex;
     flex-direction: column;
+    justify-content: flex-start;
     gap: 8px;
-    min-width: 190px;
+    flex: 0 0 40%;
+    max-width: 40%;
+    min-width: 0;
+}
+
+.prompt-wrapper .prompt-textarea,
+.upload-controls {
+    min-height: 112px;
 }
 
 .upload-controls.drag-over {
@@ -1072,14 +1085,24 @@ input:focus-visible {
 .upload-controls .preview-btn,
 .upload-controls .view3d-btn {
     width: 100%;
-    padding: 9px 12px;
+    padding: 8px 12px;
     font-size: 12px;
     white-space: nowrap;
+}
+
+.upload-step-btn {
+    min-height: 36px;
 }
 
 @media (max-width: 900px) {
     .prompt-upload-row {
         flex-direction: column;
+    }
+
+    .prompt-wrapper,
+    .upload-controls {
+        flex: 1 1 auto;
+        max-width: none;
     }
 
     .upload-controls {
@@ -1246,16 +1269,18 @@ input:focus-visible {
 
 .template-tree {
     width: 30%;
+    min-height: 0;
     border-right: 1px solid var(--border-gray);
     overflow-y: auto;
     padding: 8px 0;
     overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: #9aa4b2 #e8edf3;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
 .template-grid {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
     padding: 10px;
     display: grid;
@@ -1263,32 +1288,15 @@ input:focus-visible {
     gap: 12px;
     align-content: start;
     overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: #9aa4b2 #e8edf3;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
 .template-tree::-webkit-scrollbar,
 .template-grid::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-    display: block;
-}
-
-.template-tree::-webkit-scrollbar-track,
-.template-grid::-webkit-scrollbar-track {
-    background: #e8edf3;
-    border-radius: 8px;
-}
-
-.template-tree::-webkit-scrollbar-thumb,
-.template-grid::-webkit-scrollbar-thumb {
-    background: #9aa4b2;
-    border-radius: 8px;
-}
-
-.template-tree::-webkit-scrollbar-thumb:hover,
-.template-grid::-webkit-scrollbar-thumb:hover {
-    background: #7f8b9a;
+    width: 0;
+    height: 0;
+    display: none;
 }
 
 .template-empty {
