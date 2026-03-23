@@ -54,6 +54,9 @@ const GROUP_COLORS = [
     '#a78bfa', '#facc15', '#22d3ee', '#f87171',
 ];
 
+let _autoPreviewInFlight = false;
+let _lastAutoPreviewKey = '';
+
 // ========================================
 // DOM References
 // ========================================
@@ -150,6 +153,15 @@ async function initApp() {
         _onPointPicked(xyz);
     });
 
+    setViewerPresetBarVisible(false);
+    window.addEventListener('stepviewer:model-loaded', () => {
+        setViewerPresetBarVisible(true);
+        ensurePreviewRendered({ switchToPreviewTab: false });
+    });
+    window.addEventListener('stepviewer:model-cleared', () => {
+        setViewerPresetBarVisible(false);
+    });
+
     // Make 3D viewer a drop zone for template cards
     const step3dContainer = document.getElementById('step3d-container');
     const editDock = DOM.editDock();
@@ -185,6 +197,27 @@ async function initApp() {
         templateTree.addEventListener('wheel', handleTemplateWheel, { passive: false });
         templateGrid.addEventListener('wheel', handleTemplateWheel, { passive: false });
     }
+
+    setupViewerPresetBar();
+}
+
+function setViewerPresetBarVisible(visible) {
+    const bar = document.getElementById('step3d-viewbar');
+    if (!bar) return;
+    bar.classList.toggle('hidden', !visible);
+}
+
+function setupViewerPresetBar() {
+    const viewBar = document.getElementById('step3d-viewbar');
+    if (!viewBar) return;
+
+    viewBar.addEventListener('click', (event) => {
+        const btn = event.target.closest('.step3d-view-btn');
+        if (!btn) return;
+        const view = btn.dataset.view;
+        if (!view) return;
+        stepViewer.setPresetView(view);
+    });
 }
 
 function setSidepanelView(tab = 'workflow') {
@@ -369,6 +402,7 @@ function setupEventListeners() {
             addToHistory(state.previewFile);
             await loadParameters();
             if (state.ocpFeatures) stepViewer.setFaceFeatures(state.ocpFeatures);
+            await ensurePreviewRendered({ switchToPreviewTab: false });
         });
     }
 
@@ -1227,6 +1261,12 @@ function _syncSelectionUI() {
 function clearFaceSelection() {
     state.selectedFaces.clear();
     stepViewer.clearAllGroupHighlights();
+    document.querySelectorAll('.ocp-card[data-face-id].group-preview-face').forEach(card => {
+        card.classList.remove('group-preview-face');
+    });
+    document.querySelectorAll('.group-card.active-preview').forEach(card => {
+        card.classList.remove('active-preview');
+    });
     if (stepViewer.clearActiveFaceSelection) {
         stepViewer.clearActiveFaceSelection();
     }
@@ -1291,6 +1331,13 @@ function removeFaceFromGroup(groupName, faceId) {
 /** Delete an entire group. */
 function deleteGroup(groupName) {
     delete state.faceGroups[groupName];
+    stepViewer.clearAllGroupHighlights();
+    document.querySelectorAll('.ocp-card[data-face-id].group-preview-face').forEach(card => {
+        card.classList.remove('group-preview-face');
+    });
+    document.querySelectorAll('.group-card.active-preview').forEach(card => {
+        card.classList.remove('active-preview');
+    });
     renderGroupsPanel();
     showToast(`Group "${groupName}" deleted`, 'info');
 }
@@ -1302,6 +1349,35 @@ function toggleGroupExpand(groupName) {
     if (!facesEl) return;
     facesEl.classList.toggle('hidden');
     if (btnEl) btnEl.classList.toggle('rotated');
+}
+
+function highlightNamedGroup(groupName) {
+    const group = state.faceGroups[groupName];
+    if (!group) return;
+
+    // Reset previous preview highlight from viewer + face cards.
+    stepViewer.clearAllGroupHighlights();
+    document.querySelectorAll('.ocp-card[data-face-id].group-preview-face').forEach(card => {
+        card.classList.remove('group-preview-face');
+    });
+
+    group.faces.forEach((faceId) => {
+        stepViewer.setGroupFaceSelected(faceId, true);
+        const card = document.querySelector(`.ocp-card[data-face-id="${faceId}"]`);
+        if (card) card.classList.add('group-preview-face');
+    });
+
+    if (group.faces.length > 0) {
+        _focusRecognizedShapeFace(group.faces[0]);
+    }
+
+    document.querySelectorAll('.group-card.active-preview').forEach(card => {
+        card.classList.remove('active-preview');
+    });
+    const activeCard = document.querySelector(`.group-card[data-group-name="${groupName}"]`);
+    if (activeCard) activeCard.classList.add('active-preview');
+
+    showToast(`Highlighted group "${groupName}"`, 'info');
 }
 
 /** Re-render the groups list panel. */
@@ -1331,10 +1407,10 @@ function renderGroupsPanel() {
         `).join('');
 
         return `
-            <div class="group-card" style="--group-color:${color}; border-color:${color}33; background:${color}08;">
+            <div class="group-card" data-group-name="${name}" style="--group-color:${color}; border-color:${color}33; background:${color}08;">
                 <div class="group-card-header" onclick="toggleGroupExpand('${name}')">
                     <span class="group-color-dot"></span>
-                    <span class="group-card-name">${name}</span>
+                    <button class="group-card-name" onclick="event.stopPropagation();highlightNamedGroup('${name}')" title="Highlight this group's faces">${name}</button>
                     <span class="group-face-badge" style="color:${color};border-color:${color}55;background:${color}18;">
                         ${faces.length} face${faces.length !== 1 ? 's' : ''}
                     </span>
@@ -1788,11 +1864,12 @@ async function handleEditTemplateLoad(templateId) {
         if (!loaded) throw new Error('Unable to fetch template STEP file');
 
         switchTab('viewer3d');
-        stepViewer.loadStepUrl(stepUrl);
+        await stepViewer.loadStepUrl(stepUrl);
         addToHistoryFromUrl(fileName, stepUrl);
 
         await loadParameters();
         if (state.ocpFeatures) stepViewer.setFaceFeatures(state.ocpFeatures);
+        await ensurePreviewRendered({ switchToPreviewTab: false });
 
         state.selectedEditTemplateId = template.templateId;
         state.workflowPhase = 'editing';
@@ -1951,6 +2028,8 @@ async function loadTemplateIntoViewer(templateData) {
             stepViewer.setFaceFeatures(state.ocpFeatures);
         }
 
+        await ensurePreviewRendered({ switchToPreviewTab: false });
+
         // Update UI to reflect loaded template
         state.selectedEditTemplateId = templateId;
         state.workflowPhase = 'editing';
@@ -2002,12 +2081,13 @@ async function handleGenerate() {
             // Auto-load the generated STEP into the 3D viewer
             const stepUrl = `http://localhost:5000/outputs/step/${stepFile}`;
             switchTab('viewer3d');
-            stepViewer.loadStepUrl(stepUrl);
+            await stepViewer.loadStepUrl(stepUrl);
             addToHistoryFromUrl(stepFile, stepUrl);
 
             // Silently register the generated file for the edit pipeline
             // so the user can switch to Edit tab and edit immediately.
-            _autoLoadStepForEditing(stepUrl, stepFile);
+            await _autoLoadStepForEditing(stepUrl, stepFile);
+            await ensurePreviewRendered({ switchToPreviewTab: false });
 
             state.workflowPhase = 'generated';
             updateSmartActionButton();
@@ -2050,11 +2130,12 @@ async function handleBrepGenerate() {
 
         // Auto-load the generated STEP into the 3D viewer
         switchTab('viewer3d');
-        stepViewer.loadStepUrl(fullStepUrl);
+        await stepViewer.loadStepUrl(fullStepUrl);
         addToHistoryFromUrl(fileName, fullStepUrl);
 
         const stepFileName = result.final_step_file ? result.final_step_file.substring(result.final_step_file.lastIndexOf('\\') + 1) : fileName;
-        _autoLoadStepForEditing(fullStepUrl, stepFileName);
+        await _autoLoadStepForEditing(fullStepUrl, stepFileName);
+        await ensurePreviewRendered({ switchToPreviewTab: false });
         state.workflowPhase = 'generated';
         updateSmartActionButton();
 
@@ -2245,8 +2326,10 @@ async function handleRegenerate() {
             if (result.step_file) {
                 const stepUrl = `http://localhost:5000/outputs/step/${extractFilename(result.step_file)}`;
                 switchTab('viewer3d');
-                stepViewer.loadStepUrl(stepUrl);
+                await stepViewer.loadStepUrl(stepUrl);
                 addToHistoryFromUrl(extractFilename(result.step_file), stepUrl);
+                await _autoLoadStepForEditing(stepUrl, extractFilename(result.step_file));
+                await ensurePreviewRendered({ switchToPreviewTab: false });
             }
 
             showToast('Model regenerated from geometric edits!', 'success');
@@ -2378,6 +2461,39 @@ async function handlePreview() {
         showToast(`Preview error: ${error.message}`, 'error');
     } finally {
         hideLoading();
+    }
+}
+
+async function ensurePreviewRendered(options = {}) {
+    const { switchToPreviewTab = false } = options;
+    if (!state.previewFile) return;
+
+    const key = `${state.previewFile.name}:${state.previewFile.size}:${state.previewFile.lastModified}`;
+    if (_autoPreviewInFlight || _lastAutoPreviewKey === key) {
+        if (switchToPreviewTab && state.previewImageUrls.length > 0) {
+            switchTab('preview');
+        }
+        return;
+    }
+
+    _autoPreviewInFlight = true;
+    try {
+        const formData = new FormData();
+        formData.append('file', state.previewFile);
+
+        const result = await api.previewStep(formData);
+        state.previewImageUrls = result.image_urls || [];
+        state.previewFeatures = result.features || null;
+        renderPreviewGallery(state.previewImageUrls);
+        _lastAutoPreviewKey = key;
+
+        if (switchToPreviewTab) {
+            switchTab('preview');
+        }
+    } catch (error) {
+        console.warn('Auto preview generation failed:', error);
+    } finally {
+        _autoPreviewInFlight = false;
     }
 }
 
@@ -2597,12 +2713,13 @@ async function handleEditStep() {
             // auto-load into 3D viewer
             const stepUrl = `http://localhost:5000/outputs/step/${stepFilename}`;
             switchTab('viewer3d');
-            stepViewer.loadStepUrl(stepUrl);
+            await stepViewer.loadStepUrl(stepUrl);
             addToHistoryFromUrl(stepFilename, stepUrl);
 
             // Update previewFile to the freshly-edited STEP so the next
             // edit operates on the latest version without a manual re-upload.
-            _autoLoadStepForEditing(stepUrl, stepFilename);
+            await _autoLoadStepForEditing(stepUrl, stepFilename);
+            await ensurePreviewRendered({ switchToPreviewTab: false });
 
             state.workflowPhase = 'editing';
             updateSmartActionButton();

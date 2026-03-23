@@ -2190,6 +2190,43 @@ input:focus-visible {
     border-color: rgba(100, 160, 240, 0.3);
 }
 
+.step3d-viewbar {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 25;
+    padding: 6px;
+    border-radius: 8px;
+    background: rgba(20, 25, 32, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(4px);
+}
+
+.step3d-viewbar.hidden {
+    display: none;
+}
+
+.step3d-view-btn {
+    padding: 5px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+    background: rgba(35, 42, 52, 0.9);
+    color: #d7dee7;
+    font-size: 11px;
+    font-family: var(--font-mono);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.step3d-view-btn:hover {
+    background: rgba(58, 70, 86, 0.95);
+    color: #ffffff;
+}
+
 /* ========================================
    Face-click tooltip
    ======================================== */
@@ -2674,6 +2711,10 @@ input:focus-visible {
     transition: border-color 0.15s;
 }
 
+.group-card.active-preview {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--group-color, #60a5fa) 35%, transparent);
+}
+
 .group-card-header {
     display: flex;
     align-items: center;
@@ -2694,6 +2735,10 @@ input:focus-visible {
 }
 
 .group-card-name {
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 0;
     font-size: 12px;
     font-weight: 700;
     font-family: var(--font-mono);
@@ -2702,6 +2747,17 @@ input:focus-visible {
     text-overflow: ellipsis;
     white-space: nowrap;
     color: #1f2937;
+    cursor: pointer;
+}
+
+.group-card-name:hover {
+    text-decoration: underline;
+}
+
+.group-card-name:focus-visible {
+    outline: 2px solid rgba(42, 122, 226, 0.45);
+    outline-offset: 2px;
+    border-radius: 2px;
 }
 
 .group-face-badge {
@@ -2804,6 +2860,11 @@ input:focus-visible {
     background-repeat: no-repeat;
     background-position: center;
     background-size: 10px 10px;
+}
+
+.ocp-card[data-face-id].group-preview-face {
+    border-color: rgba(52, 211, 153, 0.75) !important;
+    background: rgba(52, 211, 153, 0.1) !important;
 }
 
 .ocp-card[data-face-id].viewer-face-active {

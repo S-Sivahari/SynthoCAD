@@ -13,6 +13,10 @@ const stepViewer = (() => {
     let animFrameId = null;
     let currentMeshes = [];
     let gridHelper = null;
+    let gridBaseY = 0;
+    let _fitCenter = null;
+    let _fitDistance = 300;
+    let _fitUp = 120;
     let isWireframe = false;
     let occtReady = false;
     let occtInstance = null;
@@ -70,7 +74,7 @@ const stepViewer = (() => {
         scene.background = new THREE.Color(0x1a1a1a);
 
         // Large grid + camera-follow gives an "infinite" ground-plane effect.
-        gridHelper = new THREE.GridHelper(2000, 400, 0x2a2a2a, 0x2a2a2a);
+        gridHelper = new THREE.GridHelper(6000, 1200, 0x2a2a2a, 0x2a2a2a);
         scene.add(gridHelper);
 
         // Lighting
@@ -114,7 +118,7 @@ const stepViewer = (() => {
             emissive: 0x402800,
             specular: 0xffffff,
             shininess: 80,
-            side: THREE.DoubleSide,
+            side: THREE.FrontSide,
         });
         // Green — persistent group-selection highlight
         _groupSelMat = new THREE.MeshPhongMaterial({
@@ -122,7 +126,7 @@ const stepViewer = (() => {
             emissive: 0x0d4a30,
             specular: 0xffffff,
             shininess: 60,
-            side: THREE.DoubleSide,
+            side: THREE.FrontSide,
         });
         canvas.addEventListener('pointerdown', _onPointerDown);
         canvas.addEventListener('pointerup', _onPointerUp);
@@ -221,11 +225,13 @@ const stepViewer = (() => {
     }
 
     function _updateInfiniteGrid() {
-        if (!gridHelper || !camera) return;
+        if (!gridHelper || !controls) return;
 
-        // Snap to grid spacing to avoid shimmering while panning/orbiting.
-        gridHelper.position.x = Math.round(camera.position.x / GRID_STEP) * GRID_STEP;
-        gridHelper.position.z = Math.round(camera.position.z / GRID_STEP) * GRID_STEP;
+        // Anchor to orbit target (model focus) so zooming does not make the model look like it is floating.
+        const anchor = controls.target;
+        gridHelper.position.x = Math.round(anchor.x / GRID_STEP) * GRID_STEP;
+        gridHelper.position.z = Math.round(anchor.z / GRID_STEP) * GRID_STEP;
+        gridHelper.position.y = gridBaseY;
     }
 
     function _resize() {
@@ -263,6 +269,10 @@ const stepViewer = (() => {
         const btn = document.getElementById('step3d-btn-wire');
         if (btn) btn.classList.remove('active');
         _hideFaceTooltip();
+
+        // Empty scene: show grid as a visual guide before any model is loaded.
+        if (gridHelper) gridHelper.visible = true;
+        window.dispatchEvent(new CustomEvent('stepviewer:model-cleared'));
     }
 
     function _setStatus(msg) {
@@ -404,7 +414,7 @@ const stepViewer = (() => {
                     color,
                     specular: 0x666666,
                     shininess: 60,
-                    side: THREE.DoubleSide,
+                    side: THREE.FrontSide,
                 });
 
                 const mesh = new THREE.Mesh(geom, mat);
@@ -433,7 +443,7 @@ const stepViewer = (() => {
             const color = colorArr
                 ? new THREE.Color(colorArr[0] / 255, colorArr[1] / 255, colorArr[2] / 255)
                 : new THREE.Color(0x7090b0);
-            const mat = new THREE.MeshPhongMaterial({ color, specular: 0x666666, shininess: 60, side: THREE.DoubleSide });
+            const mat = new THREE.MeshPhongMaterial({ color, specular: 0x666666, shininess: 60, side: THREE.FrontSide });
             const mesh = new THREE.Mesh(geom, mat);
             mesh.userData = { featureId, meshName: name, origColor: color.clone() };
             scene.add(mesh);
@@ -444,6 +454,15 @@ const stepViewer = (() => {
 
         // Fit camera so the model fills the view nicely
         _fitCameraToMeshes();
+
+        // Model loaded: keep viewer void by hiding the construction grid.
+        if (gridHelper) gridHelper.visible = false;
+        window.dispatchEvent(new CustomEvent('stepviewer:model-loaded', {
+            detail: {
+                filename,
+                faceCount: currentMeshes.length,
+            }
+        }));
     }
 
     function _fitCameraToMeshes() {
@@ -459,9 +478,15 @@ const stepViewer = (() => {
         box.getCenter(center);
         box.getSize(size);
 
+        // Place the infinite grid just below the model to avoid visual overlap.
+        gridBaseY = box.min.y - 0.1;
+
         const maxDim = Math.max(size.x, size.y, size.z);
         const fov = camera.fov * (Math.PI / 180);
         let camDist = Math.abs(maxDim / 2 / Math.tan(fov / 2)) * 1.8;
+        _fitDistance = camDist;
+        _fitUp = camDist * 0.4;
+        _fitCenter = center.clone();
 
         camera.position.copy(center);
         camera.position.z += camDist;
@@ -470,6 +495,42 @@ const stepViewer = (() => {
         camera.near = camDist / 1000;
         camera.far = camDist * 100;
         camera.updateProjectionMatrix();
+
+        controls.target.copy(center);
+        controls.update();
+    }
+
+    function setPresetView(viewName) {
+        if (!camera || !controls || currentMeshes.length === 0) return;
+
+        const center = _fitCenter ? _fitCenter.clone() : controls.target.clone();
+        const d = Math.max(_fitDistance, 1);
+        const up = Math.max(_fitUp, d * 0.25);
+
+        switch ((viewName || '').toLowerCase()) {
+            case 'top':
+                camera.position.set(center.x, center.y + d, center.z);
+                break;
+            case 'bottom':
+                camera.position.set(center.x, center.y - d, center.z);
+                break;
+            case 'front':
+                camera.position.set(center.x, center.y + up, center.z + d);
+                break;
+            case 'back':
+                camera.position.set(center.x, center.y + up, center.z - d);
+                break;
+            case 'left':
+                camera.position.set(center.x - d, center.y + up, center.z);
+                break;
+            case 'right':
+                camera.position.set(center.x + d, center.y + up, center.z);
+                break;
+            case 'isometric':
+            default:
+                camera.position.set(center.x + d * 0.85, center.y + d * 0.7, center.z + d * 0.85);
+                break;
+        }
 
         controls.target.copy(center);
         controls.update();
@@ -982,6 +1043,7 @@ const stepViewer = (() => {
     // ── Public surface ────────────────────────────────────────────────────────
     return {
         init, loadStepFile, loadStepUrl, resetView, toggleWireframe, dispose, setFaceFeatures,
+        setPresetView,
         // Group-selection integration
         setFaceClickCallback, setFaceSelectionEnabled, setGroupFaceSelected, clearAllGroupHighlights, clearActiveFaceSelection,
         // Point-pick integration

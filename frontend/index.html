@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SynthoCAD</title>
-    <link rel="stylesheet" href="css/style.css?v=31">
+    <link rel="stylesheet" href="css/style.css?v=35">
 
     <!-- Three.js r128 + OrbitControls via CDN (r128 is the last version with stable global THREE.OrbitControls) -->
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
@@ -66,7 +66,6 @@
                                             title="Remove file">×</button>
                                     </div>
                                     <div class="upload-btn-row">
-                                        <button id="preview-btn" class="preview-btn" disabled>7-View Preview</button>
                                         <button id="view3d-btn" class="view3d-btn" disabled>Render 3D</button>
                                     </div>
                                 </div>
@@ -157,6 +156,15 @@
                                             title="Toggle wireframe">⬡ Wire</button>
                                         <button class="step3d-btn" id="step3d-btn-pick" onclick="togglePointPickMode()"
                                             title="Pick a point on the model surface">⊕ Point</button>
+                                    </div>
+                                    <div id="step3d-viewbar" class="step3d-viewbar hidden" aria-label="3D preset views">
+                                        <button class="step3d-view-btn" data-view="top" type="button">Top</button>
+                                        <button class="step3d-view-btn" data-view="bottom" type="button">Bottom</button>
+                                        <button class="step3d-view-btn" data-view="front" type="button">Front</button>
+                                        <button class="step3d-view-btn" data-view="back" type="button">Back</button>
+                                        <button class="step3d-view-btn" data-view="left" type="button">Left</button>
+                                        <button class="step3d-view-btn" data-view="right" type="button">Right</button>
+                                        <button class="step3d-view-btn" data-view="isometric" type="button">Isometric</button>
                                     </div>
                                     <!-- Face-click tooltip -->
                                     <div id="step3d-face-tip" class="step3d-face-tip" style="display:none;"></div>
@@ -348,9 +356,9 @@
 
     </div><!-- /.app -->
 
-    <script src="js/api.js?v=31"></script>
-    <script src="js/step-viewer.js?v=31"></script>
-    <script src="js/app.js?v=31"></script>
+    <script src="js/api.js?v=35"></script>
+    <script src="js/step-viewer.js?v=35"></script>
+    <script src="js/app.js?v=35"></script>
 </body>
 
 </html>
