@@ -2806,6 +2806,11 @@ input:focus-visible {
     background-size: 10px 10px;
 }
 
+.ocp-card[data-face-id].viewer-face-active {
+    border-color: #2f6df6 !important;
+    box-shadow: 0 0 0 2px rgba(47, 109, 246, 0.2);
+}
+
 /* GroupID dot shown inside a face card when it belongs to a group */
 .face-group-dots {
     display: flex;

@@ -138,9 +138,11 @@ async function initApp() {
     syncEditDockVisibility();
     // Initialise the Three.js viewer (non-blocking — WASM loads in background)
     stepViewer.init();
-    stepViewer.setFaceSelectionEnabled(false);
+    stepViewer.setFaceSelectionEnabled(true);
     // Register face-click callback so 3D viewer clicks feed into group selection
     stepViewer.setFaceClickCallback((faceId) => {
+        if (!faceId) return;
+        _focusRecognizedShapeFace(faceId);
         if (state.groupMode) _toggleFaceSelection(faceId);
     });
     // Register point-pick callback
@@ -635,10 +637,8 @@ function _renderUnifiedTemplateCategoryTree() {
 
     treeEl.innerHTML = '';
     categories.forEach((category) => {
-        const depth = category.split('/').length - 1;
         const button = document.createElement('button');
         button.className = `template-category${state.selectedCategory === category ? ' active' : ''}`;
-        button.style.paddingLeft = `${8 + depth * 14}px`;
         button.dataset.categoryPath = category;
         button.textContent = _formatTemplateLabel(category.split('/').pop() || category);
         button.title = _formatTemplateLabel(category);
@@ -1112,7 +1112,6 @@ function toggleGroupMode() {
 function exitGroupMode(options = {}) {
     const { clearSelection = true, notify = false } = options;
     state.groupMode = false;
-    stepViewer.setFaceSelectionEnabled(false);
 
     const btn = DOM.groupModeBtn();
     const bar = DOM.groupModeBar();
@@ -1126,6 +1125,11 @@ function exitGroupMode(options = {}) {
 
     if (clearSelection) {
         clearFaceSelection();
+    } else {
+        // Ensure no stale temporary highlights remain when mode is turned off.
+        stepViewer.clearAllGroupHighlights();
+        state.selectedFaces.clear();
+        _syncSelectionUI();
     }
 
     if (stepViewer.clearActiveFaceSelection) {
@@ -1136,6 +1140,21 @@ function exitGroupMode(options = {}) {
     if (notify) {
         showToast('Selection mode OFF', 'info');
     }
+}
+
+function _focusRecognizedShapeFace(faceId) {
+    const form = DOM.parametersForm();
+    if (!form) return;
+
+    const card = form.querySelector(`.ocp-card[data-face-id="${faceId}"]`);
+    if (!card) return;
+
+    form.querySelectorAll('.ocp-card[data-face-id].viewer-face-active').forEach(el => {
+        el.classList.remove('viewer-face-active');
+    });
+
+    card.classList.add('viewer-face-active');
+    card.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
 }
 
 function _isSelectableFace(faceId) {
@@ -1166,6 +1185,8 @@ function _applyGroupModeToForm() {
 
 /** Called by onclick on every face card. In group-mode toggles selection. */
 function handleFaceCardClick(event, faceId) {
+    _focusRecognizedShapeFace(faceId);
+
     if (!state.groupMode) return;
     // Don't intercept input/button clicks — user still needs to edit values
     const tag = event.target.tagName.toLowerCase();
