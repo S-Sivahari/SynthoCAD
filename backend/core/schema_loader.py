@@ -205,6 +205,7 @@ COORDINATES:
 - Z is up.
 - sketch + extrusion: the sketch lies in the XY plane at the Translation Vector and extrudes towards +Z. A part 50 mm tall has extrude_depth_towards_normal 50.
 - loop_1 of a face is the outer outline. Additional loops in the SAME face become holes in it. Each loop is closed.
+- Both "sketch" and "revolve_profile" are nested as face_1 -> loop_1 -> line_1, line_2, ... Never put a loop directly inside them: "revolve_profile": {"face_1": {"loop_1": {"line_1": {"Start Point": [0, 0], "End Point": [10, 0]}}}}
 - revolve_profile + revolve: profile points are [radius, height] pairs; height runs along +Z. Draw the closed half cross-section on the positive-radius side, with axis [0,0,1] and origin [0,0,0].
 - hole_feature: a cylinder at position [x, y] that cuts from the Translation Vector towards +Z for "depth" mm.
 - For features on side walls (for example holes through a vertical bracket leg), set Euler Angles so the extrusion direction is normal to that wall, and work out the Translation Vector so the tool passes fully through the material.

@@ -293,6 +293,14 @@ def repair_json(json_data: Dict[str, Any]) -> Tuple[Dict[str, Any], List[str]]:
             rev["operation"] = "NewBodyFeatureOperation"
             repairs.append(f"part_1: Changed revolve operation from '{old_op}' to 'NewBodyFeatureOperation'")
 
+    # Fix profiles whose loops are not wrapped in a face
+    for part_key, part_data in parts.items():
+        for field in ("sketch", "revolve_profile"):
+            profile = part_data.get(field)
+            if isinstance(profile, dict) and profile and all(k.startswith("loop_") for k in profile):
+                part_data[field] = {"face_1": profile}
+                repairs.append(f"{part_key}: Wrapped {field} loops in face_1")
+
     for part_key, part_data in parts.items():
         # Fix misplaced 'operation' property (LLM often puts it on part instead of extrusion/revolve)
         if "operation" in part_data:

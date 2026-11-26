@@ -321,13 +321,12 @@ function setupEventListeners() {
         });
     }
 
-    // Enter key in prompt for generation
+    // Generate from the main prompt: button or Ctrl+Enter, any number of times
+    DOM.generateBtn()?.addEventListener('click', handleGenerate);
     DOM.promptInput().addEventListener('keydown', (e) => {
         if (e.key === 'Enter' && e.ctrlKey) {
             e.preventDefault();
-            if (state.workflowPhase === 'initial') {
-                handleGenerate();
-            }
+            handleGenerate();
         }
     });
 
@@ -540,6 +539,8 @@ async function loadTabContent(tabName) {
 // ========================================
 // Content Loaders
 // ========================================
+const NO_SOURCE_MESSAGE = 'No source for this model: its geometry was built or edited directly.';
+
 async function loadJsonContent(baseName) {
     const viewer = DOM.jsonViewer();
     viewer.textContent = 'Loading...';
@@ -548,6 +549,11 @@ async function loadJsonContent(baseName) {
             const templateJson = state.currentModel.templateJson
                 || (await api.getTemplateById(state.currentModel.templateId)).template;
             viewer.textContent = JSON.stringify(templateJson, null, 2);
+            return;
+        }
+
+        if (state.currentModel && !state.currentModel.json_file) {
+            viewer.textContent = NO_SOURCE_MESSAGE;
             return;
         }
 
@@ -573,6 +579,11 @@ async function loadPythonContent(baseName) {
                 throw new Error(`Python source not found (HTTP ${response.status})`);
             }
             viewer.textContent = await response.text();
+            return;
+        }
+
+        if (state.currentModel && !state.currentModel.py_file) {
+            viewer.textContent = NO_SOURCE_MESSAGE;
             return;
         }
 
@@ -2175,6 +2186,9 @@ async function handleGenerate() {
 
             const stepFile = extractFilename(result.step_file);
             state.currentModel = { ...result, baseName: stepFile.replace('.step', '') };
+            // The new model is unrelated to any template loaded earlier.
+            state.selectedEditTemplateId = '';
+            state.ratioTemplateId = '';
 
             // Show Visualize button if GLB is available
             if (result.glb_url) {
@@ -2251,8 +2265,20 @@ async function handleBrepGenerate() {
         await stepViewer.loadStepUrl(fullStepUrl);
         addToHistoryFromUrl(fileName, fullStepUrl);
 
-        const stepFileName = result.final_step_file ? result.final_step_file.substring(result.final_step_file.lastIndexOf('\\') + 1) : fileName;
-        await _autoLoadStepForEditing(fullStepUrl, stepFileName);
+        state.currentModel = {
+            step_file: fileName,
+            step_url: fullStepUrl,
+            baseName: fileName.replace('.step', ''),
+        };
+        state.selectedEditTemplateId = '';
+        state.ratioTemplateId = '';
+        await _autoLoadStepForEditing(fullStepUrl, fileName);
+        await Promise.all([
+            loadJsonContent(state.currentModel.baseName),
+            loadPythonContent(state.currentModel.baseName),
+            loadStepContent(state.currentModel.baseName),
+            loadParameters(),
+        ]);
         await ensurePreviewRendered({ switchToPreviewTab: false });
         state.workflowPhase = 'generated';
         updateSmartActionButton();
@@ -2424,12 +2450,11 @@ async function handleRegenerate() {
             // Reload other panels
             updateLoading('Loading updated model files...');
             await Promise.all([
+                loadJsonContent(state.currentModel.baseName),
+                loadPythonContent(state.currentModel.baseName),
                 loadStepContent(state.currentModel.baseName),
                 loadParameters() // Re-extract new geometry features
             ]);
-            // A direct geometry edit has no JSON or Python source.
-            DOM.jsonViewer().textContent = 'No JSON for a directly edited model';
-            DOM.pythonViewer().textContent = 'No Python source for a directly edited model';
 
             // Load into viewer
             if (result.step_file) {
@@ -2903,11 +2928,7 @@ function setGenerating(isGenerating) {
     if (!btn) return;
     btn.disabled = isGenerating;
 
-    if (isGenerating) {
-        btn.textContent = 'Generating...';
-    } else {
-        updateSmartActionButton();
-    }
+    btn.textContent = isGenerating ? 'Generating...' : 'Generate Model';
 }
 
 function showLoading(message) {

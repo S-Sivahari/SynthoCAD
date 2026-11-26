@@ -52,6 +52,16 @@ def test_revolved_ring_with_offset_origin(pipeline):
     helpers.assert_geometry(result["step_file"], PI * 300 * 10, (40, 40, 10))
 
 
+@pytest.mark.parametrize("field", ["sketch", "revolve_profile"])
+def test_loops_missing_their_face_are_repaired(pipeline, field):
+    data = helpers.box_model() if field == "sketch" else helpers.revolve_model(DISC)
+    data["parts"]["part_1"][field] = data["parts"]["part_1"][field]["face_1"]
+
+    result = pipeline.process_from_json(data, open_freecad=False)
+
+    assert result["status"] == "success", result
+
+
 def test_empty_geometry_is_an_error_and_keeps_the_previous_file(pipeline):
     good = pipeline.process_from_json(helpers.box_model("Keep"), open_freecad=False)
     before = Path(good["step_file"]).read_bytes()

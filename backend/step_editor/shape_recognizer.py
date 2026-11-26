@@ -232,7 +232,7 @@ def _build_adjacency(occ_shape, face_infos: List[FaceInfo]) -> Dict[str, Set[str
     # Build a hash from OCC face pointer → our face_id
     ptr_to_id: Dict[int, str] = {}
     for fi in face_infos:
-        ptr_to_id[fi.occ_face.HashCode(1 << 30)] = fi.id
+        ptr_to_id[hash(fi.occ_face)] = fi.id
 
     adj: Dict[str, Set[str]] = {fi.id: set() for fi in face_infos}
 
@@ -242,7 +242,7 @@ def _build_adjacency(occ_shape, face_infos: List[FaceInfo]) -> Dict[str, Set[str
         exp = TopExp_Explorer(fi.occ_face, TopAbs_EDGE)
         seen_edges: Set[int] = set()
         while exp.More():
-            edge_hash = exp.Current().HashCode(1 << 30)
+            edge_hash = hash(exp.Current())
             if edge_hash not in seen_edges:
                 seen_edges.add(edge_hash)
                 edge_to_faces[edge_hash].append(fi.id)
