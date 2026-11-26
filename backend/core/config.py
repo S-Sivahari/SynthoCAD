@@ -90,6 +90,12 @@ LLM_PROVIDER = "gemini"  # Options: "gemini", "ollama"
 OLLAMA_LLM_MODEL = "qwen2.5:7b"  # Recommended for CPU: qwen2.5:7b, llama3.1:8b
 OLLAMA_URL = "http://localhost:11434/api/generate"
 
+# Output budget for SCL JSON generation. Gemini 2.5 models count their internal
+# reasoning against this limit, so it must be far larger than the JSON itself.
+GEMINI_MAX_OUTPUT_TOKENS = 32768
+# LLM attempts per prompt; each retry includes the previous failure as feedback.
+GENERATION_MAX_ATTEMPTS = 3
+
 # B-Rep generation can require long structured outputs.
 # Gemini 2.5 Flash supports much larger outputs; keep this high to avoid truncation.
 BREP_GEMINI_MAX_OUTPUT_TOKENS = 65000

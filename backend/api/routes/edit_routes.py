@@ -20,6 +20,7 @@ sys.path.append(str(Path(__file__).parent.parent.parent))
 from core import config
 from step_editor import edit_pipeline, step_analyzer, step_renderer
 from utils.logger import api_logger
+from utils.security import safe_name
 
 bp = Blueprint("edit", __name__)
 logger = api_logger
@@ -28,8 +29,9 @@ logger = api_logger
 def _save_upload(file_storage) -> str:
     """Save an uploaded file to the uploads directory and return its path."""
     config.UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-    safe_name = f"{uuid.uuid4().hex}_{file_storage.filename}"
-    save_path = config.UPLOAD_DIR / safe_name
+    original = Path(file_storage.filename)
+    unique_name = f"{uuid.uuid4().hex}_{safe_name(original.stem, 'upload')}{original.suffix.lower()}"
+    save_path = config.UPLOAD_DIR / unique_name
     file_storage.save(str(save_path))
     logger.info(f"Saved upload: {save_path}")
     return str(save_path)
@@ -268,8 +270,8 @@ def preview_step_by_name():
     data = request.get_json(silent=True) or {}
     filename = data.get("filename", "")
 
-    if not filename or not filename.lower().endswith(".step"):
-        return jsonify({"error": True, "message": "filename is required and must end with .step"}), 400
+    if not filename or not filename.lower().endswith(".step") or Path(filename).name != filename:
+        return jsonify({"error": True, "message": "filename is required and must be a plain .step file name"}), 400
 
     step_path = config.STEP_OUTPUT_DIR / filename
     if not step_path.exists():
@@ -330,15 +332,11 @@ def upload_step():
     upload_dir = Path(__file__).parent.parent.parent.parent / "data" / "uploads"
     upload_dir.mkdir(parents=True, exist_ok=True)
 
-    # Use original filename; append counter to avoid overwriting
-    original_name = Path(file.filename).name
-    save_path = upload_dir / original_name
-    counter = 1
-    while save_path.exists():
-        stem = Path(original_name).stem
-        suffix = Path(original_name).suffix
-        save_path = upload_dir / f"{stem}_{counter}{suffix}"
-        counter += 1
+    # Always add a unique suffix: a re-upload must never be confused with an
+    # older upload or a generated model that has the same name.
+    original = Path(file.filename)
+    stem = safe_name(original.stem, "upload")
+    save_path = upload_dir / f"{stem}_{uuid.uuid4().hex[:8]}{original.suffix.lower()}"
 
     try:
         file.save(str(save_path))

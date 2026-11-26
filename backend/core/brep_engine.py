@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import List, Dict, Any, Tuple
 
 from core import config
+from core.geometry_check import GeometryError, check_step
 from utils.logger import setup_logger
 
 logger = setup_logger('synthocad.brep_engine', 'brep_engine.log')
@@ -328,6 +329,11 @@ class BRepEngine:
             f"Executing batched sequence in one worker ({len(operations)} ops, single STEP export)."
         )
         self._run_isolated_batch(operations, start_step_path, str(out_path))
+        try:
+            check_step(out_path)
+        except GeometryError as e:
+            out_path.unlink(missing_ok=True)
+            raise BRepEngineError(f"Generated geometry is unusable: {e}")
 
         bbox = self._get_bounding_box(str(out_path))
         final_step_path = str(out_path)
@@ -358,14 +364,9 @@ class BRepEngine:
         
         params_json = json.dumps(params)
         
-        # Use python 3.12 global because CadQuery is there
-        python_exe = "C:/Users/Ashfaq Ahamed A/AppData/Local/Programs/Python/Python312/python.exe"
-        if not os.path.exists(python_exe):
-            python_exe = sys.executable
-
         try:
             proc = subprocess.run(
-                [python_exe, '-c', _BREP_WORKER_SCRIPT, params_json],
+                [sys.executable, '-c', _BREP_WORKER_SCRIPT, params_json],
                 timeout=self.timeout,
                 capture_output=True,
                 text=True
@@ -391,13 +392,9 @@ class BRepEngine:
 
         params_json = json.dumps(params)
 
-        python_exe = "C:/Users/Ashfaq Ahamed A/AppData/Local/Programs/Python/Python312/python.exe"
-        if not os.path.exists(python_exe):
-            python_exe = sys.executable
-
         try:
             proc = subprocess.run(
-                [python_exe, '-c', _BREP_WORKER_SCRIPT, params_json],
+                [sys.executable, '-c', _BREP_WORKER_SCRIPT, params_json],
                 timeout=self.timeout,
                 capture_output=True,
                 text=True

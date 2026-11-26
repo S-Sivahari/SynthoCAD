@@ -110,7 +110,7 @@
     },
     "CoordinateSystem": {
       "type": "object",
-      "description": "3D coordinate transformation applied to the part. Defines rotation (Euler angles) and position offset (translation vector) in normalized space.",
+      "description": "Placement of the part: Translation Vector in millimetres and Euler angles in degrees.",
       "required": ["Euler Angles", "Translation Vector"],
       "properties": {
         "Euler Angles": {
@@ -122,7 +122,7 @@
         },
         "Translation Vector": {
           "type": "array",
-          "description": "Position offset [X, Y, Z] in normalized coordinates (0.0-1.0 range). Defines where the part's origin is placed in 3D space.",
+          "description": "Position offset [X, Y, Z] of the part's sketch origin, in millimetres.",
           "items": { "type": "number" },
           "minItems": 3,
           "maxItems": 3
@@ -176,7 +176,7 @@
       "properties": {
         "Start Point": {
           "type": "array",
-          "description": "Line start [X, Y] in normalized 2D sketch space (typically 0.0-1.0, but can be smaller for fine details)",
+          "description": "Line start [X, Y] in millimetres",
           "items": { "type": "number" },
           "minItems": 2,
           "maxItems": 2
@@ -227,14 +227,14 @@
       "properties": {
         "Center": {
           "type": "array",
-          "description": "Circle center [X, Y] in normalized 2D sketch space",
+          "description": "Circle center [X, Y] in millimetres",
           "items": { "type": "number" },
           "minItems": 2,
           "maxItems": 2
         },
         "Radius": {
           "type": "number",
-          "description": "Circle radius in normalized coordinates. Must be positive.",
+          "description": "Circle radius in millimetres. Must be positive.",
           "exclusiveMinimum": 0
         }
       },
@@ -247,17 +247,17 @@
       "properties": {
         "extrude_depth_towards_normal": {
           "type": "number",
-          "description": "Forward extrusion depth (positive direction along sketch normal). Range: 0.0-0.75 typical. Can be 0.0 for backward-only extrusions.",
+          "description": "Extrusion length along the sketch normal, in millimetres. Can be 0 for backward-only extrusions.",
           "minimum": 0
         },
         "extrude_depth_opposite_normal": {
           "type": "number",
-          "description": "Backward extrusion depth (negative direction). Range: 0.0-1.28 found. Often 0.0 for forward-only extrusions. Both directions can be non-zero for symmetric features.",
+          "description": "Extrusion length against the sketch normal, in millimetres. Usually 0.",
           "minimum": 0
         },
         "sketch_scale": {
           "type": "number",
-          "description": "Uniform scaling factor applied to sketch before extrusion. Typically matches the largest sketch dimension (0.01-0.75 range).",
+          "description": "Multiplier for sketch coordinates only. Always 1: all values are already in millimetres.",
           "exclusiveMinimum": 0
         },
         "operation": {
@@ -300,7 +300,7 @@
         },
         "origin": {
           "type": "array",
-          "description": "Point on rotation axis [X, Y, Z] in normalized coordinates. Defines where axis passes through.",
+          "description": "Point on the rotation axis [X, Y, Z] in millimetres.",
           "items": { "type": "number" },
           "minItems": 3,
           "maxItems": 3
@@ -319,7 +319,7 @@
     },
     "RevolveProfile": {
       "type": "object",
-      "description": "2D profile for revolve operation. Similar to Sketch but specifically for rotational features.",
+      "description": "2D half cross-section for revolve operation. Points are [radius, height] pairs in the XZ plane (second number runs along global Z). Draw the profile on one side of the axis only, with real millimetre values (no sketch_scale is applied).",
       "patternProperties": {
         "^face_[0-9]+$": {
           "$ref": "#/definitions/Face"
@@ -340,17 +340,17 @@
         },
         "diameter": {
           "type": "number",
-          "description": "Main hole diameter in normalized units (or actual units if global units specified)",
+          "description": "Main hole diameter in millimetres",
           "exclusiveMinimum": 0
         },
         "depth": {
           "type": "number",
-          "description": "Hole depth. Use 'through_all' for through holes, or specific depth for blind holes.",
+          "description": "Hole depth in millimetres, measured along +Z from the part's Translation Vector.",
           "minimum": 0
         },
         "position": {
           "type": "array",
-          "description": "Hole center position [X, Y] on the selected face",
+          "description": "Hole center [X, Y] in millimetres",
           "items": { "type": "number" },
           "minItems": 2,
           "maxItems": 2
@@ -402,7 +402,7 @@
         },
         "spacing": {
           "type": "number",
-          "description": "Spacing between instances (for linear pattern). In normalized units.",
+          "description": "Spacing between instances (linear pattern), in millimetres.",
           "exclusiveMinimum": 0
         },
         "direction": {
@@ -465,7 +465,7 @@
       "properties": {
         "radius": {
           "type": "number",
-          "description": "Fillet radius in normalized units",
+          "description": "Fillet radius in millimetres",
           "exclusiveMinimum": 0
         },
         "edge_selector": {
@@ -482,7 +482,7 @@
       "properties": {
         "distance": {
           "type": "number",
-          "description": "Chamfer distance/length in normalized units",
+          "description": "Chamfer distance in millimetres",
           "exclusiveMinimum": 0
         },
         "edge_selector": {
@@ -507,15 +507,15 @@
         },
         "length": {
           "type": "number",
-          "description": "3D bounding box length (X-dimension) in normalized space after extrusion and scaling"
+          "description": "Overall X size of this part in millimetres"
         },
         "width": {
           "type": "number",
-          "description": "3D bounding box width (Y-dimension) in normalized space"
+          "description": "Overall Y size of this part in millimetres"
         },
         "height": {
           "type": "number",
-          "description": "3D bounding box height (Z-dimension) = extrude_depth_towards_normal + extrude_depth_opposite_normal (accounting for transformations)"
+          "description": "Overall Z size of this part in millimetres"
         }
       },
       "additionalProperties": false

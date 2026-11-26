@@ -7,10 +7,25 @@ sys.path.append(str(Path(__file__).parent.parent.parent))
 from services.freecad_instance_generator import FreeCADInstanceGenerator
 from utils.logger import api_logger
 from utils.errors import SynthoCadError
+from utils.security import resolve_within
 from core import config
 
 
 bp = Blueprint('viewer', __name__)
+
+
+def _resolve_step_path(step_file: str):
+    """Accept only STEP files inside the output or upload folders."""
+    candidate = Path(step_file)
+    if not candidate.is_absolute():
+        candidate = config.STEP_OUTPUT_DIR / candidate
+    if candidate.suffix.lower() not in ('.step', '.stp'):
+        return None
+    candidate = candidate.resolve()
+    for base in (config.STEP_OUTPUT_DIR, config.UPLOAD_DIR, config.DATA_DIR / 'uploads'):
+        if base.resolve() in candidate.parents:
+            return resolve_within(base, str(candidate.relative_to(base.resolve())))
+    return None
 
 
 @bp.route('/open', methods=['POST'])
@@ -20,8 +35,7 @@ def open_in_freecad():
     
     Request Body:
     {
-        "step_file": "output.step" or "/absolute/path/to/file.step",
-        "freecad_path": "/optional/custom/freecad/path.exe"
+        "step_file": "output.step"   (inside the output or upload folders)
     }
     
     Returns:
@@ -34,7 +48,6 @@ def open_in_freecad():
     try:
         data = request.get_json()
         step_file = data.get('step_file', '')
-        freecad_path = data.get('freecad_path', None)
         
         if not step_file:
             return jsonify({
@@ -42,20 +55,16 @@ def open_in_freecad():
                 'error': 'step_file is required'
             }), 400
         
-        # Convert to absolute path if relative
-        step_path = Path(step_file)
-        if not step_path.is_absolute():
-            step_path = config.STEP_OUTPUT_DIR / step_file
-            
-        if not step_path.exists():
+        step_path = _resolve_step_path(step_file)
+        if step_path is None or not step_path.exists():
             return jsonify({
                 'status': 'error',
-                'error': f'STEP file not found: {step_path}'
+                'error': f'STEP file not found: {step_file}'
             }), 404
         
         api_logger.info(f"Opening STEP file in FreeCAD: {step_path}")
         
-        freecad_instance = FreeCADInstanceGenerator(freecad_path)
+        freecad_instance = FreeCADInstanceGenerator()
         freecad_instance.open_step_file(str(step_path), async_mode=True)
         
         api_logger.info("STEP file opened successfully in FreeCAD")
@@ -78,7 +87,7 @@ def open_in_freecad():
         return jsonify({
             'status': 'error',
             'error': str(e),
-            'hint': 'Make sure FreeCAD is installed or provide freecad_path'
+            'hint': 'Make sure FreeCAD is installed or set FREECAD_PATH in .env'
         }), 500
         
     except Exception as e:
@@ -96,14 +105,12 @@ def reload_in_freecad():
     
     Request Body:
     {
-        "step_file": "output.step",
-        "freecad_path": "/optional/custom/freecad/path.exe"
+        "step_file": "output.step"
     }
     """
     try:
         data = request.get_json()
         step_file = data.get('step_file', '')
-        freecad_path = data.get('freecad_path', None)
         
         if not step_file:
             return jsonify({
@@ -111,20 +118,16 @@ def reload_in_freecad():
                 'error': 'step_file is required'
             }), 400
         
-        # Convert to absolute path if relative
-        step_path = Path(step_file)
-        if not step_path.is_absolute():
-            step_path = config.STEP_OUTPUT_DIR / step_file
-            
-        if not step_path.exists():
+        step_path = _resolve_step_path(step_file)
+        if step_path is None or not step_path.exists():
             return jsonify({
                 'status': 'error',
-                'error': f'STEP file not found: {step_path}'
+                'error': f'STEP file not found: {step_file}'
             }), 404
         
         api_logger.info(f"Reloading STEP file in FreeCAD: {step_path}")
         
-        freecad_instance = FreeCADInstanceGenerator(freecad_path)
+        freecad_instance = FreeCADInstanceGenerator()
         freecad_instance.reload_step_file(str(step_path))
         
         api_logger.info("STEP file reloaded successfully in FreeCAD")

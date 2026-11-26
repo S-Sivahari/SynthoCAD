@@ -15,7 +15,8 @@ from core.main import SynthoCadPipeline
 from utils.logger import api_logger
 from utils.errors import ParameterUpdateError
 from core import config
-from step_editor import step_analyzer, edit_pipeline
+from step_editor import step_analyzer, direct_edit
+from core.geometry_check import check_step
 
 bp = Blueprint('parameters', __name__)
 extractor = ParameterExtractor()  # Legacy regex-based
@@ -177,6 +178,7 @@ def regenerate_step(filename):
             if not is_valid:
                 raise ParameterUpdateError(f"Invalid value for {param_name}: {error_msg}")
                 
+        previous_source = py_file.read_bytes()
         updater.update_python_file(str(py_file), parameters)
         
         # Extract output name from filename (remove _generated.py suffix)
@@ -184,10 +186,14 @@ def regenerate_step(filename):
         
         # Regenerate STEP file
         api_logger.info(f"Regenerating {output_name} with updated parameters")
-        step_file = pipeline.regenerate_from_updated_python(
-            str(py_file), 
-            output_name
-        )
+        try:
+            step_file = pipeline.regenerate_from_updated_python(
+                str(py_file),
+                output_name
+            )
+        except Exception:
+            py_file.write_bytes(previous_source)
+            raise
         
         api_logger.info(f"Successfully regenerated: {step_file}")
 
@@ -376,22 +382,30 @@ def list_generated_files():
             'error': True,
             'message': f'Failed to list files: {str(e)}'
         }), 500
+def _find_step_file(filename: str):
+    """Locate a STEP model by name in the output folder, then in the uploads."""
+    if filename.lower().endswith(('.step', '.stp')):
+        names = [filename]
+    else:
+        names = [filename.replace('_generated.py', '').replace('.py', '') + '.step']
+    for folder in (config.STEP_OUTPUT_DIR, config.DATA_DIR / 'uploads'):
+        for name in names:
+            if (folder / name).is_file():
+                return folder / name
+    return None
+
+
 @bp.route('/ocp/<filename>', methods=['GET'])
 def extract_ocp_parameters(filename):
     """
     Extract exact geometric parameters using OCP/CadQuery.
     """
-    base_name = filename.replace('_generated.py', '').replace('.py', '').replace('.step', '')
-    step_file = config.STEP_OUTPUT_DIR / f"{base_name}.step"
-    
-    if not step_file.exists():
-        # Try to find it in the uploads dir if not in outputs
-        step_file = config.DATA_DIR / 'uploads' / f"{base_name}.step"
-        if not step_file.exists():
-            return jsonify({
-                'error': True,
-                'message': f'STEP file not found for {base_name}'
-            }), 404
+    step_file = _find_step_file(filename)
+    if step_file is None:
+        return jsonify({
+            'error': True,
+            'message': f'STEP file not found: {filename}'
+        }), 404
             
     try:
         features = step_analyzer.analyze(str(step_file))
@@ -411,180 +425,37 @@ def extract_ocp_parameters(filename):
 @bp.route('/regenerate-ocp/<filename>', methods=['POST'])
 def regenerate_ocp(filename):
     """
-    Regenerate model based on OCP face edits using intermediate design representation.
-    
-    Flow: OCP Features → Intermediate Design → LLM → SCL JSON → STEP
-    
-    Request body: { 
-        "updates": [{id: "f0", type: "cylinder", radius: 15, location: [X,Y,Z]}, ...], 
-        "original_features": {...} 
+    Apply Parameters-panel face edits directly to the STEP geometry.
+
+    Request body: {
+        "updates": [{"id": "f0", "type": "cylinder", "radius_mm": 15, "location": [X, Y, Z]}, ...]
     }
     """
-    base_name = filename.replace('_generated.py', '').replace('.py', '').replace('.step', '')
-    step_file = config.STEP_OUTPUT_DIR / f"{base_name}.step"
-    
-    if not step_file.exists():
-        step_file = config.DATA_DIR / 'uploads' / f"{base_name}.step"
-        if not step_file.exists():
-            return jsonify({'error': True, 'message': 'Original STEP file not found'}), 404
+    step_file = _find_step_file(filename)
+    if step_file is None:
+        return jsonify({'error': True, 'message': 'Original STEP file not found'}), 404
 
-    data = request.get_json()
+    data = request.get_json(silent=True) or {}
     updates = data.get('updates', [])
-    original_features = data.get('original_features', {})
-    
     if not updates:
         return jsonify({'error': True, 'message': 'No updates provided'}), 400
 
     try:
-        # Step 1: Apply updates to original features
-        api_logger.info(f"[Regen-OCP] Applying {len(updates)} updates to geometry...")
-        updated_features = _apply_updates_to_features(original_features, updates)
-        
-        # Step 2: Convert updated features to intermediate design representation
-        from step_editor.geometric_interpreter import GeometricInterpreter, create_intermediate_prompt
-        
-        interpreter = GeometricInterpreter()
-        intermediate_design = interpreter.interpret(updated_features)
-        
-        api_logger.info(f"[Regen-OCP] Interpreted as: {intermediate_design.get('design_type')}")
-        api_logger.info(f"[Regen-OCP] Design description:\n{interpreter.to_description(intermediate_design)}")
-        
-        # Step 3: Build LLM prompt using intermediate representation
-        system_prompt = create_intermediate_prompt()
-        
-        intermediate_json_str = json.dumps(intermediate_design, indent=2)
-        user_request = f"""{intermediate_json_str}
-
-Additional Context:
-- Original model: {base_name}
-- User modifications: {len(updates)} geometric changes applied
-- Target: Generate parametric SCL JSON that matches this design exactly
-
-Remember:
-- Use sketch_scale that matches real dimensions
-- Position features accurately using moveTo
-- Maintain proper operation types (NewBody, Cut, Join)
-- Output ONLY valid SCL JSON"""
-
-        full_llm_prompt = f"{system_prompt}\n\n{user_request}"
-        
-        # Step 4: Call LLM to generate SCL JSON
-        from services.gemini_service import call_gemini
-        from services.ollama_service import call_ollama
-        
-        api_logger.info(f"[Regen-OCP] Calling LLM with intermediate design (prompt: {len(full_llm_prompt)} chars)")
-        
-        if config.LLM_PROVIDER == "ollama":
-            raw_response = call_ollama(full_llm_prompt, max_tokens=4096, temperature=0.1)
-        else:
-            raw_response = call_gemini(full_llm_prompt, max_tokens=8192, temperature=0.1)
-
-        # Step 5: Parse and validate JSON response
-        api_logger.info(f"[Regen-OCP] Parsing LLM response ({len(raw_response)} chars)...")
-        
-        raw_response = raw_response.strip()
-        
-        # Remove markdown code blocks if present
-        if raw_response.startswith("```"):
-            lines = raw_response.split("\n")
-            lines = lines[1:]
-            for i, line in enumerate(lines):
-                if line.strip().startswith("```"):
-                    lines = lines[:i]
-                    break
-            raw_response = "\n".join(lines).strip()
-        
-        # Extract JSON using regex as fallback
-        if not raw_response.startswith("{"):
-            match = re.search(r"\{[\s\S]*\}", raw_response)
-            if match:
-                raw_response = match.group()
-            else:
-                raise ValueError("No valid JSON object found in LLM response")
-        
-        # Parse the JSON
-        try:
-            scl_json = json.loads(raw_response)
-        except json.JSONDecodeError as e:
-            api_logger.error(f"[Regen-OCP] JSON parsing failed: {e}")
-            api_logger.error(f"[Regen-OCP] Response preview: {raw_response[:500]}...")
-            raise ValueError(f"LLM returned invalid JSON: {str(e)}")
-        
-        # Validate structure
-        if not isinstance(scl_json, dict):
-            raise ValueError("LLM response is not a JSON object")
-        
-        if "parts" not in scl_json:
-            raise ValueError("LLM response missing 'parts' key")
-        
-        if "part_1" not in scl_json.get("parts", {}):
-            raise ValueError("LLM response missing 'part_1' in parts")
-        
-        # Set defaults if missing
-        if "units" not in scl_json:
-            scl_json["units"] = "mm"
-            api_logger.info("[Regen-OCP] Added default units: mm")
-        
-        if "final_name" not in scl_json:
-            scl_json["final_name"] = f"{base_name}_edited"
-            api_logger.info(f"[Regen-OCP] Added default final_name: {scl_json['final_name']}")
-        
-        # Step 6: Generate new STEP from SCL JSON
-        api_logger.info("[Regen-OCP] Generating STEP file from SCL JSON...")
-        pipeline = SynthoCadPipeline()
-        result = pipeline.process_from_json(scl_json)
-        
-        result['base_name'] = base_name
-        result['intermediate_design'] = intermediate_design  # Include for debugging
-        
-        api_logger.info(f"[Regen-OCP] SUCCESS: {result.get('step_file', 'unknown')}")
-        
-        return jsonify(result), 200
-
+        api_logger.info(f"[Regen-OCP] Applying {len(updates)} direct edits to {step_file.name}")
+        result_path = Path(direct_edit.apply_parameter_updates(str(step_file), updates))
+        return jsonify({
+            'status': 'success',
+            'step_file': str(result_path),
+            'step_url': f'/outputs/step/{result_path.name}',
+            'base_name': result_path.stem,
+            'geometry': check_step(result_path),
+        }), 200
     except ValueError as e:
-        api_logger.error(f"[Regen-OCP] Validation error: {str(e)}")
-        return jsonify({'error': True, 'message': f"Invalid response from LLM: {str(e)}"}), 400
-    except json.JSONDecodeError as e:
-        api_logger.error(f"[Regen-OCP] JSON decode error: {str(e)}")
-        return jsonify({'error': True, 'message': f"Failed to parse LLM response: {str(e)}"}), 500
+        api_logger.warning(f"[Regen-OCP] Edit rejected: {e}")
+        return jsonify({'error': True, 'message': str(e)}), 400
     except Exception as e:
         api_logger.error(f"[Regen-OCP] Regeneration failed: {str(e)}", exc_info=True)
         return jsonify({'error': True, 'message': f"Model regeneration failed: {str(e)}"}), 500
-
-
-def _apply_updates_to_features(original_features: Dict, updates: List[Dict]) -> Dict:
-    """
-    Apply user modifications to the original OCP features.
-    
-    This creates a modified feature set that reflects the user's requested changes.
-    """
-    import copy
-    updated = copy.deepcopy(original_features)
-    
-    for update in updates:
-        face_id = update.get('id')
-        face_type = update.get('type')
-        
-        # Find and update the corresponding feature
-        if face_type == 'cylinder':
-            for cyl in updated.get('cylinders', []):
-                if cyl.get('id') == face_id:
-                    if 'radius_mm' in update:
-                        cyl['radius_mm'] = update['radius_mm']
-                    if 'location' in update:
-                        cyl['location'] = update['location']
-                    break
-        
-        elif face_type == 'plane':
-            for plane in updated.get('planes', []):
-                if plane.get('id') == face_id:
-                    if 'dims' in update:
-                        plane['dims'] = update['dims']
-                    if 'location' in update:
-                        plane['location'] = update['location']
-                    break
-    
-    return updated
 
 
 # ── Panel History API ─────────────────────────────────────────────────────────

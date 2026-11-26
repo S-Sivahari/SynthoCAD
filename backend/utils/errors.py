@@ -6,6 +6,7 @@ class ErrorCode(Enum):
     PROMPT_VALIDATION_FAILED = "PROMPT_001"
     JSON_VALIDATION_FAILED = "JSON_001"
     JSON_GENERATION_FAILED = "JSON_002"
+    LLM_UNAVAILABLE = "LLM_001"
     CODEGEN_FAILED = "CODEGEN_001"
     EXECUTION_FAILED = "EXEC_001"
     EXECUTION_TIMEOUT = "EXEC_002"
@@ -47,6 +48,11 @@ class JSONValidationError(SynthoCadError):
 class JSONGenerationError(SynthoCadError):
     def __init__(self, message: str, details: Optional[Dict] = None):
         super().__init__(ErrorCode.JSON_GENERATION_FAILED, message, details)
+
+
+class LLMUnavailableError(SynthoCadError):
+    def __init__(self, message: str, details: Optional[Dict] = None):
+        super().__init__(ErrorCode.LLM_UNAVAILABLE, message, details)
 
 
 class CodeGenerationError(SynthoCadError):

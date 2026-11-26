@@ -681,7 +681,9 @@ async function loadParameters() {
         }
     } else if (!state.currentModel && state.previewFile) {
         try {
-            await api.uploadStepFile(state.previewFile);
+            const uploaded = await api.uploadStepFile(state.previewFile);
+            filename = uploaded.filename;
+            state.uploadedFilename = uploaded.filename;
         } catch (uploadErr) {
             console.warn('Pre-upload for OCP failed:', uploadErr);
             // Continue anyway — the file might already be there from a previous upload.
@@ -2207,6 +2209,7 @@ async function handleGenerate() {
                     : 'Model generated successfully',
                 'success'
             );
+            (result.warnings || []).forEach(warning => showToast(warning, 'warning'));
         } catch (error) {
             showError(error.message);
             showToast(`Error: ${error.message}`, 'error');
@@ -2312,25 +2315,15 @@ async function handleRegenerate() {
         return;
     }
 
-    showLoading('Mapping edits & regenerating model...');
+    showLoading('Regenerating model...');
 
     try {
         // Derive the filename the backend will use to find the STEP file.
-        // For generated models use the STEP filename; for uploads use previewFile.name.
+        // Generated models use the STEP filename; uploads use the name the
+        // server assigned when the panel was loaded, so that face IDs match.
         const filename = state.currentModel
             ? (state.currentModel.ocpFilename || extractFilename(state.currentModel.step_file || state.currentModel.py_file || ''))
-            : state.previewFile.name;
-
-        // If this is an uploaded file, make sure it's on the backend before regenerating.
-        if (!state.currentModel && state.previewFile) {
-            updateLoading('Uploading file to backend...');
-            try {
-                await api.uploadStepFile(state.previewFile);
-            } catch (uploadErr) {
-                console.warn('Re-upload for regeneration failed:', uploadErr);
-                // Continue — the file may already exist from the earlier loadParameters upload.
-            }
-        }
+            : (state.uploadedFilename || state.previewFile.name);
 
         updateLoading('Collecting parameter changes...');
 
@@ -2412,7 +2405,7 @@ async function handleRegenerate() {
             return;
         }
 
-        updateLoading('Mapping geometric edits via LLM...');
+        updateLoading('Applying geometry edits...');
         console.log('Sending updates:', updates);
         
         const result = await api.regenerateOcp(filename, state.ocpFeatures, updates);
@@ -2431,11 +2424,12 @@ async function handleRegenerate() {
             // Reload other panels
             updateLoading('Loading updated model files...');
             await Promise.all([
-                loadJsonContent(state.currentModel.baseName),
-                loadPythonContent(state.currentModel.baseName),
                 loadStepContent(state.currentModel.baseName),
                 loadParameters() // Re-extract new geometry features
             ]);
+            // A direct geometry edit has no JSON or Python source.
+            DOM.jsonViewer().textContent = 'No JSON for a directly edited model';
+            DOM.pythonViewer().textContent = 'No Python source for a directly edited model';
 
             // Load into viewer
             if (result.step_file) {
@@ -2500,6 +2494,10 @@ function handleVisualize() {
 // ========================================
 
 function selectStepFile(file) {
+    // A user upload replaces whatever model was generated or loaded before.
+    state.currentModel = null;
+    state.ocpFeatures = null;
+    state.uploadedFilename = '';
     state.previewFile = file;
     state.selectedEditTemplateId = '';
     state.ratioTemplateId = '';

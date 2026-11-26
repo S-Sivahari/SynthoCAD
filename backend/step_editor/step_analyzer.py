@@ -74,12 +74,8 @@ def analyze(step_path: str) -> Dict[str, Any]:
                 # inward = REVERSED) or an external shaft/boss (FORWARD).
                 is_hole = (face.wrapped.Orientation() == TopAbs_REVERSED)
 
-                # Height of the cylinder from its bounding box.
-                bb = face.BoundingBox()
-                dx = _round(bb.xmax - bb.xmin)
-                dy = _round(bb.ymax - bb.ymin)
-                dz = _round(bb.zmax - bb.zmin)
-                height = _round(max(dx, dy, dz))  # longest dim = cylinder axis
+                # Axial length, read from the surface parameters.
+                height = _round(abs(adaptor.LastVParameter() - adaptor.FirstVParameter()))
 
                 cyl_entry = {
                     "id": f"f{i}",

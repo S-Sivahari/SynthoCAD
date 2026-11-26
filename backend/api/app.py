@@ -1,6 +1,7 @@
-from flask import Flask, jsonify, send_from_directory
+from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 import os
+import posixpath
 import sys
 from pathlib import Path
 
@@ -16,13 +17,23 @@ FRONTEND_DIR = Path(__file__).parent.parent.parent / 'frontend'
 from api.routes import generation_routes, parameter_routes, template_routes, viewer_routes, cleanup_routes, edit_routes
 from utils.logger import api_logger
 from utils.errors import SynthoCadError
+from utils import security
 from core import config
 
 
 def create_app():
     app = Flask(__name__)
-    CORS(app)
-    
+    CORS(app, origins=[security.LOCAL_ORIGIN_PATTERN])
+
+    @app.before_request
+    def guard_request():
+        reason = security.rejection_reason(
+            request.method, request.host, request.headers.get('Origin')
+        )
+        if reason:
+            api_logger.warning(f"Refused {request.method} {request.path}: {reason}")
+            return jsonify({'error': True, 'message': reason}), 403
+
     # Register all blueprints
     app.register_blueprint(generation_routes.bp, url_prefix='/api/v1/generate')
     app.register_blueprint(parameter_routes.bp, url_prefix='/api/v1/parameters')
@@ -45,13 +56,17 @@ def create_app():
             return jsonify({'error': 'Not found'}), 404
         return send_from_directory(FRONTEND_DIR, filename)
 
-    # Serve static files from outputs directory
+    # Serve generated files. Only these folders under outputs/ are public.
+    public_output_dirs = {'step', 'py', 'json', 'previews', 'glb'}
 
-    @app.route('/outputs/<path:subpath>/<filename>')
-    def serve_output_file(subpath, filename):
+    @app.route('/outputs/<path:filepath>')
+    def serve_output_file(filepath):
         """Serve generated files (JSON, Python, STEP, images) from outputs directory"""
-        output_dir = Path(__file__).parent.parent.parent / 'outputs' / subpath
-        return send_from_directory(output_dir, filename)
+        normalized = posixpath.normpath(filepath)
+        if normalized.split('/')[0] not in public_output_dirs:
+            return jsonify({'error': True, 'message': 'Not found'}), 404
+        # send_from_directory refuses paths that escape the base directory.
+        return send_from_directory(config.OUTPUT_DIR, normalized)
 
     @app.route('/data/uploads/<filename>')
     def serve_data_upload(filename):
@@ -123,9 +138,10 @@ if __name__ == '__main__':
     app = create_app()
     port = int(os.environ.get('PORT', 5000))
     debug = os.environ.get('FLASK_DEBUG', '0') == '1'
-    api_logger.info(f"Starting SynthoCAD API server on port {port}...")
+    host = security.bind_host()
+    api_logger.info(f"Starting SynthoCAD API server on {host}:{port}...")
     if os.environ.get('USE_WAITRESS', '0') == '1' and not debug:
         from waitress import serve
-        serve(app, host='0.0.0.0', port=port, threads=4)
+        serve(app, host=host, port=port, threads=4)
     else:
-        app.run(host='0.0.0.0', port=port, debug=debug)
+        app.run(host=host, port=port, debug=debug)

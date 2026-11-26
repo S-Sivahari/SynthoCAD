@@ -1,3 +1,4 @@
+import math
 import os
 import re
 import sys
@@ -9,13 +10,17 @@ from pathlib import Path
 from typing import Dict, Any, List, Set
 
 import cadquery as cq
+from OCP.BRepAdaptor import BRepAdaptor_Surface
 from OCP.BRepAlgoAPI import BRepAlgoAPI_Defeaturing
 from OCP.TopTools import TopTools_ListOfShape
 from OCP.BRepPrimAPI import BRepPrimAPI_MakePrism
+from OCP.GeomAbs import GeomAbs_Cylinder
 from OCP.gp import gp_Vec
+from OCP.TopAbs import TopAbs_REVERSED
 
 from step_editor import step_analyzer
 from core import config
+from core.geometry_check import GeometryError, check_step
 from utils.logger import setup_logger
 
 logger = setup_logger('synthocad.step_editor', 'step_editor.log')
@@ -23,51 +28,44 @@ logger = setup_logger('synthocad.step_editor', 'step_editor.log')
 # ---------------------------------------------------------------------------
 # Isolated boolean helper
 # ---------------------------------------------------------------------------
-_RESIZE_WORKER = """
+_CYLINDER_WORKER = """
 import sys, json, cadquery as cq
 p = json.loads(sys.argv[1])
-model = cq.importers.importStep(p['step_in'])
-plane = cq.Plane(origin=cq.Vector(*p['loc']), normal=cq.Vector(*p['axis']))
-old_r  = p['old_radius']
-new_r  = p['new_radius']
-tool_h = p['tool_h']
-tol    = p['tol']
-if p['is_hole']:
-    fill   = cq.Workplane(plane).circle(old_r + tol).extrude(tool_h, both=True)
-    filled = model.union(fill)
-    cut    = cq.Workplane(plane).circle(new_r).extrude(tool_h, both=True)
-    result = filled.cut(cut)
-else:
-    if new_r < old_r:
-        outer  = cq.Workplane(plane).circle(old_r + tol).extrude(tool_h, both=True)
-        inner  = cq.Workplane(plane).circle(new_r).extrude(tool_h, both=True)
-        sleeve = outer.cut(inner)
-        result = model.cut(sleeve)
-    else:
-        tool   = cq.Workplane(plane).circle(new_r).extrude(tool_h, both=True)
-        result = model.union(tool)
-cq.exporters.export(result, p['step_out'])
-"""
+model  = cq.importers.importStep(p['step_in'])
+base   = cq.Vector(*p['base'])
+moved  = base + cq.Vector(*p['delta'])
+axis   = cq.Vector(*p['axis'])
+old_r, new_r, height, tol = p['old_radius'], p['new_radius'], p['height'], p['tol']
+is_hole = p['is_hole']
 
-_REPOSITION_WORKER = """
-import sys, json, cadquery as cq
-p = json.loads(sys.argv[1])
-model = cq.importers.importStep(p['step_in'])
-old_plane = cq.Plane(origin=cq.Vector(*p['old_loc']), normal=cq.Vector(*p['axis']))
-new_plane = cq.Plane(origin=cq.Vector(*p['new_loc']), normal=cq.Vector(*p['axis']))
-radius = p['radius']
-tool_h = p['tool_h']
-tol    = p['tol']
-if p['is_hole']:
-    fill   = cq.Workplane(old_plane).circle(radius + tol).extrude(tool_h, both=True)
-    model  = model.union(fill)
-    cut    = cq.Workplane(new_plane).circle(radius).extrude(tool_h, both=True)
-    result = model.cut(cut)
+def ring(origin, outer, inner=0.0):
+    wp = cq.Workplane(cq.Plane(origin=origin, normal=axis)).circle(outer)
+    if inner > tol:
+        wp = wp.circle(inner)
+    return wp.extrude(height)
+
+def volume(wp):
+    return sum(s.Volume() for s in wp.solids().vals())
+
+def cut_checked(target, tool):
+    result = target.cut(tool)
+    if volume(target) - volume(result) <= 1e-6:
+        raise ValueError('There is no material to cut at the requested position.')
+    return result
+
+# Tools span exactly the length of the existing cylinder, so nothing can
+# protrude beyond the part.
+if cq.Vector(*p['delta']).Length < 1e-9:
+    grow = new_r > old_r
+    outer, inner = (new_r, old_r - tol) if grow else (old_r + tol, new_r)
+    if is_hole != grow:
+        result = model.union(ring(base, outer, inner))
+    else:
+        result = cut_checked(model, ring(base, outer, inner))
+elif is_hole:
+    result = cut_checked(model.union(ring(base, old_r + tol)), ring(moved, new_r))
 else:
-    outer  = cq.Workplane(old_plane).circle(radius + tol).extrude(tool_h, both=True)
-    model  = model.cut(outer)
-    boss   = cq.Workplane(new_plane).circle(radius).extrude(tool_h)
-    result = model.union(boss)
+    result = model.cut(ring(base, old_r + tol)).union(ring(moved, new_r))
 cq.exporters.export(result, p['step_out'])
 """
 
@@ -90,87 +88,13 @@ else:
     tool = cq.Workplane(plane).circle(radius).extrude(height)
 if is_hole:
     result = model.cut(tool)
+    before = sum(s.Volume() for s in model.solids().vals())
+    if before - sum(s.Volume() for s in result.solids().vals()) <= 1e-6:
+        raise ValueError('There is no material to cut at the requested position.')
 else:
     result = model.union(tool)
 cq.exporters.export(result, p['step_out'])
 """
-
-
-def _isolated_cyl_resize(
-    current_model: "cq.Workplane",
-    loc: list, axis: list,
-    old_radius: float, new_radius: float,
-    is_hole: bool, tool_h: float,
-    timeout: int = 120,
-) -> "cq.Workplane":
-    """
-    Run the full cylinder resize inside an isolated subprocess so that a
-    C-level OCC abort() cannot kill the Flask process.
-    Returns the resized model on success; raises ValueError on crash/timeout.
-    """
-    tmp_in  = tempfile.NamedTemporaryFile(suffix='.step', delete=False)
-    tmp_out = tempfile.NamedTemporaryFile(suffix='.step', delete=False)
-    tmp_in.close()
-    tmp_out.close()
-    try:
-        logger.info("[Execute] Exporting model to temp STEP for isolated boolean...")
-        cq.exporters.export(current_model, tmp_in.name)
-
-        params = json.dumps({
-            'step_in':    tmp_in.name,
-            'step_out':   tmp_out.name,
-            'loc':        loc,
-            'axis':       axis,
-            'old_radius': old_radius,
-            'new_radius': new_radius,
-            'is_hole':    is_hole,
-            'tool_h':     tool_h,
-            'tol':        0.05,
-        })
-
-        logger.info(
-            f"[Execute] Spawning isolated boolean subprocess "
-            f"(is_hole={is_hole}, new_r={new_radius}, timeout={timeout}s)..."
-        )
-        try:
-            proc = subprocess.run(
-                [sys.executable, '-c', _RESIZE_WORKER, params],
-                timeout=timeout,
-                capture_output=True,
-                text=True,
-            )
-        except subprocess.TimeoutExpired:
-            raise ValueError(
-                f"Boolean operation timed out after {timeout}s. "
-                "Model is likely too complex for this operation."
-            )
-
-        if proc.returncode != 0:
-            stderr = proc.stderr.strip() or "(no stderr)"
-            logger.error(
-                f"[Execute] Isolated boolean subprocess failed "
-                f"(exit {proc.returncode}): {stderr}"
-            )
-            raise ValueError(
-                f"Boolean operation crashed (exit {proc.returncode}). "
-                f"OCC likely aborted on the complex solid. Details: {stderr}"
-            )
-
-        if not os.path.exists(tmp_out.name) or os.path.getsize(tmp_out.name) == 0:
-            raise ValueError(
-                "Boolean subprocess reported success but output STEP is missing/empty."
-            )
-
-        logger.info("[Execute] Isolated boolean succeeded. Loading result...")
-        result = cq.importers.importStep(tmp_out.name)
-        logger.info("[Execute] Result loaded successfully.")
-        return result
-    finally:
-        for path in (tmp_in.name, tmp_out.name):
-            try:
-                os.unlink(path)
-            except OSError:
-                pass
 
 
 def _run_isolated_worker(worker_script: str, params: dict, label: str, timeout: int = 120) -> "cq.Workplane":
@@ -204,14 +128,91 @@ def _run_isolated_worker(worker_script: str, params: dict, label: str, timeout: 
     return cq.importers.importStep(params['step_out'])
 
 
-def _isolated_reposition(
+def _cylinder_span(faces: list, index: int) -> Dict[str, Any]:
+    """Find the full axial extent of the cylinder that face *index* belongs to.
+
+    A single hole or boss is often split into several faces, so coaxial faces of
+    equal radius that touch each other are treated as one cylinder.
+    """
+    def describe(face):
+        surface = BRepAdaptor_Surface(face.wrapped)
+        if surface.GetType() != GeomAbs_Cylinder:
+            return None
+        cylinder = surface.Cylinder()
+        origin, direction = cylinder.Axis().Location(), cylinder.Axis().Direction()
+        return {
+            "radius": cylinder.Radius(),
+            "origin": cq.Vector(origin.X(), origin.Y(), origin.Z()),
+            "axis": cq.Vector(direction.X(), direction.Y(), direction.Z()),
+            "u": abs(surface.LastUParameter() - surface.FirstUParameter()),
+            "v": (surface.FirstVParameter(), surface.LastVParameter()),
+            "is_hole": face.wrapped.Orientation() == TopAbs_REVERSED,
+        }
+
+    target = describe(faces[index])
+    if target is None:
+        raise ValueError(f"Face f{index} is not cylindrical.")
+    origin, axis = target["origin"], target["axis"]
+
+    coaxial = []
+    for face in faces:
+        other = describe(face)
+        if other is None:
+            continue
+        offset = other["origin"] - origin
+        if (abs(abs(other["axis"].dot(axis)) - 1) > 1e-6
+                or (offset - axis * offset.dot(axis)).Length > 1e-3):
+            continue
+        sign = 1 if other["axis"].dot(axis) > 0 else -1
+        ends = sorted(offset.dot(axis) + sign * v for v in other["v"])
+        coaxial.append({**other, "start": ends[0], "end": ends[1]})
+
+    same = [c for c in coaxial
+            if c["is_hole"] == target["is_hole"] and abs(c["radius"] - target["radius"]) < 1e-3]
+    start, end = sorted(target["v"])
+    group = []
+    grew = True
+    while grew:
+        grew = False
+        for c in list(same):
+            if c["start"] <= end + 1e-3 and c["end"] >= start - 1e-3:
+                start, end = min(start, c["start"]), max(end, c["end"])
+                group.append(c)
+                same.remove(c)
+                grew = True
+
+    coverage = sum(c["u"] * (c["end"] - c["start"]) for c in group) / (2 * math.pi * (end - start))
+    if coverage < 0.75:
+        raise ValueError(
+            f"Face f{index} is only part of a cylinder (such as a fillet or rounded "
+            "edge), so it cannot be resized or moved this way."
+        )
+
+    hollow = any(
+        c["is_hole"] and c["radius"] < target["radius"] - 1e-3
+        and c["start"] < end - 1e-3 and c["end"] > start + 1e-3
+        for c in coaxial
+    )
+    return {
+        "base": origin + axis * start,
+        "axis": axis,
+        "height": end - start,
+        "radius": target["radius"],
+        "origin": origin,
+        "is_hole": target["is_hole"],
+        "hollow_boss": hollow and not target["is_hole"],
+    }
+
+
+def _isolated_modify_cylinder(
     current_model: "cq.Workplane",
-    old_loc: list, new_loc: list, axis: list,
-    radius: float, height: float,
-    is_hole: bool, timeout: int = 120,
+    span: Dict[str, Any],
+    new_radius: float,
+    delta: "cq.Vector",
+    timeout: int = 120,
 ) -> "cq.Workplane":
-    """Move an existing hole/boss from old_loc to new_loc in an isolated subprocess."""
-    tool_h = max(height * 3.0, 50.0)
+    """Resize and/or move a hole or boss in an isolated subprocess, so that a
+    C-level OCC abort() cannot kill the Flask process."""
     tmp_in  = tempfile.NamedTemporaryFile(suffix='.step', delete=False)
     tmp_out = tempfile.NamedTemporaryFile(suffix='.step', delete=False)
     tmp_in.close(); tmp_out.close()
@@ -219,10 +220,12 @@ def _isolated_reposition(
         cq.exporters.export(current_model, tmp_in.name)
         params = {
             'step_in': tmp_in.name, 'step_out': tmp_out.name,
-            'old_loc': old_loc, 'new_loc': new_loc, 'axis': axis,
-            'radius': radius, 'tool_h': tool_h, 'tol': 0.05, 'is_hole': is_hole,
+            'base': span['base'].toTuple(), 'axis': span['axis'].toTuple(),
+            'height': span['height'], 'old_radius': span['radius'],
+            'new_radius': new_radius, 'delta': delta.toTuple(),
+            'is_hole': span['is_hole'], 'tol': 0.01,
         }
-        return _run_isolated_worker(_REPOSITION_WORKER, params, 'Reposition', timeout)
+        return _run_isolated_worker(_CYLINDER_WORKER, params, 'Cylinder edit', timeout)
     finally:
         for p in (tmp_in.name, tmp_out.name):
             try: os.unlink(p)
@@ -621,91 +624,33 @@ def execute_action(step_path: str, commands: List[dict], original_features: dict
                 logger.error(f"Face extrude failed: {e}")
                 raise ValueError(f"Failed to extrude face {face_id}. Overlapping topology issues?")
                 
-        elif action == "resize_hole":
-            new_radius = float(command.get("new_radius", 0))
+        elif action in ("resize_hole", "reposition"):
+            span = _cylinder_span(faces, idx)
+
+            new_radius = float(command.get("new_radius", span["radius"]))
             if new_radius <= 0:
-                raise ValueError("Invalid new_radius for resize_hole.")
+                raise ValueError("new_radius must be greater than 0.")
 
-            all_cyl_ids = [c["id"] for c in original_features.get("cylinders", [])]
-            logger.info(
-                f"[Execute] resize_hole: looking for {face_id!r} among "
-                f"{len(all_cyl_ids)} cylinders. First 10 IDs: {all_cyl_ids[:10]}"
-            )
-
-            cyl_data = next(
-                (c for c in original_features.get("cylinders", []) if c["id"] == face_id),
-                None,
-            )
-            if not cyl_data:
-                logger.error(
-                    f"[Execute] face {face_id!r} NOT found in cylinder list. "
-                    f"All cylinder IDs: {all_cyl_ids}"
-                )
-                raise ValueError(
-                    f"Could not find face {face_id} in cylinder features. "
-                    f"Available cylinder IDs: {all_cyl_ids}"
-                )
-
-            logger.info(
-                f"[Execute] cyl_data for {face_id}: radius={cyl_data['radius_mm']}, "
-                f"is_hole={cyl_data.get('is_hole')}, height={cyl_data.get('height_mm')}, "
-                f"loc={cyl_data['location']}, axis={cyl_data['axis']}"
-            )
-
-            loc        = cyl_data["location"]
-            axis       = cyl_data["axis"]
-            old_radius = float(cyl_data["radius_mm"])
-            is_hole    = bool(cyl_data.get("is_hole", True))
-            height     = float(cyl_data.get("height_mm", 200))
-
-            # Generous extrusion height - spans the full cylinder regardless of
-            # where loc sits relative to the face centre.
-            tool_h = max(height * 3.0, 50.0)
-
-            logger.info(
-                f"[Execute] Dispatching to isolated subprocess: "
-                f"is_hole={is_hole}, old_r={old_radius}, new_r={new_radius}, "
-                f"tool_h={tool_h:.2f}, loc={loc}, axis={axis}"
-            )
-            current_model = _isolated_cyl_resize(
-                current_model,
-                loc=loc, axis=axis,
-                old_radius=old_radius, new_radius=new_radius,
-                is_hole=is_hole, tool_h=tool_h,
-            )
-            logger.info(f"[Execute] resize_hole completed for {face_id}")
-
-        elif action == "reposition":
+            delta = cq.Vector(0, 0, 0)
             new_loc = command.get("new_location")
-            if not new_loc or len(new_loc) != 3:
+            if action == "reposition" and not new_loc:
                 raise ValueError("reposition requires 'new_location': [x, y, z]")
+            if new_loc:
+                if len(new_loc) != 3:
+                    raise ValueError("'new_location' must be [x, y, z]")
+                delta = cq.Vector(*[float(v) for v in new_loc]) - span["origin"]
+                if delta.Length > 1e-6 and span["hollow_boss"]:
+                    raise ValueError("Moving a hollow boss or tube is not supported.")
 
-            cyl_data = next(
-                (c for c in original_features.get("cylinders", []) if c["id"] == face_id),
-                None,
-            )
-            if not cyl_data:
-                raise ValueError(
-                    f"Could not find face {face_id} in cylinder features for reposition. "
-                    f"Available IDs: {[c['id'] for c in original_features.get('cylinders', [])]}"
-                )
-
-            old_loc    = cyl_data["location"]
-            axis       = cyl_data["axis"]
-            radius     = float(cyl_data["radius_mm"])
-            height     = float(cyl_data.get("height_mm", 50))
-            is_hole    = bool(cyl_data.get("is_hole", True))
+            if delta.Length <= 1e-6 and abs(new_radius - span["radius"]) <= 1e-6:
+                logger.info(f"[Execute] {face_id}: nothing to change")
+                continue
 
             logger.info(
-                f"[Execute] Repositioning {face_id}: {old_loc} -> {new_loc}, "
-                f"r={radius}, is_hole={is_hole}"
+                f"[Execute] Cylinder {face_id}: r {span['radius']} -> {new_radius}, "
+                f"move {delta.toTuple()}, length {span['height']:.3f}, is_hole={span['is_hole']}"
             )
-            current_model = _isolated_reposition(
-                current_model,
-                old_loc=old_loc, new_loc=new_loc, axis=axis,
-                radius=radius, height=height, is_hole=is_hole,
-            )
-            logger.info(f"[Execute] Reposition completed for {face_id}")
+            current_model = _isolated_modify_cylinder(current_model, span, new_radius, delta)
 
         elif action == "create_cylinder":
             loc     = command.get("location", [0.0, 0.0, 0.0])
@@ -802,6 +747,11 @@ def execute_action(step_path: str, commands: List[dict], original_features: dict
     except Exception as e:
         logger.error(f"[Execute] STEP export failed: {e}", exc_info=True)
         raise ValueError(f"Failed to export edited STEP file: {e}")
+    try:
+        check_step(out_path)
+    except GeometryError as e:
+        out_path.unlink(missing_ok=True)
+        raise ValueError(f"The edit produced unusable geometry: {e}")
     logger.info(f"[Execute] Export complete: {out_path}")
     
     return {

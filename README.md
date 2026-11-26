@@ -27,6 +27,8 @@ python api/app.py
 
 **Note:** The Flask backend automatically serves the frontend on port 5000. You don't need a separate frontend server.
 
+**Network access:** the server only accepts connections from your own machine. It has no authentication, so set `HOST=0.0.0.0` (and `ALLOWED_HOSTS=your.domain`) only behind something that does.
+
 ### Web Interface (Development Mode - Optional)
 ```bash
 # Only needed for frontend development with hot-reload

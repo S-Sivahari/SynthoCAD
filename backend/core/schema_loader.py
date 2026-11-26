@@ -190,41 +190,63 @@ def _format_validation_rules(schema: Dict[str, Any]) -> str:
 
 # ── Public prompt builders ──────────────────────────────────────────────────
 
-def build_generation_prompt() -> str:
-    """Build the system prompt for NL → SCL JSON generation.
+# One unit convention, matching what CadQueryGenerator actually does. The
+# schema's older "normalized 0-1" guidance is deliberately not sent to the LLM.
+_GENERATION_PREAMBLE = """You are an expert parametric CAD engineer. Convert natural language descriptions into valid SCL (SynthoCAD Language) JSON.
 
-    This replaces the old hardcoded ``LLM_SYSTEM_PROMPT`` in main.py.
-    It feeds the LLM the full schema definitions, examples, conversion
-    instructions, and validation rules from ``scl_schema.json``.
-    """
-    preamble = (
-        "You are an expert parametric CAD engineer. Convert natural language "
-        "descriptions into valid SCL (SynthoCAD Language) JSON.\n\n"
-        "ABSOLUTE OUTPUT CONTRACT — VIOLATIONS WILL BREAK THE PIPELINE:\n"
-        "• Output ONLY a single raw JSON object.\n"
-        "• Start with { and end with } — nothing before or after.\n"
-        "• NO markdown fences (no ```json, no ```).\n"
-        "• NO comments of any kind — // single-line, /* block */, or \"_comment\" keys are ALL forbidden.\n"
-        "• NO trailing commas after the last item in any object or array.\n"
-        "• NO explanation, NO preamble, NO notes outside the JSON object.\n\n"
-        "STRUCTURAL RULES:\n"
-        "1. Always include \"units\": \"mm\".\n"
-        "2. First part (part_1) MUST use \"NewBodyFeatureOperation\" inside extrusion.operation or revolve.operation.\n"
-        "3. Parts numbered sequentially: part_1, part_2, part_3...\n"
-        "4. Each part needs EXACTLY ONE of: sketch+extrusion, revolve_profile+revolve, or hole_feature.\n"
-        "5. Sketch coordinates are normalized (0.0-1.0), then sketch_scale converts to real mm.\n"
-        "6. The 'operation' property MUST be inside 'extrusion' or 'revolve', NOT on the part itself.\n"
-        "7. Valid operations: NewBodyFeatureOperation (part_1 only), JoinFeatureOperation, CutFeatureOperation, IntersectFeatureOperation.\n\n"
-        "COMMON MISTAKE TO AVOID:\n"
-        "❌ WRONG: \"part_2\": { \"operation\": \"CutFeatureOperation\", \"sketch\": {...} }\n"
-        "✅ CORRECT: \"part_2\": { \"sketch\": {...}, \"extrusion\": { \"operation\": \"CutFeatureOperation\", ... } }\n\n"
-    )
+OUTPUT: a single raw JSON object only. No markdown, comments, "_comment" keys or trailing commas.
+
+UNITS (follow exactly):
+- Every length is a real value in millimetres. Never normalise or rescale a dimension.
+- "sketch_scale" is always 1.
+- Always include "units": "mm", "final_name" and "final_shape".
+
+COORDINATES:
+- Z is up.
+- sketch + extrusion: the sketch lies in the XY plane at the Translation Vector and extrudes towards +Z. A part 50 mm tall has extrude_depth_towards_normal 50.
+- loop_1 of a face is the outer outline. Additional loops in the SAME face become holes in it. Each loop is closed.
+- revolve_profile + revolve: profile points are [radius, height] pairs; height runs along +Z. Draw the closed half cross-section on the positive-radius side, with axis [0,0,1] and origin [0,0,0].
+- hole_feature: a cylinder at position [x, y] that cuts from the Translation Vector towards +Z for "depth" mm.
+- For features on side walls (for example holes through a vertical bracket leg), set Euler Angles so the extrusion direction is normal to that wall, and work out the Translation Vector so the tool passes fully through the material.
+
+STRUCTURE:
+- Parts are numbered part_1, part_2, ... and applied in order.
+- Each part has exactly one of: sketch + extrusion, revolve_profile + revolve, or hole_feature.
+- "operation" goes inside "extrusion" or "revolve", never directly on the part.
+- part_1 uses NewBodyFeatureOperation. Later parts use JoinFeatureOperation, CutFeatureOperation or IntersectFeatureOperation.
+- Joined parts must touch or overlap so the result is one solid.
+- The overall bounding box must match the requested outer dimensions exactly.
+"""
+
+_GENERATION_EXAMPLE = {
+    "final_name": "Plate_With_Hole", "final_shape": "Plate", "units": "mm",
+    "parts": {"part_1": {
+        "coordinate_system": {"Euler Angles": [0, 0, 0], "Translation Vector": [0, 0, 0]},
+        "sketch": {"face_1": {
+            "loop_1": {
+                "line_1": {"Start Point": [0, 0], "End Point": [80, 0]},
+                "line_2": {"Start Point": [80, 0], "End Point": [80, 50]},
+                "line_3": {"Start Point": [80, 50], "End Point": [0, 50]},
+                "line_4": {"Start Point": [0, 50], "End Point": [0, 0]},
+            },
+            "loop_2": {"circle_1": {"Center": [40, 25], "Radius": 6}},
+        }},
+        "extrusion": {
+            "extrude_depth_towards_normal": 8, "extrude_depth_opposite_normal": 0,
+            "sketch_scale": 1, "operation": "NewBodyFeatureOperation",
+        },
+        "description": {"name": "Plate", "shape": "Box", "length": 80, "width": 50, "height": 8},
+    }},
+}
+
+
+def build_generation_prompt() -> str:
+    """Build the system prompt for NL → SCL JSON generation."""
     sections = [
-        preamble,
+        _GENERATION_PREAMBLE,
         _format_definitions(SCL_SCHEMA),
-        _format_examples(SCL_SCHEMA),
-        _format_llm_instructions(SCL_SCHEMA),
-        _format_validation_rules(SCL_SCHEMA),
+        "\n=== EXAMPLE: 80 x 50 x 8 mm plate with a 12 mm hole ===",
+        json.dumps(_GENERATION_EXAMPLE),
     ]
     return "\n".join(s for s in sections if s)
 

@@ -23,6 +23,10 @@ class FreeCADInstanceGenerator:
             "/Applications/FreeCAD.app/Contents/MacOS/FreeCAD"
         ]
         
+        configured = os.environ.get("FREECAD_PATH")
+        if configured:
+            common_paths.insert(0, configured)
+
         for path in common_paths:
             if Path(path).exists():
                 return path

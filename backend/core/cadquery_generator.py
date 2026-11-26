@@ -3,6 +3,40 @@ import math
 from pathlib import Path
 from typing import Optional
 
+from utils.security import safe_name
+
+
+def _num(value) -> float:
+    """Coerce a JSON value to a finite number before it is written into code."""
+    number = float(value)
+    if not math.isfinite(number):
+        raise ValueError(f"Non-finite number in CAD JSON: {value!r}")
+    return number
+
+
+def _vec(values, size):
+    if len(values) < size:
+        raise ValueError(f"Expected {size} numbers, got {values!r}")
+    return [_num(v) for v in values[:size]]
+
+
+def _comment(text) -> str:
+    """Keep free text on a single comment line."""
+    return "".join(c if c.isprintable() else " " for c in str(text))[:200]
+
+
+def _in_sketch_plane(vector):
+    """Convert a revolve axis or origin to the 2D frame of the XZ sketch plane.
+
+    Revolve profiles are drawn as [X, Z] points, but CadQuery reads the axis in
+    local sketch coordinates, whose third component is the plane normal. A
+    global Z axis such as [0, 0, 1] therefore has to become local [0, 1, 0],
+    otherwise the profile spins around its own normal and has no volume. The
+    value may be given along Z or along local Y; both mean "up the sketch".
+    """
+    x, y, z = _vec(vector, 3)
+    return [x, z if abs(z) > 1e-9 else y, 0.0]
+
 
 class CadQueryGenerator:
     def __init__(self, json_data, output_name: Optional[str] = None):
@@ -29,28 +63,21 @@ class CadQueryGenerator:
         result_var = "result"
 
         for part_name, part_data in sorted_parts:
-            part_num = part_name.split("_")[1]
+            part_num = str(int(part_name.split("_")[1]))
             desc_name = part_data.get("description", {}).get("name", "Feature")
-            self.add_line(f"# --- {part_name}: {desc_name} ---")
+            self.add_line(f"# --- part_{part_num}: {_comment(desc_name)} ---")
             self.generate_part(part_data, part_num, result_var)
             self.add_line("")
 
-        if self.output_name:
-            safe_name = self.output_name
-        else:
-            final_name = self.data.get("final_name", "output")
-            if not final_name or final_name.strip() == "":
-                final_name = "output"
-            safe_name = final_name.replace(" ", "_").replace("/", "_")
-
-        self.add_line(f"cq.exporters.export({result_var}, '{safe_name}.step')")
+        file_stem = safe_name(self.output_name or self.data.get("final_name"))
+        self.add_line(f"cq.exporters.export({result_var}, '{file_stem}.step')")
 
         return "\n".join(self.code_lines)
 
     def generate_part(self, part, part_num, result_var):
         coord_sys = part.get("coordinate_system", {})
-        euler = coord_sys.get("Euler Angles", [0, 0, 0])
-        trans = coord_sys.get("Translation Vector", [0, 0, 0])
+        euler = _vec(coord_sys.get("Euler Angles", [0, 0, 0]), 3)
+        trans = _vec(coord_sys.get("Translation Vector", [0, 0, 0]), 3)
 
         has_sketch = "sketch" in part
         has_revolve = "revolve_profile" in part
@@ -69,74 +96,83 @@ class CadQueryGenerator:
         if "post_processing" in part:
             for proc in part["post_processing"]:
                 if "radius" in proc:
-                    self.generate_fillet(proc, result_var)
+                    self.generate_edge_treatment("fillet", proc["radius"], proc, result_var)
                 elif "distance" in proc:
-                    self.generate_chamfer(proc, result_var)
+                    self.generate_edge_treatment("chamfer", proc["distance"], proc, result_var)
 
-    def generate_sketch_extrusion(self, part, part_num, result_var, euler, trans):
-        sketch = part["sketch"]
-        extrusion = part["extrusion"]
+    def generate_profile(self, loop_data, scale):
+        """Draw one sketch loop on the current workplane."""
+        items = []
+        for key in loop_data:
+            for kind in ("line", "arc", "circle"):
+                if key.startswith(f"{kind}_"):
+                    items.append((int(key.split("_")[1]), kind, loop_data[key]))
+        items.sort(key=lambda x: x[0])
 
-        operation = extrusion["operation"]
-        scale = extrusion["sketch_scale"]
-        depth_normal = extrusion["extrude_depth_towards_normal"]
-        depth_opposite = extrusion.get("extrude_depth_opposite_normal", 0)
-        draft_angle = extrusion.get("draft_angle", 0)
+        def point(values):
+            x, y = _vec(values, 2)
+            return x * scale, y * scale
 
-        self.add_line(f"wp = cq.Workplane('XY').transformed(")
+        for idx, (_, item_type, item_data) in enumerate(items):
+            if item_type == "circle":
+                cx, cy = point(item_data["Center"])
+                radius = _num(item_data["Radius"]) * scale
+                self.add_line(f"wp = wp.moveTo({cx}, {cy}).circle({radius})")
+                continue
+
+            if idx == 0:
+                sx, sy = point(item_data["Start Point"])
+                self.add_line(f"wp = wp.moveTo({sx}, {sy})")
+
+            ex, ey = point(item_data["End Point"])
+            if item_type == "line":
+                self.add_line(f"wp = wp.lineTo({ex}, {ey})")
+            else:
+                mx, my = point(item_data["Mid Point"])
+                self.add_line(f"wp = wp.threePointArc(({mx}, {my}), ({ex}, {ey}))")
+
+        if items and not any(t == "circle" for _, t, _ in items):
+            self.add_line("wp = wp.close()")
+
+    def generate_loops(self, faces_data, scale):
+        faces = sorted(faces_data.items(), key=lambda x: int(x[0].split("_")[1]))
+        for _, face_data in faces:
+            loops = sorted(face_data.items(), key=lambda x: int(x[0].split("_")[1]))
+            for _, loop_data in loops:
+                self.generate_profile(loop_data, scale)
+
+    def start_workplane(self, plane, euler, trans):
+        self.add_line(f"wp = cq.Workplane('{plane}').transformed(")
         self.add_line(f"    offset=({trans[0]}, {trans[1]}, {trans[2]}),")
         self.add_line(f"    rotate=({euler[0]}, {euler[1]}, {euler[2]})")
         self.add_line(")")
 
-        faces = sorted(sketch.items(), key=lambda x: int(x[0].split("_")[1]))
+    def combine(self, part_num, operation, result_var):
+        if part_num == "1":
+            self.add_line(f"{result_var} = wp")
+            return
+        op_map = {
+            "NewBodyFeatureOperation": "union",
+            "JoinFeatureOperation": "union",
+            "CutFeatureOperation": "cut",
+            "IntersectFeatureOperation": "intersect"
+        }
+        op_method = op_map.get(operation, "union")
+        self.add_line(f"{result_var} = {result_var}.{op_method}(wp)")
 
-        for face_idx, (face_name, face_data) in enumerate(faces):
-            loops = sorted(face_data.items(), key=lambda x: int(x[0].split("_")[1]))
+    def generate_sketch_extrusion(self, part, part_num, result_var, euler, trans):
+        extrusion = part["extrusion"]
 
-            for loop_idx, (loop_name, loop_data) in enumerate(loops):
-                items = []
-                for key in loop_data:
-                    if key.startswith("line_"):
-                        items.append((int(key.split("_")[1]), "line", loop_data[key]))
-                    elif key.startswith("arc_"):
-                        items.append((int(key.split("_")[1]), "arc", loop_data[key]))
-                    elif key.startswith("circle_"):
-                        items.append((int(key.split("_")[1]), "circle", loop_data[key]))
+        scale = _num(extrusion["sketch_scale"])
+        depth_normal = _num(extrusion["extrude_depth_towards_normal"])
+        depth_opposite = _num(extrusion.get("extrude_depth_opposite_normal", 0))
+        draft_angle = _num(extrusion.get("draft_angle") or 0)
 
-                items.sort(key=lambda x: x[0])
-
-                for idx, (num, item_type, item_data) in enumerate(items):
-                    if item_type == "circle":
-                        center = item_data["Center"]
-                        radius = item_data["Radius"]
-                        scaled_center = [center[0] * scale, center[1] * scale]
-                        scaled_radius = radius * scale
-                        self.add_line(f"wp = wp.moveTo({scaled_center[0]}, {scaled_center[1]}).circle({scaled_radius})")
-                    elif item_type == "line":
-                        if idx == 0:
-                            start = item_data["Start Point"]
-                            scaled_start = [start[0] * scale, start[1] * scale]
-                            self.add_line(f"wp = wp.moveTo({scaled_start[0]}, {scaled_start[1]})")
-                        end = item_data["End Point"]
-                        scaled_end = [end[0] * scale, end[1] * scale]
-                        self.add_line(f"wp = wp.lineTo({scaled_end[0]}, {scaled_end[1]})")
-                    elif item_type == "arc":
-                        if idx == 0:
-                            start = item_data["Start Point"]
-                            scaled_start = [start[0] * scale, start[1] * scale]
-                            self.add_line(f"wp = wp.moveTo({scaled_start[0]}, {scaled_start[1]})")
-                        mid = item_data["Mid Point"]
-                        end = item_data["End Point"]
-                        scaled_mid = [mid[0] * scale, mid[1] * scale]
-                        scaled_end = [end[0] * scale, end[1] * scale]
-                        self.add_line(f"wp = wp.threePointArc(({scaled_mid[0]}, {scaled_mid[1]}), ({scaled_end[0]}, {scaled_end[1]}))")
-
-                has_circle = any(t == "circle" for _, t, _ in items)
-                if items and not has_circle:
-                    self.add_line("wp = wp.close()")
+        self.start_workplane("XY", euler, trans)
+        self.generate_loops(part["sketch"], scale)
 
         total_depth = depth_normal + depth_opposite
-        if draft_angle and draft_angle != 0:
+        if draft_angle:
             self.add_line(f"wp = wp.extrude({total_depth}, taper={draft_angle})")
         else:
             self.add_line(f"wp = wp.extrude({total_depth})")
@@ -147,120 +183,56 @@ class CadQueryGenerator:
         if "pattern" in part:
             self.generate_pattern(part["pattern"], "wp")
 
-        if part_num == "1":
-            self.add_line(f"{result_var} = wp")
-        else:
-            op_map = {
-                "NewBodyFeatureOperation": "union",
-                "JoinFeatureOperation": "union",
-                "CutFeatureOperation": "cut",
-                "IntersectFeatureOperation": "intersect"
-            }
-            op_method = op_map.get(operation, "union")
-            self.add_line(f"{result_var} = {result_var}.{op_method}(wp)")
+        self.combine(part_num, extrusion["operation"], result_var)
 
     def generate_revolve(self, part, part_num, result_var, euler, trans):
-        revolve_profile = part["revolve_profile"]
         revolve = part["revolve"]
 
-        operation = revolve["operation"]
-        axis = revolve["axis"]
-        angle = revolve["angle"]
-        origin = revolve["origin"]
+        angle = _num(revolve["angle"])
+        origin = _in_sketch_plane(revolve["origin"])
+        direction = _in_sketch_plane(revolve["axis"])
+        axis_end = [o + d for o, d in zip(origin, direction)]
 
-        self.add_line(f"wp = cq.Workplane('XZ').transformed(")
-        self.add_line(f"    offset=({trans[0]}, {trans[1]}, {trans[2]}),")
-        self.add_line(f"    rotate=({euler[0]}, {euler[1]}, {euler[2]})")
-        self.add_line(")")
+        self.start_workplane("XZ", euler, trans)
+        self.generate_loops(part["revolve_profile"], 1.0)
 
-        faces = sorted(revolve_profile.items(), key=lambda x: int(x[0].split("_")[1]))
-
-        for face_name, face_data in faces:
-            loops = sorted(face_data.items(), key=lambda x: int(x[0].split("_")[1]))
-
-            for loop_idx, (loop_name, loop_data) in enumerate(loops):
-                items = []
-                for key in loop_data:
-                    if key.startswith("line_"):
-                        items.append((int(key.split("_")[1]), "line", loop_data[key]))
-                    elif key.startswith("arc_"):
-                        items.append((int(key.split("_")[1]), "arc", loop_data[key]))
-                    elif key.startswith("circle_"):
-                        items.append((int(key.split("_")[1]), "circle", loop_data[key]))
-
-                items.sort(key=lambda x: x[0])
-
-                for idx, (num, item_type, item_data) in enumerate(items):
-                    if item_type == "line":
-                        if idx == 0:
-                            start = item_data["Start Point"]
-                            self.add_line(f"wp = wp.moveTo({start[0]}, {start[1]})")
-                        end = item_data["End Point"]
-                        self.add_line(f"wp = wp.lineTo({end[0]}, {end[1]})")
-                    elif item_type == "arc":
-                        if idx == 0:
-                            start = item_data["Start Point"]
-                            self.add_line(f"wp = wp.moveTo({start[0]}, {start[1]})")
-                        mid = item_data["Mid Point"]
-                        end = item_data["End Point"]
-                        self.add_line(f"wp = wp.threePointArc(({mid[0]}, {mid[1]}), ({end[0]}, {end[1]}))")
-                    elif item_type == "circle":
-                        center = item_data["Center"]
-                        radius = item_data["Radius"]
-                        self.add_line(f"wp = wp.moveTo({center[0]}, {center[1]}).circle({radius})")
-
-                has_circle = any(t == "circle" for _, t, _ in items)
-                if items and not has_circle:
-                    self.add_line("wp = wp.close()")
-
-        self.add_line(f"wp = wp.revolve({angle}, ({origin[0]}, {origin[1]}, {origin[2]}), ({axis[0]}, {axis[1]}, {axis[2]}))")
+        self.add_line(
+            f"wp = wp.revolve({angle}, ({origin[0]}, {origin[1]}, {origin[2]}), "
+            f"({axis_end[0]}, {axis_end[1]}, {axis_end[2]}))"
+        )
 
         if "pattern" in part:
             self.generate_pattern(part["pattern"], "wp")
 
-        if part_num == "1":
-            self.add_line(f"{result_var} = wp")
-        else:
-            op_map = {
-                "NewBodyFeatureOperation": "union",
-                "JoinFeatureOperation": "union",
-                "CutFeatureOperation": "cut",
-                "IntersectFeatureOperation": "intersect"
-            }
-            op_method = op_map.get(operation, "union")
-            self.add_line(f"{result_var} = {result_var}.{op_method}(wp)")
+        self.combine(part_num, revolve["operation"], result_var)
 
     def generate_hole_feature(self, part, part_num, result_var, euler, trans):
         hole = part["hole_feature"]
 
         hole_type = hole["hole_type"]
-        diameter = hole["diameter"]
-        depth = hole["depth"]
-        position = hole["position"]
+        diameter = _num(hole["diameter"])
+        depth = _num(hole["depth"])
+        px, py = _vec(hole["position"], 2)
 
-        self.add_line(f"wp = cq.Workplane('XY').transformed(")
-        self.add_line(f"    offset=({trans[0]}, {trans[1]}, {trans[2]}),")
-        self.add_line(f"    rotate=({euler[0]}, {euler[1]}, {euler[2]})")
-        self.add_line(")")
+        self.start_workplane("XY", euler, trans)
 
         radius = diameter / 2
-        self.add_line(f"wp = wp.moveTo({position[0]}, {position[1]}).circle({radius}).extrude({depth})")
+        self.add_line(f"wp = wp.moveTo({px}, {py}).circle({radius}).extrude({depth})")
 
         if hole_type == "Counterbore" and "counterbore_diameter" in hole:
-            cb_diameter = hole["counterbore_diameter"]
-            cb_depth = hole["counterbore_depth"]
-            cb_radius = cb_diameter / 2
+            cb_radius = _num(hole["counterbore_diameter"]) / 2
+            cb_depth = _num(hole["counterbore_depth"])
             self.add_line(f"cb = cq.Workplane('XY').transformed(offset=({trans[0]}, {trans[1]}, {trans[2] + depth - cb_depth}))")
-            self.add_line(f"cb = cb.moveTo({position[0]}, {position[1]}).circle({cb_radius}).extrude({cb_depth})")
-            self.add_line(f"wp = wp.union(cb)")
+            self.add_line(f"cb = cb.moveTo({px}, {py}).circle({cb_radius}).extrude({cb_depth})")
+            self.add_line("wp = wp.union(cb)")
 
         elif hole_type == "Countersink" and "countersink_angle" in hole:
-            cs_angle = hole.get("countersink_angle", 82)
+            cs_angle = _num(hole.get("countersink_angle", 82))
             cs_depth = diameter / (2 * math.tan(math.radians(cs_angle / 2)))
             cs_radius = diameter / 2
             self.add_line(f"cs = cq.Workplane('XY').transformed(offset=({trans[0]}, {trans[1]}, {trans[2] + depth}))")
-            self.add_line(f"cs = cs.moveTo({position[0]}, {position[1]}).circle({cs_radius * 2}).extrude({cs_depth}, taper={-cs_angle/2})")
-            self.add_line(f"wp = wp.union(cs)")
+            self.add_line(f"cs = cs.moveTo({px}, {py}).circle({cs_radius * 2}).extrude({cs_depth}, taper={-cs_angle/2})")
+            self.add_line("wp = wp.union(cs)")
 
         if "pattern" in part:
             self.generate_pattern(part["pattern"], "wp")
@@ -269,11 +241,11 @@ class CadQueryGenerator:
 
     def generate_pattern(self, pattern, result_var):
         pattern_type = pattern["type"]
-        count = pattern["count"]
+        count = int(pattern["count"])
 
         if pattern_type == "linear":
-            spacing = pattern["spacing"]
-            direction = pattern["direction"]
+            spacing = _num(pattern["spacing"])
+            direction = _vec(pattern["direction"], 3)
             mag = math.sqrt(sum(d**2 for d in direction))
             if mag > 0:
                 norm_dir = [d / mag for d in direction]
@@ -288,9 +260,9 @@ class CadQueryGenerator:
             self.indent -= 1
 
         elif pattern_type == "polar":
-            center = pattern["center"]
-            total_angle = pattern["total_angle"]
-            axis = pattern.get("axis", [0, 0, 1])
+            center = _vec(pattern["center"], 3)
+            total_angle = _num(pattern["total_angle"])
+            axis = _vec(pattern.get("axis", [0, 0, 1]), 3)
 
             if abs(total_angle - 360) < 0.01:
                 angle_step = total_angle / count
@@ -306,58 +278,26 @@ class CadQueryGenerator:
             self.indent -= 1
 
     def generate_mirror(self, mirror, result_var):
-        plane = mirror["plane"]
-        keep_original = mirror.get("keep_original", True)
-
         plane_map = {"XY": "XY", "XZ": "XZ", "YZ": "YZ"}
-        mirror_plane = plane_map.get(plane, "XY")
-        self.add_line(f"{result_var} = {result_var}.mirror(mirrorPlane='{mirror_plane}', union={str(keep_original)})")
+        mirror_plane = plane_map.get(mirror["plane"], "XY")
+        keep_original = bool(mirror.get("keep_original", True))
+        self.add_line(f"{result_var} = {result_var}.mirror(mirrorPlane='{mirror_plane}', union={keep_original})")
 
-    def generate_fillet(self, fillet, result_var):
-        radius = fillet["radius"]
-        edge_selector = fillet.get("edge_selector", "all")
+    def generate_edge_treatment(self, kind, size, spec, result_var):
+        """Fillet or chamfer edges; report (rather than hide) a failure."""
+        size = _num(size)
+        selector = str(spec.get("edge_selector", "all"))
+        # repr() makes the selector an inert string literal in the generated code.
+        edges = "edges()" if selector == "all" else f"edges({selector!r})"
 
-        if edge_selector == "all":
-            self.add_line("try:")
-            self.indent += 1
-            self.add_line(f"{result_var} = {result_var}.edges().fillet({radius})")
-            self.indent -= 1
-            self.add_line("except:")
-            self.indent += 1
-            self.add_line("pass")
-            self.indent -= 1
-        else:
-            self.add_line("try:")
-            self.indent += 1
-            self.add_line(f"{result_var} = {result_var}.edges('{edge_selector}').fillet({radius})")
-            self.indent -= 1
-            self.add_line("except:")
-            self.indent += 1
-            self.add_line("pass")
-            self.indent -= 1
-
-    def generate_chamfer(self, chamfer, result_var):
-        distance = chamfer["distance"]
-        edge_selector = chamfer.get("edge_selector", "all")
-
-        if edge_selector == "all":
-            self.add_line("try:")
-            self.indent += 1
-            self.add_line(f"{result_var} = {result_var}.edges().chamfer({distance})")
-            self.indent -= 1
-            self.add_line("except:")
-            self.indent += 1
-            self.add_line("pass")
-            self.indent -= 1
-        else:
-            self.add_line("try:")
-            self.indent += 1
-            self.add_line(f"{result_var} = {result_var}.edges('{edge_selector}').chamfer({distance})")
-            self.indent -= 1
-            self.add_line("except:")
-            self.indent += 1
-            self.add_line("pass")
-            self.indent -= 1
+        self.add_line("try:")
+        self.indent += 1
+        self.add_line(f"{result_var} = {result_var}.{edges}.{kind}({size})")
+        self.indent -= 1
+        self.add_line("except Exception:")
+        self.indent += 1
+        self.add_line(f"print('WARNING: {kind} of size {size} could not be applied and was skipped')")
+        self.indent -= 1
 
     def get_operation_suffix(self, operation):
         return {
@@ -366,28 +306,6 @@ class CadQueryGenerator:
             "CutFeatureOperation": "cut",
             "IntersectFeatureOperation": "intersect"
         }.get(operation, "union")
-
-    def euler_to_matrix(self, x, y, z):
-        x_rad = math.radians(x)
-        y_rad = math.radians(y)
-        z_rad = math.radians(z)
-
-        cx, sx = math.cos(x_rad), math.sin(x_rad)
-        cy, sy = math.cos(y_rad), math.sin(y_rad)
-        cz, sz = math.cos(z_rad), math.sin(z_rad)
-
-        return [
-            [cy*cz, -cy*sz, sy],
-            [sx*sy*cz + cx*sz, -sx*sy*sz + cx*cz, -sx*cy],
-            [-cx*sy*cz + sx*sz, cx*sy*sz + sx*cz, cx*cy]
-        ]
-
-    def transform_vector(self, vec, matrix):
-        return [
-            matrix[0][0]*vec[0] + matrix[0][1]*vec[1] + matrix[0][2]*vec[2],
-            matrix[1][0]*vec[0] + matrix[1][1]*vec[1] + matrix[1][2]*vec[2],
-            matrix[2][0]*vec[0] + matrix[2][1]*vec[1] + matrix[2][2]*vec[2]
-        ]
 
 
 def generate_cadquery_file(json_input, output_path):

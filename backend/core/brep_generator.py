@@ -7,10 +7,14 @@ from typing import Dict, Any, List
 
 from core import config
 from core.brep_engine import BRepEngine, BRepEngineError
-from services.gemini_service import call_gemini
+from services.gemini_service import call_gemini, GeminiResponseError
 from utils.logger import setup_logger
 
 logger = setup_logger('synthocad.brep_generator', 'brep_generator.log')
+
+class BRepSequenceError(RuntimeError):
+    """The LLM answered, but not with a usable operation sequence."""
+
 
 class BRepGenerator:
     def __init__(self):
@@ -314,7 +318,8 @@ class BRepGenerator:
         condensed = " | ".join(parse_errors[:4]) if parse_errors else "No JSON parse diagnostics available"
         raise ValueError(f"Unable to parse valid JSON array from LLM response. {condensed}")
         
-    def generate_brep_sequence_from_prompt(self, prompt: str) -> List[Dict[str, Any]]:
+    def generate_brep_sequence_from_prompt(self, prompt: str,
+                                           feedback: str = None) -> List[Dict[str, Any]]:
         loop_pattern_extra = ""
         loop_prompt_path = Path(__file__).resolve().parent.parent / "PROMPT_loop_patterns.md"
         if loop_prompt_path.exists():
@@ -398,6 +403,11 @@ Example creating a box with a hole in the exact dead center:
             system_prompt = f"{system_prompt}\n\n{loop_pattern_extra}"
 
         user_prompt = f"Target model description: {prompt}"
+        if feedback:
+            user_prompt += (
+                "\n\nYour previous sequence failed. Fix the cause and return the "
+                f"complete corrected array.\n{feedback}"
+            )
         response_text = ""
 
         logger.info("[Generator] Requesting sequence from LLM...")
@@ -425,40 +435,46 @@ Example creating a box with a hole in the exact dead center:
             details = f"LLM Generation failed: {str(e)}"
             if dump_path:
                 details += f" | debug_dump: {dump_path}"
+            if response_text or isinstance(e, GeminiResponseError):
+                raise BRepSequenceError(details)
             raise RuntimeError(details)
 
     def run_generation_loop(self, prompt: str, max_retries: int = 3) -> Dict[str, Any]:
         """
-        Generates the sequence once, then executes it.
-        Gemini is called only once per request (during initial sequence generation).
+        Generate an operation sequence and execute it. If either step fails, ask
+        the LLM for a corrected sequence, passing the error back as feedback.
         """
-        sequence = self.generate_brep_sequence_from_prompt(prompt)
+        feedback = None
+        sequence: List[Dict[str, Any]] = []
         last_error = None
-        history = []
-        
+
         for attempt in range(max_retries):
-            logger.info(f"[Generator] Attempt {attempt+1}/{max_retries} to execute sequence")
+            logger.info(f"[Generator] Attempt {attempt+1}/{max_retries}")
             try:
+                sequence = self.generate_brep_sequence_from_prompt(prompt, feedback)
                 history = self.engine.execute_sequence(sequence)
-                logger.info("[Generator] Sequence executed successfully!")
-                return {
-                    'status': 'success',
-                    'history': history,
-                    'final_step_file': history[-1]['step_file'],
-                    'final_step_url': history[-1]['step_url'],
-                    'sequence': sequence
-                }
+            except BRepSequenceError as e:
+                last_error = str(e)
+                feedback = last_error[-2000:]
+                continue
             except BRepEngineError as e:
                 last_error = str(e)
                 logger.warning(f"[Generator] Engine failed on attempt {attempt+1}. Error: {last_error}")
-                # Do not re-call Gemini here to avoid per-attempt rate limit pressure.
-                # Retries (if any) execute the same already-generated sequence.
+                feedback = f"Error: {last_error[-2000:]}\nPrevious sequence: {json.dumps(sequence)}"
                 continue
-        
-        # If we exit the loop, we failed
+
+            logger.info("[Generator] Sequence executed successfully!")
+            return {
+                'status': 'success',
+                'history': history,
+                'final_step_file': history[-1]['step_file'],
+                'final_step_url': history[-1]['step_url'],
+                'sequence': sequence,
+                'attempts': attempt + 1
+            }
+
         return {
             'status': 'error',
             'error': f"Failed after {max_retries} attempts. Last error: {last_error}",
-            'partial_history': history,
             'sequence': sequence
         }

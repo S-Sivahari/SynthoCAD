@@ -1,5 +1,6 @@
 """Gemini LLM Service - Production-safe REST API client with error recovery."""
 import os
+import re
 import time
 import requests
 import sys
@@ -23,31 +24,34 @@ except ImportError:
 
 # API configuration
 BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
-VALID_MODELS = ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-3-flash"]
+MODEL_NAME_PATTERN = re.compile(r"^gemini-[A-Za-z0-9.-]+$")
 DEFAULT_MODEL = "gemini-2.5-flash"
 
 
+class GeminiResponseError(RuntimeError):
+    """Gemini answered, but without a complete, usable text response."""
+
+
 def _extract_text_from_response(resp_json: dict) -> str:
-    """Extract text from Gemini API response."""
-    if not resp_json:
-        return ""
-    
-    if "candidates" in resp_json and resp_json["candidates"]:
-        first = resp_json["candidates"][0]
-        if isinstance(first, dict):
-            if "content" in first and isinstance(first["content"], dict):
-                content = first["content"]
-                if "parts" in content and content["parts"]:
-                    text_parts = []
-                    for part in content["parts"]:
-                        if isinstance(part, dict) and "text" in part and isinstance(part["text"], str):
-                            text_parts.append(part["text"])
-                    if text_parts:
-                        return "".join(text_parts)
-            if "text" in first:
-                return first["text"]
-    
-    return str(resp_json)
+    """Extract text from a Gemini API response, rejecting incomplete answers."""
+    candidates = (resp_json or {}).get("candidates") or []
+    if not candidates:
+        feedback = (resp_json or {}).get("promptFeedback", {})
+        raise GeminiResponseError(f"Gemini returned no answer. {feedback.get('blockReason', '')}".strip())
+
+    first = candidates[0]
+    finish_reason = first.get("finishReason")
+    if finish_reason == "MAX_TOKENS":
+        raise GeminiResponseError(
+            "Gemini's answer was cut off at the output limit. "
+            "Use fewer or simpler features."
+        )
+
+    parts = first.get("content", {}).get("parts", [])
+    text = "".join(p["text"] for p in parts if isinstance(p.get("text"), str))
+    if not text:
+        raise GeminiResponseError(f"Gemini returned an empty answer (finishReason={finish_reason}).")
+    return text
 
 
 def _redact_api_key(message: str, api_key: str) -> str:
@@ -100,8 +104,8 @@ def _call_gemini_internal(prompt: str, model: Optional[str] = None, max_tokens: 
     if model is None:
         model = os.getenv("GEMINI_MODEL", DEFAULT_MODEL)
     
-    if model not in VALID_MODELS:
-        raise ValueError(f"Invalid model '{model}'. Valid: {VALID_MODELS}")
+    if not MODEL_NAME_PATTERN.match(model):
+        raise ValueError(f"Invalid Gemini model name '{model}'. Check GEMINI_MODEL in .env.")
     
     # Build request
     url = f"{BASE_URL}/models/{model}:generateContent"

@@ -6,6 +6,7 @@ import json
 sys.path.append(str(Path(__file__).parent.parent.parent))
 
 from utils.logger import api_logger
+from utils.security import resolve_within
 from core import config
 from services.template_catalog_service import (
     refresh_catalog,
@@ -147,9 +148,9 @@ def asset_status():
 @bp.route('/<category>/<template_id>', methods=['GET'])
 def get_template(category, template_id):
     
-    template_file = config.TEMPLATES_DIR / category / f"{template_id}.json"
+    template_file = resolve_within(config.TEMPLATES_DIR, f"{category}/{template_id}.json")
     
-    if not template_file.exists():
+    if template_file is None or not template_file.exists():
         return jsonify({
             'error': True,
             'message': f'Template not found: {category}/{template_id}'
@@ -178,9 +179,9 @@ def get_template(category, template_id):
 
 @bp.route('/item/<path:template_id>', methods=['GET'])
 def get_template_by_id(template_id):
-    template_file = config.TEMPLATES_DIR / f"{template_id}.json"
+    template_file = resolve_within(config.TEMPLATES_DIR, f"{template_id}.json")
 
-    if not template_file.exists():
+    if template_file is None or not template_file.exists():
         return jsonify({
             'error': True,
             'message': f'Template not found: {template_id}'

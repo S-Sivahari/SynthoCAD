@@ -3,6 +3,7 @@ import os
 import re
 import sys
 import subprocess
+import tempfile
 from pathlib import Path
 from typing import Dict, Any, Tuple, Optional
 import logging
@@ -15,13 +16,15 @@ from core.cadquery_generator import CadQueryGenerator
 from services.parameter_extractor import ParameterExtractor
 from services.parameter_updater import ParameterUpdater
 from services.freecad_instance_generator import FreeCADInstanceGenerator
-from services.gemini_service import call_gemini
+from services.gemini_service import call_gemini, GeminiResponseError
 from services.error_recovery_service import ErrorRecoveryService, RetryConfig, RetryableError
 from services.template_index import TemplateIndex
 from utils.errors import *
 from utils.logger import pipeline_logger
+from utils.security import safe_name
 from core import config
 from core.schema_loader import build_generation_prompt
+from core.geometry_check import GeometryError, check_step, geometry_warnings
 
 
 class NullRAGProvider:
@@ -34,13 +37,22 @@ class NullRAGProvider:
         return []
 
 
+# Words that ask for more than a plain box, cylinder or tube. The built-in
+# fallback must refuse these rather than silently drop the feature.
+_EXTRA_FEATURE_RE = re.compile(
+    r"\b(holes?|bores?|fillets?|chamfers?|rounded|slots?|thread(?:s|ed)?|grooves?|pockets?|"
+    r"boss(?:es)?|counter\w+|keyway|patterns?|gear|teeth|flanges?|bracket|taper(?:ed)?|"
+    r"notch(?:es)?|cutouts?|ribs?|knurl(?:ed)?|shell|hex(?:agonal)?|stepp?(?:ed|s)?)\b"
+)
+
+
 def _basic_shape_from_prompt(prompt: str) -> Optional[Dict[str, Any]]:
     """Build a small, deterministic SCL model when Gemini cannot handle a basic shape."""
     lower = prompt.lower()
     is_tube = any(word in lower for word in ("tube", "pipe", "hollow cylinder"))
     is_box = any(word in lower for word in ("box", "cube", "cuboid", "block", "rectangular plate"))
     is_cylinder = any(word in lower for word in ("cylinder", "rod", "shaft", "pin"))
-    if not (is_tube or is_box or is_cylinder):
+    if not (is_tube or is_box or is_cylinder) or _EXTRA_FEATURE_RE.search(lower):
         return None
 
     number_re = re.compile(r"(?<![\d.])\d+(?:\.\d+)?")
@@ -62,18 +74,31 @@ def _basic_shape_from_prompt(prompt: str) -> Optional[Dict[str, Any]]:
         if after.isalpha() and after.lower() != "x":
             continue
         raw.append((float(match.group()), unit_match.group(1).lower() if unit_match else None))
-    if not raw:
+    # More numbers than the shape has dimensions means the prompt asks for
+    # something this generator cannot build.
+    if not raw or len(raw) > (2 if is_cylinder and not (is_tube or is_box) else 3):
         return None
 
     default_unit = next((unit for _, unit in raw if unit), "mm")
     dims = [value * factors.get(unit or default_unit, 1.0) for value, unit in raw]
 
+    # Whether the prompt writes "length 30" or "30mm long" decides which number
+    # belongs to a label when both neighbours are numbers.
+    first_label = re.search(
+        r"\b(?:length|long|width|wide|height|tall|high|thickness|thick|radius|diameter|dia|od|id)\b",
+        lower,
+    )
+    label_first = bool(first_label and first_label.start() < re.search(r"\d", lower).start())
+
     def labelled_value(labels: str) -> Optional[float]:
         number = r"(?P<value>\d+(?:\.\d+)?)\s*(?P<unit>millimeters?|mm|centimeters?|cm|inches?|in|meters?|m)?"
-        candidates = (
-            re.search(rf"\b(?:{labels})\b\s*(?:is|of|=|:)?\s*{number}(?![A-Za-z])", lower, re.I),
-            re.search(rf"{number}\s*\b(?:{labels})\b", lower, re.I),
-        )
+        patterns = [
+            rf"\b(?:{labels})\b\s*(?:is|of|=|:)?\s*{number}(?![A-Za-z])",  # "length 30"
+            rf"{number}\s*\b(?:{labels})\b",                                # "30mm long"
+        ]
+        if not label_first:
+            patterns.reverse()
+        candidates = (re.search(pattern, lower, re.I) for pattern in patterns)
         match = next((candidate for candidate in candidates if candidate), None)
         if not match:
             return None
@@ -209,8 +234,16 @@ class SynthoCadPipeline:
             "metadata": metadata or {},
         }
 
-    def generate_json_from_prompt(self, prompt: str) -> Dict[str, Any]:
-        """Step 2: Generate SCL JSON from natural language using LLM."""
+    def generate_json_from_prompt(self, prompt: str, feedback: Optional[str] = None) -> Dict[str, Any]:
+        """Step 2: Generate SCL JSON from natural language using LLM.
+
+        Args:
+            feedback: Why the previous attempt failed, so the model can fix it.
+
+        Raises:
+            LLMUnavailableError: the LLM could not be reached (retrying is pointless).
+            JSONGenerationError: the answer was unusable (retrying may help).
+        """
         self.logger.info("Step 2: Generating JSON from prompt via LLM")
 
         system_prompt = build_generation_prompt()
@@ -244,8 +277,12 @@ class SynthoCadPipeline:
             seen_names.add(name)
             merged_examples.append(t)
 
-        # Cap at 5 examples to avoid token bloat
-        merged_examples = merged_examples[:5]
+        # Only show examples that follow the millimetre convention, and cap
+        # them at 5 to avoid token bloat
+        merged_examples = [
+            ex for ex in merged_examples
+            if not self._scaled_parts(ex) and validate_json_detailed(ex)["valid"]
+        ][:5]
 
         examples_text = ""
         if merged_examples:
@@ -254,57 +291,66 @@ class SynthoCadPipeline:
                 clean = {k: v for k, v in ex.items() if not k.startswith("_")}
                 examples_text += f"\nExample {i}:\n{json.dumps(clean, indent=2)}\n"
 
-        full_prompt = f"{system_prompt}{examples_text}\n\nUSER REQUEST: {prompt}\n\nGenerate the SCL JSON output:"
+        retry_section = ""
+        if feedback:
+            retry_section = (
+                "\n\nYOUR PREVIOUS ATTEMPT FAILED. Fix the cause and output the complete "
+                f"corrected JSON.\n{feedback}"
+            )
+
+        full_prompt = (
+            f"{system_prompt}{examples_text}\n\nUSER REQUEST: {prompt}{retry_section}"
+            "\n\nGenerate the SCL JSON output:"
+        )
 
         try:
-            response_text = call_gemini(full_prompt, max_tokens=8192, temperature=0.15)
+            response_text = call_gemini(
+                full_prompt,
+                max_tokens=config.GEMINI_MAX_OUTPUT_TOKENS,
+                temperature=0.15,
+                json_mode=True,
+            )
+        except GeminiResponseError as e:
+            self.logger.error(f"Unusable LLM response: {e}")
+            raise JSONGenerationError(str(e))
+        except Exception as e:
+            self.logger.error(f"LLM request failed: {e}")
+            raise LLMUnavailableError(f"Could not get a response from Gemini: {e}")
 
-            cleaned_text = self._strip_markdown_json(response_text)
-
-            json_data = json.loads(cleaned_text)
-
+        try:
+            json_data = json.loads(self._strip_markdown_json(response_text))
             json_data = self._strip_llm_comments(json_data)
             json_data, repairs = repair_json(json_data)
             if repairs:
                 self.logger.info(f"Auto-repaired JSON: {repairs}")
-
             validation = validate_json_detailed(json_data)
-            if not validation["valid"]:
-                self.logger.warning(f"JSON validation issues: {validation['errors']}")
-
-                self.logger.info("Attempting LLM retry with error feedback...")
-                retry_prompt = (
-                    f"{system_prompt}\n\n"
-                    f"USER REQUEST: {prompt}\n\n"
-                    f"Your previous output had these errors:\n"
-                    + "\n".join(f"- {e}" for e in validation["errors"])
-                    + "\n\nFix ALL errors and output corrected JSON:"
-                )
-                response_text = call_gemini(retry_prompt, max_tokens=8192, temperature=0.1)
-                cleaned_text = self._strip_markdown_json(response_text)
-                json_data = json.loads(cleaned_text)
-                json_data = self._strip_llm_comments(json_data)
-                json_data, repairs = repair_json(json_data)
-
-                validation2 = validate_json_detailed(json_data)
-                if not validation2["valid"]:
-                    raise JSONGenerationError(
-                        "Gemini returned invalid CAD JSON after retry: "
-                        + "; ".join(validation2["errors"][:5])
-                    )
-
-            if validation.get("warnings"):
-                self.logger.info(f"JSON warnings: {validation['warnings']}")
-
-            self.logger.info(f"LLM generated JSON for: {json_data.get('final_name', 'Unknown')}")
-            return json_data
-
-        except json.JSONDecodeError as e:
-            self.logger.error(f"LLM returned invalid JSON: {e}")
-            raise JSONGenerationError(f"LLM returned invalid JSON: {str(e)}")
         except Exception as e:
-            self.logger.error(f"LLM generation failed: {e}")
-            raise JSONGenerationError(f"LLM generation failed: {str(e)}")
+            self.logger.error(f"LLM returned unusable JSON: {e}")
+            raise JSONGenerationError(f"LLM returned invalid JSON: {e}")
+
+        scaled = self._scaled_parts(json_data)
+        if scaled:
+            raise JSONGenerationError(
+                f"{', '.join(scaled)}: sketch_scale must be 1, with every sketch coordinate "
+                "and extrusion depth given directly in millimetres."
+            )
+
+        if not validation["valid"]:
+            self.logger.warning(f"JSON validation issues: {validation['errors']}")
+            raise JSONGenerationError(
+                "Gemini returned invalid CAD JSON: " + "; ".join(validation["errors"][:5])
+            )
+
+        self.logger.info(f"LLM generated JSON for: {json_data.get('final_name', 'Unknown')}")
+        return json_data
+
+    @staticmethod
+    def _scaled_parts(json_data: Dict) -> list:
+        """Names of parts whose sketch is rescaled instead of given in mm."""
+        return [
+            name for name, part in (json_data.get("parts") or {}).items()
+            if isinstance(part, dict) and part.get("extrusion", {}).get("sketch_scale", 1) != 1
+        ]
 
     def _build_llm_system_prompt(self) -> str:
         return build_generation_prompt()
@@ -389,8 +435,17 @@ class SynthoCadPipeline:
         except Exception as e:
             raise CodeGenerationError(f"Code generation failed: {str(e)}")
 
-    def execute_cadquery_code(self, py_file: str, output_name: str) -> str:
-        """Step 5: Execute CadQuery code with retry logic."""
+    def execute_cadquery_code(self, py_file: str, output_name: str,
+                              report: Optional[Dict[str, Any]] = None) -> str:
+        """Step 5: Execute CadQuery code with retry logic.
+
+        The script runs in a scratch folder and its STEP file replaces the real
+        one only after the geometry has been verified, so a failed run can
+        neither pass off a stale file as success nor destroy a good model.
+
+        Args:
+            report: If given, receives "geometry" and "warnings".
+        """
         self.logger.info("Step 5: Executing CadQuery code to generate STEP")
 
         def _execute():
@@ -403,24 +458,40 @@ class SynthoCadPipeline:
 
             step_file = config.STEP_OUTPUT_DIR / f"{output_name}.step"
 
-            result = subprocess.run(
-                [sys.executable, str(py_path)],
-                capture_output=True,
-                text=True,
-                timeout=config.EXECUTION_TIMEOUT,
-                cwd=config.STEP_OUTPUT_DIR,
-            )
+            with tempfile.TemporaryDirectory(dir=config.STEP_OUTPUT_DIR) as work_dir:
+                result = subprocess.run(
+                    [sys.executable, str(py_path)],
+                    capture_output=True,
+                    text=True,
+                    timeout=config.EXECUTION_TIMEOUT,
+                    cwd=work_dir,
+                )
 
-            if result.returncode != 0:
-                self.logger.error(f"Execution failed: {result.stderr}")
-                if "temporarily" in result.stderr.lower() or "resource" in result.stderr.lower():
-                    raise RetryableError(f"Python execution failed (retryable): {result.stderr}")
-                raise ExecutionError(f"Python execution failed: {result.stderr}")
+                if result.returncode != 0:
+                    self.logger.error(f"Execution failed: {result.stderr}")
+                    if "temporarily" in result.stderr.lower() or "resource" in result.stderr.lower():
+                        raise RetryableError(f"Python execution failed (retryable): {result.stderr}")
+                    raise ExecutionError(f"Python execution failed: {result.stderr}")
 
-            if not step_file.exists():
-                raise ExecutionError("STEP file was not created")
+                produced = Path(work_dir) / step_file.name
+                if not produced.exists():
+                    raise ExecutionError("STEP file was not created")
 
-            self.logger.info(f"STEP file generated: {step_file}")
+                try:
+                    geometry = check_step(produced)
+                except GeometryError as exc:
+                    raise ExecutionError(f"Generated geometry is unusable: {exc}")
+                produced.replace(step_file)
+
+            if report is not None:
+                skipped = [
+                    line[len("WARNING: "):] for line in result.stdout.splitlines()
+                    if line.startswith("WARNING: ")
+                ]
+                report["geometry"] = geometry
+                report["warnings"] = skipped + geometry_warnings(geometry)
+
+            self.logger.info(f"STEP file generated: {step_file} {geometry}")
             return str(step_file)
 
         try:
@@ -433,6 +504,8 @@ class SynthoCadPipeline:
 
         except subprocess.TimeoutExpired:
             raise ExecutionError(f"Execution timeout ({config.EXECUTION_TIMEOUT}s)")
+        except ExecutionError:
+            raise
         except RetryableError as e:
             raise ExecutionError(f"Execution error (retries exhausted): {str(e)}")
         except Exception as e:
@@ -490,7 +563,7 @@ class SynthoCadPipeline:
             self.logger.error(f"Parameter update failed: {str(e)}")
             raise ParameterUpdateError(f"Failed to update parameters: {str(e)}")
 
-    def regenerate_from_updated_python(self, py_file: str, output_name: str, open_freecad: bool = True) -> str:
+    def regenerate_from_updated_python(self, py_file: str, output_name: str, open_freecad: bool = False) -> str:
         self.logger.info("Step 9: Regenerating STEP from updated Python")
 
         py_path = Path(py_file)
@@ -509,7 +582,10 @@ class SynthoCadPipeline:
         step_file = self.execute_cadquery_code(str(py_path), output_name)
 
         if open_freecad:
-            self.freecad.reload_step_file(step_file)
+            try:
+                self.freecad.reload_step_file(step_file)
+            except Exception as e:
+                self.logger.warning(f"FreeCAD reload failed: {e}")
 
         return step_file
 
@@ -529,7 +605,7 @@ class SynthoCadPipeline:
                 if not output_name or output_name.strip() == "":
                     output_name = "output"
 
-            output_name = output_name.replace(" ", "_").replace("/", "_")
+            output_name = safe_name(output_name)
 
             json_file = config.JSON_OUTPUT_DIR / f"{output_name}.json"
             with open(json_file, "w") as f:
@@ -538,7 +614,8 @@ class SynthoCadPipeline:
 
             py_file = self.generate_cadquery_code(json_data, output_name)
 
-            step_file = self.execute_cadquery_code(py_file, output_name)
+            report: Dict[str, Any] = {}
+            step_file = self.execute_cadquery_code(py_file, output_name, report=report)
 
             params_result = self.extract_parameters(py_file)
 
@@ -554,6 +631,8 @@ class SynthoCadPipeline:
                 "step_file": step_file,
                 "parameters": params_result,
                 "freecad_opened": freecad_opened,
+                "geometry": report.get("geometry"),
+                "warnings": report.get("warnings", []),
             }
 
         except SynthoCadError as e:
@@ -564,33 +643,52 @@ class SynthoCadPipeline:
             return {"status": "error", "error": {"code": "UNKNOWN_ERROR", "message": str(e)}}
 
     def process_from_prompt(self, prompt: str, open_freecad: bool = True) -> Dict[str, Any]:
-
+        """Generate a model, retrying with feedback until the geometry is usable."""
         try:
             self.validate_prompt(prompt)
-            generation_mode = "gemini"
+        except SynthoCadError as e:
+            return {"status": "error", "error": e.to_dict()}
+
+        feedback = None
+        last_error: Dict[str, Any] = {}
+        for attempt in range(1, config.GENERATION_MAX_ATTEMPTS + 1):
+            self.logger.info(f"Generation attempt {attempt}/{config.GENERATION_MAX_ATTEMPTS}")
             try:
-                json_data = self.generate_json_from_prompt(prompt)
-            except JSONGenerationError as exc:
-                json_data = _basic_shape_from_prompt(prompt)
-                if json_data is None:
-                    raise
-                generation_mode = "basic_shape_fallback"
-                self.logger.warning(
-                    "Gemini generation failed; using the built-in basic shape "
-                    "generator for %s (%s)",
-                    json_data.get("final_shape", "shape"),
-                    exc,
-                )
+                json_data = self.generate_json_from_prompt(prompt, feedback)
+            except LLMUnavailableError as e:
+                last_error = e.to_dict()
+                break
+            except JSONGenerationError as e:
+                last_error = e.to_dict()
+                feedback = e.message[-2000:]
+                continue
 
             result = self.process_from_json(json_data, open_freecad=open_freecad)
             if result.get("status") == "success":
-                result["generation_mode"] = generation_mode
+                result["generation_mode"] = "gemini"
+                result["attempts"] = attempt
+                return result
+
+            last_error = result["error"]
+            feedback = (
+                f"Error: {str(last_error.get('message', ''))[-2000:]}\n"
+                f"Previous JSON: {json.dumps(json_data)}"
+            )
+
+        fallback = _basic_shape_from_prompt(prompt)
+        if fallback is not None:
+            self.logger.warning(
+                "Gemini generation failed; using the built-in basic shape generator for %s (%s)",
+                fallback.get("final_shape", "shape"),
+                last_error.get("message"),
+            )
+            result = self.process_from_json(fallback, open_freecad=open_freecad)
+            if result.get("status") == "success":
+                result["generation_mode"] = "basic_shape_fallback"
+                result["final_shape"] = fallback.get("final_shape")
             return result
 
-        except NotImplementedError as e:
-            return {"status": "error", "error": {"code": "NOT_IMPLEMENTED", "message": str(e)}}
-        except SynthoCadError as e:
-            return {"status": "error", "error": e.to_dict()}
+        return {"status": "error", "error": last_error}
 
 
 if __name__ == "__main__":
