@@ -71,8 +71,7 @@ def create_app():
     @app.route('/data/uploads/<filename>')
     def serve_data_upload(filename):
         """Serve uploaded STEP files stored in data/uploads/"""
-        uploads_dir = Path(__file__).parent.parent.parent / 'data' / 'uploads'
-        return send_from_directory(uploads_dir, filename)
+        return send_from_directory(config.DATA_DIR / 'uploads', filename)
     
     # Run auto cleanup on startup if enabled
     if config.CLEANUP_AUTO_RUN and config.CLEANUP_ENABLED:

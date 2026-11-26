@@ -6,6 +6,7 @@ sys.path.append(str(Path(__file__).parent.parent.parent))
 
 from validators.prompt_validator import PromptValidator
 from core.main import SynthoCadPipeline
+from services.gemini_service import GeminiQuotaError
 from utils.logger import api_logger
 from utils.errors import PromptValidationError, JSONValidationError, CodeGenerationError, SynthoCadError
 from core import config
@@ -182,6 +183,9 @@ def generate_from_brep():
             return jsonify(result), 200
         else:
             return jsonify(result), 400
+    except GeminiQuotaError as e:
+        api_logger.error(str(e))
+        return jsonify({'status': 'error', 'error': str(e)}), 429
     except Exception as e:
         api_logger.error(f'B-Rep Generation error: {str(e)}')
         return jsonify({'status': 'error', 'error': str(e)}), 500

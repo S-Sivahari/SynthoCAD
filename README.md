@@ -587,33 +587,14 @@ curl http://localhost:5000/api/v1/viewer/check
 
 ## 🧪 Testing
 
-### Test Generation
+Tests run offline (no Gemini calls) and write only to temporary folders.
+
 ```bash
-# Test CLI
-python backend/llm_cli.py -p "Create a cylinder 20mm diameter, 50mm tall"
+# One-time setup, after ./start_demo.command has created .venv-demo
+uv pip install --python .venv-demo/bin/python -r backend/requirements-dev.txt
 
-# Test API
-python backend/api/app.py &
-curl -X POST http://localhost:5000/api/v1/generate/from-prompt \
-  -H "Content-Type: application/json" \
-  -d '{"prompt": "Create a box 50x30x10mm"}'
-```
-
-### Test Cleanup
-```bash
-# Dry run (preview only)
-curl -X POST http://localhost:5000/api/v1/cleanup/cleanup \
-  -H "Content-Type: application/json" \
-  -d '{"max_age_days": 7, "dry_run": true}'
-```
-
-### Test Error Recovery
-```python
-from backend.services.error_recovery_service import ErrorRecoveryService
-
-service = ErrorRecoveryService()
-stats = service.get_retry_statistics()
-print(f"Success rate: {stats['success_rate']}%")
+.venv-demo/bin/python -m pytest           # main suite
+.venv-demo/bin/python -m pytest -m slow   # builds every template (about 15 minutes)
 ```
 
 ---

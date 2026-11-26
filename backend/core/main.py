@@ -16,7 +16,7 @@ from core.cadquery_generator import CadQueryGenerator
 from services.parameter_extractor import ParameterExtractor
 from services.parameter_updater import ParameterUpdater
 from services.freecad_instance_generator import FreeCADInstanceGenerator
-from services.gemini_service import call_gemini, GeminiResponseError
+from services.gemini_service import call_gemini, GeminiQuotaError, GeminiResponseError
 from services.error_recovery_service import ErrorRecoveryService, RetryConfig, RetryableError
 from services.template_index import TemplateIndex
 from utils.errors import *
@@ -310,6 +310,9 @@ class SynthoCadPipeline:
                 temperature=0.15,
                 json_mode=True,
             )
+        except GeminiQuotaError as e:
+            self.logger.error(str(e))
+            raise LLMUnavailableError(str(e))
         except GeminiResponseError as e:
             self.logger.error(f"Unusable LLM response: {e}")
             raise JSONGenerationError(str(e))
@@ -686,6 +689,9 @@ class SynthoCadPipeline:
             if result.get("status") == "success":
                 result["generation_mode"] = "basic_shape_fallback"
                 result["final_shape"] = fallback.get("final_shape")
+                result["warnings"].insert(
+                    0, f"Built locally without AI. {last_error.get('message', '')}".strip()
+                )
             return result
 
         return {"status": "error", "error": last_error}

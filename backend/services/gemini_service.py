@@ -5,10 +5,12 @@ import time
 import requests
 import sys
 from pathlib import Path
-from typing import Optional
+from typing import Optional, Tuple
 from dotenv import load_dotenv
 
 sys.path.append(str(Path(__file__).parent.parent))
+
+from services.error_recovery_service import NonRetryableError
 
 # Load environment variables
 load_dotenv()
@@ -27,9 +29,43 @@ BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 MODEL_NAME_PATTERN = re.compile(r"^gemini-[A-Za-z0-9.-]+$")
 DEFAULT_MODEL = "gemini-2.5-flash"
 
+# Rate limits: how often to try, and the longest wait worth sitting through.
+RATE_LIMIT_ATTEMPTS = 3
+MAX_RATE_LIMIT_WAIT_SECONDS = 60
+
 
 class GeminiResponseError(RuntimeError):
     """Gemini answered, but without a complete, usable text response."""
+
+
+class GeminiQuotaError(NonRetryableError):
+    """The request quota is exhausted; retrying now cannot succeed."""
+
+
+def _rate_limit_details(resp) -> Tuple[bool, Optional[str], Optional[float]]:
+    """Read (daily quota hit, quota limit, suggested wait in seconds) from a 429."""
+    daily, limit, delay = False, None, None
+    try:
+        details = resp.json()["error"].get("details", [])
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return daily, limit, delay
+
+    for detail in details:
+        for violation in detail.get("violations", []):
+            if "PerDay" in violation.get("quotaId", ""):
+                daily, limit = True, violation.get("quotaValue")
+        match = re.fullmatch(r"(\d+(?:\.\d+)?)s", str(detail.get("retryDelay", "")))
+        if match:
+            delay = float(match.group(1))
+    return daily, limit, delay
+
+
+def _format_wait(seconds: float) -> str:
+    seconds = int(round(seconds))
+    if seconds < 60:
+        return f"{seconds}s"
+    hours, minutes = divmod(round(seconds / 60), 60)
+    return f"{hours}h {minutes}m" if hours else f"{minutes}m"
 
 
 def _extract_text_from_response(resp_json: dict) -> str:
@@ -122,18 +158,29 @@ def _call_gemini_internal(prompt: str, model: Optional[str] = None, max_tokens: 
         "generationConfig": gen_config
     }
     
-    # Retry logic for rate limits (internal simple retry)
-    max_retries = 3
-    for attempt in range(max_retries):
+    # Short rate limits are waited out here. Anything longer fails at once.
+    for attempt in range(RATE_LIMIT_ATTEMPTS):
         try:
             resp = requests.post(url, params={"key": api_key}, json=body, timeout=120)
         except requests.RequestException as exc:
             raise RuntimeError(_redact_api_key(str(exc), api_key)) from None
         
         if resp.status_code == 429:
-            wait_time = (attempt + 1) * 10
-            print(f"  Rate limited. Waiting {wait_time}s before retry...")
-            time.sleep(wait_time)
+            daily, limit, delay = _rate_limit_details(resp)
+            if daily:
+                allowance = f" ({limit} requests per day)" if limit else ""
+                retry = f" Try again in about {_format_wait(delay)}," if delay else " Try again later,"
+                raise GeminiQuotaError(
+                    f"The daily Gemini quota for {model}{allowance} is used up."
+                    f"{retry} or enable billing for your API key."
+                )
+            wait = delay if delay is not None else (attempt + 1) * 10
+            if wait > MAX_RATE_LIMIT_WAIT_SECONDS or attempt == RATE_LIMIT_ATTEMPTS - 1:
+                raise GeminiQuotaError(
+                    f"Gemini is rate limiting requests. Try again in about {_format_wait(wait)}."
+                )
+            print(f"  Rate limited. Waiting {_format_wait(wait)} before retry...")
+            time.sleep(wait)
             continue
         
         if resp.status_code >= 500:
@@ -148,8 +195,3 @@ def _call_gemini_internal(prompt: str, model: Optional[str] = None, max_tokens: 
             raise RuntimeError(_redact_api_key(str(exc), api_key)) from None
         data = resp.json()
         return _extract_text_from_response(data)
-    
-    # Rate limit exhausted
-    if ERROR_RECOVERY_ENABLED:
-        raise RetryableError(f"Failed after {max_retries} retries due to rate limiting")
-    raise RuntimeError(f"Failed after {max_retries} retries due to rate limiting")

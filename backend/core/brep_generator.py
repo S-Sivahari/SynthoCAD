@@ -7,7 +7,7 @@ from typing import Dict, Any, List
 
 from core import config
 from core.brep_engine import BRepEngine, BRepEngineError
-from services.gemini_service import call_gemini, GeminiResponseError
+from services.gemini_service import call_gemini, GeminiQuotaError, GeminiResponseError
 from utils.logger import setup_logger
 
 logger = setup_logger('synthocad.brep_generator', 'brep_generator.log')
@@ -422,6 +422,8 @@ Example creating a box with a hole in the exact dead center:
             sequence = self._parse_sequence_response(response_text)
             return sequence
 
+        except GeminiQuotaError:
+            raise
         except Exception as e:
             dump_path = ""
             if response_text:

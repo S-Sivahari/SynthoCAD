@@ -329,7 +329,7 @@ def upload_step():
     if not file.filename or not file.filename.lower().endswith((".step", ".stp")):
         return jsonify({"error": True, "message": "Uploaded file must be a .step or .stp file."}), 400
 
-    upload_dir = Path(__file__).parent.parent.parent.parent / "data" / "uploads"
+    upload_dir = config.DATA_DIR / "uploads"
     upload_dir.mkdir(parents=True, exist_ok=True)
 
     # Always add a unique suffix: a re-upload must never be confused with an

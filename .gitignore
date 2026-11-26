@@ -110,3 +110,6 @@ outputs/previews/*
 *.zip
 *.rar
 *.tar.gz
+
+# Test cache
+.pytest_cache/
