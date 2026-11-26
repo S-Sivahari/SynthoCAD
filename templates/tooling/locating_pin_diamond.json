@@ -1,0 +1,36 @@
+{
+  "final_name": "Locating_Pin_Diamond",
+  "final_shape": "Diamond (rhombic) locating pin with precision shank and reduced mid-section for 2-hole datum location",
+  "units": "mm",
+  "_template_category": "tooling",
+  "_editable_parameters": {
+    "shank_od": 10.0,
+    "shank_length": 30.0,
+    "diamond_width": 10.0,
+    "diamond_flat": 6.0,
+    "relief_depth": 2.0,
+    "head_od": 16.0,
+    "head_thickness": 6.0
+  },
+  "_engineering_note": "Diamond (elongated) locating pin for two-hole datum location systems. Cylindrical round pin handles X-Y position; diamond pin handles rotation about the round pin while allowing pitch variation between holes. Hardened tool steel h6 shank tolerance.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 8.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 6.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Head Disc", "shape": "Solid Disc", "length": 16.0, "width": 16.0, "height": 6.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 6.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 5.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Precision Shank", "shape": "Cylinder", "length": 10.0, "width": 10.0, "height": 30.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-5.0, -3.0, 20.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 10.0, "Y": 6.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Diamond Relief Flats", "shape": "Rectangular Cut", "length": 10.0, "width": 6.0, "height": 12.0}
+    }
+  }
+}

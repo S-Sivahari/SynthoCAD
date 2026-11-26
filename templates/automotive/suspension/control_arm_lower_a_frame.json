@@ -1,0 +1,28 @@
+{
+  "final_name": "Control_Arm_Lower_A_Frame",
+  "final_shape": "Lower A-frame control arm with wide mounting bracket base and forward ball joint boss",
+  "units": "mm",
+  "_template_category": "automotive/suspension",
+  "_editable_parameters": {
+    "arm_length": 380.0,
+    "base_width": 150.0,
+    "arm_thickness": 15.0,
+    "ball_joint_boss_od": 42.0,
+    "bushing_bore": 28.0
+  },
+  "_engineering_note": "Lower A-arm carries the spring/damper load. Two rearward pivots accept subframe bushings. Forward tip has ball joint. Typically stamped or forged steel; crossmember bushing bore critical for NVH.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 380.0, "Y": 150.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 15.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "A-Arm Plate", "shape": "Tapered Plate (rectangular approx)", "length": 380.0, "width": 150.0, "height": 15.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [380.0, 75.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 21.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 36.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Ball Joint Boss", "shape": "Cylinder Boss", "length": 42.0, "width": 42.0, "height": 36.0}
+    }
+  }
+}

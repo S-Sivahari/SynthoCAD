@@ -1,0 +1,34 @@
+{
+  "final_name": "Sway_Bar_Torsion",
+  "final_shape": "Tubular anti-roll bar with swept end links and central mounting clamp flats",
+  "units": "mm",
+  "_template_category": "automotive/suspension",
+  "_editable_parameters": {
+    "bar_diameter": 24.0,
+    "bar_wall": 3.0,
+    "bar_span": 900.0,
+    "arm_length": 200.0,
+    "clamp_flat_width": 60.0
+  },
+  "_engineering_note": "Anti-roll (sway) bar reduces body roll by coupling left and right suspension. Hollow tube saves weight. End arms attach to drop links. Rubber bushings in chassis brackets. Torsional spring rate set by diameter/length ratio.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [0.0, 450.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 12.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 9.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 900.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Torsion Bar Span", "shape": "Hollow Tube", "length": 24.0, "width": 24.0, "height": 900.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 12.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 9.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 200.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Left End Arm", "shape": "Hollow Tube Arm", "length": 24.0, "width": 24.0, "height": 200.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 900.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 12.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 9.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 200.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Right End Arm", "shape": "Hollow Tube Arm", "length": 24.0, "width": 24.0, "height": 200.0}
+    }
+  }
+}

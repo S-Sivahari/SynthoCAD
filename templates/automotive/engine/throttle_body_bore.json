@@ -1,0 +1,29 @@
+{
+  "final_name": "Throttle_Body_Bore",
+  "final_shape": "Cylindrical throttle body housing with butterfly bore and actuator boss",
+  "units": "mm",
+  "_template_category": "automotive/engine",
+  "_editable_parameters": {
+    "bore_diameter": 65.0,
+    "body_length": 60.0,
+    "wall_thickness": 5.0,
+    "flange_thickness": 8.0,
+    "actuator_boss_od": 22.0,
+    "actuator_boss_height": 18.0
+  },
+  "_engineering_note": "Electronic throttle body (ETB) housing. Bore accepts butterfly plate on shaft. Flange faces are machined flat for intake manifold and air filter body mating. MAP/IAT sensor boss optional.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 37.5}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 32.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 60.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Throttle Bore Tube", "shape": "Annular Cylinder", "length": 75.0, "width": 75.0, "height": 60.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [0.0, 37.5, 30.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 11.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 18.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Actuator Boss", "shape": "Cylinder Boss", "length": 22.0, "width": 22.0, "height": 18.0}
+    }
+  }
+}

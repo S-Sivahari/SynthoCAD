@@ -1,0 +1,40 @@
+{
+  "final_name": "Wiring_Channel",
+  "final_shape": "U-section plastic cable conduit tray with lid clip hooks and mounting tab feet",
+  "units": "mm",
+  "_template_category": "automotive/interior",
+  "_editable_parameters": {
+    "channel_length": 400.0,
+    "channel_width": 40.0,
+    "channel_depth": 25.0,
+    "wall_thickness": 2.5,
+    "tab_spacing": 100.0
+  },
+  "_engineering_note": "Interior harness routing tray fixed to body structure. PA6 snap-fit lid retained by integral clip hooks. Mounting tabs bolt to inner sill or A-pillar inner. Provides strain relief and abrasion protection for wire bundles.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"line_1": {"Start": [0.0, 0.0], "End": [40.0, 0.0]}, "line_2": {"Start": [40.0, 0.0], "End": [40.0, 25.0]}, "line_3": {"Start": [40.0, 25.0], "End": [37.5, 25.0]}, "line_4": {"Start": [37.5, 25.0], "End": [37.5, 2.5]}, "line_5": {"Start": [37.5, 2.5], "End": [2.5, 2.5]}, "line_6": {"Start": [2.5, 2.5], "End": [2.5, 25.0]}, "line_7": {"Start": [2.5, 25.0], "End": [0.0, 25.0]}, "line_8": {"Start": [0.0, 25.0], "End": [0.0, 0.0]}}}},
+      "extrusion": {"extrude_depth_towards_normal": 400.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Cable Tray U-Section", "shape": "U-Section Extruded Channel", "length": 40.0, "width": 400.0, "height": 25.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [40.0, 0.0, 50.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 8.0, "Y": 2.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 25.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Lid Clip Hook Right", "shape": "Rectangular Hook Projection", "length": 8.0, "width": 2.5, "height": 25.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-8.0, 0.0, 50.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 8.0, "Y": 2.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 25.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Lid Clip Hook Left", "shape": "Rectangular Hook Projection", "length": 8.0, "width": 2.5, "height": 25.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [5.0, -10.0, 100.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 30.0, "Y": 10.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 3.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Mounting Tab", "shape": "Flat Mounting Tab Foot", "length": 30.0, "width": 10.0, "height": 3.0}
+    }
+  }
+}

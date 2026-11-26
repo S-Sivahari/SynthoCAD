@@ -50,6 +50,11 @@ def _extract_text_from_response(resp_json: dict) -> str:
     return str(resp_json)
 
 
+def _redact_api_key(message: str, api_key: str) -> str:
+    """Keep request exceptions useful without writing credentials to logs."""
+    return str(message).replace(api_key, "[redacted]") if api_key else str(message)
+
+
 def call_gemini(prompt: str, model: Optional[str] = None, max_tokens: Optional[int] = None,
                 temperature: float = 0.1, json_mode: bool = False) -> str:
     """
@@ -116,7 +121,10 @@ def _call_gemini_internal(prompt: str, model: Optional[str] = None, max_tokens: 
     # Retry logic for rate limits (internal simple retry)
     max_retries = 3
     for attempt in range(max_retries):
-        resp = requests.post(url, params={"key": api_key}, json=body, timeout=120)
+        try:
+            resp = requests.post(url, params={"key": api_key}, json=body, timeout=120)
+        except requests.RequestException as exc:
+            raise RuntimeError(_redact_api_key(str(exc), api_key)) from None
         
         if resp.status_code == 429:
             wait_time = (attempt + 1) * 10
@@ -130,7 +138,10 @@ def _call_gemini_internal(prompt: str, model: Optional[str] = None, max_tokens: 
                 raise RetryableError(f"Gemini server error: {resp.status_code}")
             raise RuntimeError(f"Gemini server error: {resp.status_code}")
         
-        resp.raise_for_status()
+        try:
+            resp.raise_for_status()
+        except requests.HTTPError as exc:
+            raise RuntimeError(_redact_api_key(str(exc), api_key)) from None
         data = resp.json()
         return _extract_text_from_response(data)
     

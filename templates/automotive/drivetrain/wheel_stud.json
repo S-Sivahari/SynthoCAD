@@ -1,0 +1,22 @@
+{
+    "final_name": "Wheel_Stud_M12x1_25",
+    "final_shape": "Wheel Stud",
+    "units": "mm",
+    "_template_category": "automotive/drivetrain",
+    "_editable_parameters": { "thread_diameter": 12.0, "thread_length": 32.0, "knurl_od": 13.5, "knurl_length": 18.0, "head_hex_flats": 19.0, "total_length": 50.0 },
+    "_engineering_note": "M12x1.25 pressed wheel stud. Knurled shank press-fits into hub bore. Threaded end accepts lug nut. Often sold as service replacement items after damage.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 6.75 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 18.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Knurl_Shank", "shape": "Cylinder", "length": 13.5, "width": 13.5, "height": 18.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,18.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 6.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 32.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Thread_Body", "shape": "Cylinder", "length": 12.0, "width": 12.0, "height": 32.0 }
+        }
+    }
+}

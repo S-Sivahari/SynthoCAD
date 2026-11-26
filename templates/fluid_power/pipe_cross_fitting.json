@@ -1,0 +1,26 @@
+{
+  "final_name": "Pipe_Cross_Fitting",
+  "final_shape": "Four-way equal cross pipe fitting with four annular tube legs at 90 degrees",
+  "units": "mm",
+  "_template_category": "fluid_power",
+  "_editable_parameters": {
+    "pipe_od": 33.7,
+    "pipe_wall": 3.2,
+    "leg_length": 50.0
+  },
+  "_engineering_note": "Equal cross tee (4-way cross) fitting per EN10253. All four ports same nominal bore. Used in distribution manifolds. Available in butt-weld, socket-weld, and threaded ends. Pressure rating per ASME B16.9.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, -50.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 16.85}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 13.65}}}},
+      "extrusion": {"extrude_depth_towards_normal": 100.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Horizontal Run", "shape": "Annular Tube", "length": 33.7, "width": 33.7, "height": 100.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [0.0, 50.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 16.85}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 13.65}}}},
+      "extrusion": {"extrude_depth_towards_normal": 100.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Perpendicular Run", "shape": "Annular Tube", "length": 33.7, "width": 33.7, "height": 100.0}
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "final_name": "V_Slot_2040",
+  "final_shape": "20x40mm aluminium V-slot linear rail extrusion with V-groove channels for wheels",
+  "units": "mm",
+  "_template_category": "Structural/extrusion",
+  "_editable_parameters": {
+    "profile_width": 20.0,
+    "profile_height": 40.0,
+    "length": 500.0,
+    "v_width": 6.0,
+    "v_depth": 3.5
+  },
+  "_engineering_note": "OpenBuilds-compatible 20×40 V-slot profile. V-grove wheels ride in chamfered channel for linear motion. Two T-slots on 40mm faces for carriages and brackets. 6061-T5 aluminium.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 20.0, "Y": 40.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 500.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Outer Profile", "shape": "Rectangular Prism", "length": 20.0, "width": 40.0, "height": 500.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 2.75}}}},
+      "extrusion": {"extrude_depth_towards_normal": 500.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Center Bore", "shape": "Cylindrical Through-bore", "length": 5.5, "width": 5.5, "height": 500.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-10.0, -3.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 20.0, "Y": 6.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 500.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 0.5, "operation": "CutFeatureOperation"},
+      "description": {"name": "V-Slot Channel", "shape": "V-Groove Cut", "length": 20.0, "width": 6.0, "height": 500.0}
+    }
+  }
+}

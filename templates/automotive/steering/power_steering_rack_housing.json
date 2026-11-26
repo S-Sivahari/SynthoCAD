@@ -1,0 +1,28 @@
+{
+  "final_name": "Power_Steering_Rack_Housing",
+  "final_shape": "Cylindrical hydraulic rack housing tube with pinion housing boss and tie rod end ports",
+  "units": "mm",
+  "_template_category": "automotive/steering",
+  "_editable_parameters": {
+    "rack_housing_od": 50.0,
+    "rack_housing_length": 600.0,
+    "pinion_boss_od": 70.0,
+    "pinion_boss_height": 55.0,
+    "tie_rod_boss_od": 35.0
+  },
+  "_engineering_note": "Power steering rack housing contains rack bar and hydraulic piston. Pinion housing at centre accepts pinion shaft and valve. Tie rod ends screw into rack bar ends protruding from housing.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [0.0, 300.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 25.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 21.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 600.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Rack Housing Tube", "shape": "Annular Cylinder", "length": 50.0, "width": 50.0, "height": 600.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-35.0, -35.0, -27.5]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 35.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 21.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 55.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Pinion Housing Boss", "shape": "Annular Cylinder Boss", "length": 70.0, "width": 70.0, "height": 55.0}
+    }
+  }
+}

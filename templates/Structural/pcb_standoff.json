@@ -1,0 +1,33 @@
+{
+  "final_name": "PCB_Standoff",
+  "final_shape": "Hex standoff with male-female threaded ends for PCB mounting and panel spacer",
+  "units": "mm",
+  "_template_category": "Structural/hardware",
+  "_editable_parameters": {
+    "hex_af": 5.5,
+    "body_length": 12.0,
+    "thread_od": 3.0,
+    "thread_length": 6.0
+  },
+  "_engineering_note": "M3 hex standoff spacer for PCB to baseplate and PCB-to-PCB stacking. Female thread one end, male the other (M/F) or both female (F/F). Brass, aluminium or nylon. DIN 82 / ISO 4161 compliant threads.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-2.75, -2.75, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 5.5, "Y": 5.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Hex Body", "shape": "Hex Prism", "length": 5.5, "width": 5.5, "height": 12.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, -6.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 1.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 6.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Male Thread Shank", "shape": "Cylinder (threaded)", "length": 3.0, "width": 3.0, "height": 6.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 6.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 1.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 6.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Female Thread Bore", "shape": "Cylindrical Blind Bore", "length": 3.0, "width": 3.0, "height": 6.0}
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+    "final_name": "U_Joint_Cross_Trunnion",
+    "final_shape": "Universal Joint Spider Cross",
+    "units": "mm",
+    "_template_category": "automotive/drivetrain",
+    "_editable_parameters": { "trunnion_diameter": 27.8, "trunnion_length": 42.0, "center_block_size": 28.0 },
+    "_engineering_note": "1330-series universal joint cross (spider). Four needle-bearing trunnions at 90 degrees. Center block has lubrication cross-hole. Forged alloy steel, induction-hardened trunnion journals.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "line_1": { "Start Point": [-14.0,-14.0], "End Point": [14.0,-14.0] }, "line_2": { "Start Point": [14.0,-14.0], "End Point": [14.0,14.0] }, "line_3": { "Start Point": [14.0,14.0], "End Point": [-14.0,14.0] }, "line_4": { "Start Point": [-14.0,14.0], "End Point": [-14.0,-14.0] } } } },
+            "extrusion": { "extrude_depth_towards_normal": 28.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Center_Block", "shape": "Cubic Block", "length": 28.0, "width": 28.0, "height": 28.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [14.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 13.9 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 42.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Trunnion_1", "shape": "Cylinder", "length": 27.8, "width": 27.8, "height": 42.0 }
+        },
+        "part_3": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [-56.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 13.9 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 42.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Trunnion_2", "shape": "Cylinder", "length": 27.8, "width": 27.8, "height": 42.0 }
+        },
+        "part_4": {
+            "coordinate_system": { "Euler Angles": [0.0,90.0,0.0], "Translation Vector": [0.0,14.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 13.9 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 42.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Trunnion_3", "shape": "Cylinder", "length": 27.8, "width": 27.8, "height": 42.0 }
+        },
+        "part_5": {
+            "coordinate_system": { "Euler Angles": [0.0,90.0,0.0], "Translation Vector": [0.0,-56.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 13.9 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 42.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Trunnion_4", "shape": "Cylinder", "length": 27.8, "width": 27.8, "height": 42.0 }
+        }
+    }
+}

@@ -1,0 +1,34 @@
+{
+  "final_name": "EGR_Cooler_Tube",
+  "final_shape": "Annular tube with flanged inlet and outlet bosses for EGR gas cooling",
+  "units": "mm",
+  "_template_category": "automotive/engine",
+  "_editable_parameters": {
+    "tube_od": 28.0,
+    "tube_id": 22.0,
+    "tube_length": 180.0,
+    "boss_od": 36.0,
+    "boss_height": 14.0
+  },
+  "_engineering_note": "EGR cooler tube routes exhaust gas through coolant jacket. Inlet/outlet bosses accept barb or compression fittings.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 14.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 11.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 180.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Cooler Tube Body", "shape": "Annular Cylinder", "length": 28.0, "width": 28.0, "height": 180.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 18.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 14.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Inlet Boss", "shape": "Solid Flange", "length": 36.0, "width": 36.0, "height": 14.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 180.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 18.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 14.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Outlet Boss", "shape": "Solid Flange", "length": 36.0, "width": 36.0, "height": 14.0}
+    }
+  }
+}

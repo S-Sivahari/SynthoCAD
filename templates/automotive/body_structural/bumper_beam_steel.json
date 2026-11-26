@@ -1,0 +1,35 @@
+{
+  "final_name": "Bumper_Beam_Steel",
+  "final_shape": "Curved rectangular steel bumper energy-absorbing beam with two mounting bracket flanges",
+  "units": "mm",
+  "_template_category": "automotive/body_structural",
+  "_editable_parameters": {
+    "beam_width": 1200.0,
+    "beam_height": 80.0,
+    "beam_depth": 60.0,
+    "wall_thickness": 2.5,
+    "bracket_width": 80.0,
+    "bracket_height": 60.0
+  },
+  "_engineering_note": "Front or rear bumper reinforcement beam in advanced high-strength steel (AHSS) or roll-formed steel. Absorbs low-speed impact energy. Bolted to crash boxes/crush cans. RCAR/IIHS low-speed bump compliance.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 60.0, "Y": 80.0}}, "loop_2": {"Rectangle": {"X": 55.0, "Y": 75.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 1200.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Box Section Beam", "shape": "Hollow Rectangular Beam", "length": 60.0, "width": 80.0, "height": 1200.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [60.0, 0.0, 150.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 80.0, "Y": 60.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 8.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Left Mounting Bracket", "shape": "Flat Bracket Plate", "length": 80.0, "width": 60.0, "height": 8.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [60.0, 0.0, 970.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 80.0, "Y": 60.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 8.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Right Mounting Bracket", "shape": "Flat Bracket Plate", "length": 80.0, "width": 60.0, "height": 8.0}
+    }
+  }
+}

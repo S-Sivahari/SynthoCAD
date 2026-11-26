@@ -1,9 +1,14 @@
 from flask import Flask, jsonify, send_from_directory
 from flask_cors import CORS
+import os
 import sys
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).parent.parent))
+
+# Load .env from project root (local dev); cloud hosts inject env vars directly.
+from dotenv import load_dotenv
+load_dotenv(Path(__file__).parent.parent.parent / '.env')
 
 # Absolute path to the frontend directory (two levels up from backend/api/)
 FRONTEND_DIR = Path(__file__).parent.parent.parent / 'frontend'
@@ -116,5 +121,11 @@ def create_app():
 
 if __name__ == '__main__':
     app = create_app()
-    api_logger.info("Starting SynthoCAD API server...")
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    port = int(os.environ.get('PORT', 5000))
+    debug = os.environ.get('FLASK_DEBUG', '0') == '1'
+    api_logger.info(f"Starting SynthoCAD API server on port {port}...")
+    if os.environ.get('USE_WAITRESS', '0') == '1' and not debug:
+        from waitress import serve
+        serve(app, host='0.0.0.0', port=port, threads=4)
+    else:
+        app.run(host='0.0.0.0', port=port, debug=debug)

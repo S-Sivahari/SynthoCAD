@@ -1,0 +1,46 @@
+{
+  "final_name": "Battery_Tray_Bracket",
+  "final_shape": "Rectangular battery tray base pan with side walls, hold-down ledge, and two vent slots",
+  "units": "mm",
+  "_template_category": "automotive/interior",
+  "_editable_parameters": {
+    "tray_length": 350.0,
+    "tray_width": 175.0,
+    "tray_height": 100.0,
+    "wall_thickness": 3.0,
+    "hold_down_width": 20.0
+  },
+  "_engineering_note": "12V lead-acid or AGM auxiliary battery tray. Polypropylene acid-resistant moulding or steel. Side walls hold battery lateral; ledge accepts hold-down clamp bracket. Drain hole at base. Mounting feet to chassis.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 350.0, "Y": 175.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 3.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Base Pan", "shape": "Flat Tray Base", "length": 350.0, "width": 175.0, "height": 3.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 3.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 350.0, "Y": 3.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 100.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Front Wall", "shape": "Flat Side Wall", "length": 350.0, "width": 3.0, "height": 100.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 175.0, 3.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 350.0, "Y": 3.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 100.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Rear Wall", "shape": "Flat Side Wall", "length": 350.0, "width": 3.0, "height": 100.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 3.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 3.0, "Y": 175.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 100.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Left Side Wall", "shape": "Flat Side Wall", "length": 3.0, "width": 175.0, "height": 100.0}
+    },
+    "part_5": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [350.0, 0.0, 3.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 3.0, "Y": 175.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 100.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Right Side Wall", "shape": "Flat Side Wall", "length": 3.0, "width": 175.0, "height": 100.0}
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "final_name": "Starter_Pinion_Gear",
+  "final_shape": "Small spur pinion gear with internal spline bore on overrunning clutch driver",
+  "units": "mm",
+  "_template_category": "automotive/engine",
+  "_editable_parameters": {
+    "pitch_diameter": 32.0,
+    "face_width": 18.0,
+    "bore_diameter": 14.0,
+    "tooth_count": 10,
+    "hub_od": 22.0,
+    "hub_length": 8.0
+  },
+  "_engineering_note": "Starter pinion engages flywheel ring gear via Bendix or solenoid shift. Module ~3 spur gear, overrunning clutch bore accepts roller-type freewheeling mechanism.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 16.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 7.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 18.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Pinion Gear Body", "shape": "Annular Cylinder (gear blank)", "length": 32.0, "width": 32.0, "height": 18.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, -8.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 11.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 7.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 8.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Clutch Hub", "shape": "Annular Hub", "length": 22.0, "width": 22.0, "height": 8.0}
+    }
+  }
+}

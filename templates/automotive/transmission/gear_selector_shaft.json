@@ -1,0 +1,28 @@
+{
+    "final_name": "Gear_Selector_Shaft",
+    "final_shape": "Transmission Shift Rail Rod",
+    "units": "mm",
+    "_template_category": "automotive/transmission",
+    "_editable_parameters": { "rail_dia": 16.0, "rail_length": 280.0, "detent_groove_depth": 1.5, "detent_groove_width": 5.0, "fork_pin_hole_dia": 8.0 },
+    "_engineering_note": "Shift selector rail (shift rod) slides axially in case bores. Detent grooves locate each gear position. Fork pin hole secures shift fork.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 8.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 280.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Rail_Body", "shape": "Solid Cylinder", "length": 16.0, "width": 16.0, "height": 280.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [90.0,0.0,0.0], "Translation Vector": [0.0,0.0,80.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 2.5 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 8.5, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation" },
+            "description": { "name": "Detent_Groove_1", "shape": "Annular Groove", "length": 5.0, "width": 16.0, "height": 3.0 }
+        },
+        "part_3": {
+            "coordinate_system": { "Euler Angles": [90.0,0.0,0.0], "Translation Vector": [0.0,0.0,140.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 4.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 16.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation" },
+            "description": { "name": "Fork_Pin_Hole", "shape": "Transverse Bore", "length": 8.0, "width": 16.0, "height": 8.0 }
+        }
+    }
+}

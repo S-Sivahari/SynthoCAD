@@ -1,0 +1,36 @@
+{
+  "final_name": "Index_Plunger_Knob",
+  "final_shape": "Spring index plunger with knurled pull knob, barrel body, and spring-loaded nose pin",
+  "units": "mm",
+  "_template_category": "tooling",
+  "_editable_parameters": {
+    "barrel_od": 20.0,
+    "barrel_length": 40.0,
+    "thread_od": 16.0,
+    "thread_length": 20.0,
+    "pin_od": 8.0,
+    "knob_od": 30.0,
+    "knob_height": 22.0
+  },
+  "_engineering_note": "Spring index plunger for indexing jigs, rotary tables, and detent mechanisms. Pull knob compresses spring to retract pin; release locks into index hole. M16 thread body. EN8 steel pin, nitride treated. ELESA GN 817 series equivalent.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 10.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 40.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Barrel Body", "shape": "Solid Cylinder", "length": 20.0, "width": 20.0, "height": 40.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 40.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 15.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 22.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Knurled Knob", "shape": "Cylinder", "length": 30.0, "width": 30.0, "height": 22.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, -20.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 4.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 20.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Nose Pin", "shape": "Cylinder", "length": 8.0, "width": 8.0, "height": 20.0}
+    }
+  }
+}

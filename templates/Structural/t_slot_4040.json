@@ -1,0 +1,41 @@
+{
+  "final_name": "T_Slot_4040",
+  "final_shape": "40x40mm aluminium T-slot extrusion profile with four slot channels",
+  "units": "mm",
+  "_template_category": "Structural/extrusion",
+  "_editable_parameters": {
+    "profile_width": 40.0,
+    "profile_height": 40.0,
+    "length": 500.0,
+    "slot_width": 8.2,
+    "slot_depth": 6.0,
+    "center_bore": 8.5
+  },
+  "_engineering_note": "Standard 40×40 series aluminium profile compatible with 8mm T-nuts and M8 fasteners. Four accessible T-slot faces. Tempered to T5/T6. Used in machine frames, guards, and linear motion systems.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 40.0, "Y": 40.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 500.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Outer Profile", "shape": "Square Prism", "length": 40.0, "width": 40.0, "height": 500.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 4.25}}}},
+      "extrusion": {"extrude_depth_towards_normal": 500.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Center Bore", "shape": "Cylindrical Through-bore", "length": 8.5, "width": 8.5, "height": 500.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-20.0, -4.1, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 40.0, "Y": 8.2}}}},
+      "extrusion": {"extrude_depth_towards_normal": 500.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Horizontal T-Slot Cut", "shape": "Slot Cut", "length": 40.0, "width": 8.2, "height": 500.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-4.1, -20.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 8.2, "Y": 40.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 500.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Vertical T-Slot Cut", "shape": "Slot Cut", "length": 8.2, "width": 40.0, "height": 500.0}
+    }
+  }
+}

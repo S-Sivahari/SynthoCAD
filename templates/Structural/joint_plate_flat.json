@@ -1,0 +1,22 @@
+{
+  "final_name": "Joint_Plate_Flat",
+  "final_shape": "Flat rectangular joining plate with two rows of bolt holes for T-slot extrusion butt joint",
+  "units": "mm",
+  "_template_category": "Structural/bracket",
+  "_editable_parameters": {
+    "plate_length": 80.0,
+    "plate_width": 40.0,
+    "plate_thickness": 3.0,
+    "hole_od": 5.5,
+    "hole_spacing": 20.0
+  },
+  "_engineering_note": "Flat joining plate for end-to-end and face connection of aluminium extrusion profiles. Two rows of M5 bolt holes. Suitable for 2020 and 4040 profiles. Laser-cut from 3mm aluminium sheet.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 80.0, "Y": 40.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 3.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Flat Plate", "shape": "Rectangular Flat Plate", "length": 80.0, "width": 40.0, "height": 3.0}
+    }
+  }
+}

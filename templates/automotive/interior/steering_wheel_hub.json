@@ -1,0 +1,34 @@
+{
+  "final_name": "Steering_Wheel_Hub",
+  "final_shape": "Steering wheel hub boss with central splined bore, airbag location ring, and spoke attachment holes",
+  "units": "mm",
+  "_template_category": "automotive/interior",
+  "_editable_parameters": {
+    "hub_od": 80.0,
+    "hub_thickness": 28.0,
+    "spline_bore": 27.0,
+    "airbag_ring_od": 110.0,
+    "airbag_ring_thickness": 6.0
+  },
+  "_engineering_note": "Steering wheel centre hub/skeleton boss. Pressed onto tapered splined steering column shaft. Spoke attachment bosses accept wheel rim structure. Airbag module horn ring integrated. Magnesium or aluminium die-cast.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 40.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 28.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Hub Body", "shape": "Solid Disc", "length": 80.0, "width": 80.0, "height": 28.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 13.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 28.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Splined Column Bore", "shape": "Cylindrical Bore", "length": 27.0, "width": 27.0, "height": 28.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 28.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 55.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 49.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 6.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Airbag Location Ring", "shape": "Annular Ring", "length": 110.0, "width": 110.0, "height": 6.0}
+    }
+  }
+}

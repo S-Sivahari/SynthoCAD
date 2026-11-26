@@ -1,0 +1,41 @@
+{
+  "final_name": "Caster_Wheel_Yoke",
+  "final_shape": "Swivel caster yoke with wheel fork axle, kingpin boss, and top mounting plate",
+  "units": "mm",
+  "_template_category": "Structural/base",
+  "_editable_parameters": {
+    "plate_width": 80.0,
+    "plate_length": 80.0,
+    "plate_thickness": 4.0,
+    "yoke_width": 40.0,
+    "yoke_height": 60.0,
+    "wheel_bore": 10.0
+  },
+  "_engineering_note": "Swivel caster top plate and yoke frame. Kingpin allows 360° swivel. Wheel not included — axle bore shown. Load capacity determined by yoke gauge and kingpin bearing. Typically zinc-plated steel.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 80.0, "Y": 80.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 4.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Top Mounting Plate", "shape": "Square Plate", "length": 80.0, "width": 80.0, "height": 4.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-3.0, -20.0, 4.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 3.0, "Y": 40.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 60.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Yoke Left Side Plate", "shape": "Flat Vertical Plate", "length": 3.0, "width": 40.0, "height": 60.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, -20.0, 4.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 3.0, "Y": 40.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 60.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Yoke Right Side Plate", "shape": "Flat Vertical Plate", "length": 3.0, "width": 40.0, "height": 60.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [-3.0, 20.0, 32.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 5.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 46.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Axle Pin", "shape": "Cylinder", "length": 10.0, "width": 10.0, "height": 46.0}
+    }
+  }
+}

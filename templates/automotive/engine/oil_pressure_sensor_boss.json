@@ -1,0 +1,22 @@
+{
+    "final_name": "Oil_Pressure_Sensor_Boss",
+    "final_shape": "Oil Pressure Sender Boss",
+    "units": "mm",
+    "_template_category": "automotive/engine",
+    "_editable_parameters": { "boss_od": 20.0, "boss_height": 18.0, "thread_diameter": 14.0, "thread_depth": 14.0 },
+    "_engineering_note": "NPT or metric threaded boss for oil pressure sender/switch. Cast into oil galleries of engine block or oil filter housing. M14x1.5 or 1/8-27 NPT thread.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 10.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 18.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Boss", "shape": "Cylinder", "length": 20.0, "width": 20.0, "height": 18.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,4.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 7.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 14.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation" },
+            "description": { "name": "Thread_Bore", "shape": "Blind Hole", "length": 14.0, "width": 14.0, "height": 14.0 }
+        }
+    }
+}

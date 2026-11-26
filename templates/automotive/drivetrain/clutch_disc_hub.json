@@ -1,0 +1,22 @@
+{
+    "final_name": "Clutch_Disc_Hub",
+    "final_shape": "Clutch Disc Splined Hub",
+    "units": "mm",
+    "_template_category": "automotive/drivetrain",
+    "_editable_parameters": { "hub_od": 45.0, "hub_id": 28.0, "hub_height": 25.0, "disc_od": 240.0, "disc_id": 30.0, "disc_thickness": 4.0, "spline_od": 30.0, "num_splines": 10 },
+    "_engineering_note": "Clutch disc assembly - hub with splines for trans input shaft, torsion spring damper plate, and friction disc faces. Hub models splined bore. Friction material bonded to disc faces.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 22.5 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 14.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 25.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Splined_Hub", "shape": "Hollow Cylinder", "length": 45.0, "width": 45.0, "height": 25.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,10.5] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 120.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 22.5 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 4.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Friction_Disc", "shape": "Annular Disc", "length": 240.0, "width": 240.0, "height": 4.0 }
+        }
+    }
+}

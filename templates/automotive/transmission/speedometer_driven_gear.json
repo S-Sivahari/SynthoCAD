@@ -1,0 +1,22 @@
+{
+    "final_name": "Speedometer_Driven_Gear",
+    "final_shape": "Speedometer Driven Helical Pinion Gear",
+    "units": "mm",
+    "_template_category": "automotive/transmission",
+    "_editable_parameters": { "gear_od": 28.0, "gear_id": 10.0, "gear_width": 18.0, "connector_od": 12.0, "connector_length": 30.0 },
+    "_engineering_note": "Plastic or metal driven gear in speedometer take-off port. Meshes with drive gear on output shaft. Connector tang fits speedometer cable drive or VSS sensor.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 14.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 5.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 18.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Driven_Gear", "shape": "Helical Gear Disc", "length": 28.0, "width": 28.0, "height": 18.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,18.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 6.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Cable_Connector_Tang", "shape": "Solid Cylinder", "length": 12.0, "width": 12.0, "height": 30.0 }
+        }
+    }
+}

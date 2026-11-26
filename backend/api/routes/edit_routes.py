@@ -10,6 +10,7 @@ Endpoints:
 import os
 import uuid
 import logging
+import json
 from pathlib import Path
 from flask import Blueprint, request, jsonify
 
@@ -42,6 +43,7 @@ def edit_from_step():
     Form Data:
         file   (required): The .step file to edit.
         prompt (required): Natural language edit instruction.
+        provider (optional): 'gemini' or 'ollama' (default: 'gemini')
 
     Returns:
         JSON with status, step_url, features analysis, and visual description.
@@ -51,8 +53,8 @@ def edit_from_step():
         return jsonify({"error": True, "message": "No file uploaded. Use form key 'file'."}), 400
 
     file = request.files["file"]
-    if not file.filename or not file.filename.lower().endswith(".step"):
-        return jsonify({"error": True, "message": "Uploaded file must be a .step file."}), 400
+    if not file.filename or not file.filename.lower().endswith((".step", ".stp")):
+        return jsonify({"error": True, "message": "Uploaded file must be a .step or .stp file."}), 400
 
     prompt = request.form.get("prompt", "").strip()
     if not prompt:

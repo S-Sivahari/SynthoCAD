@@ -1,0 +1,34 @@
+{
+  "final_name": "Chassis_Rail_C_Channel",
+  "final_shape": "C-section structural chassis rail, open-face channel profile",
+  "units": "mm",
+  "_template_category": "automotive/body_structural",
+  "_editable_parameters": {
+    "rail_length": 2000.0,
+    "flange_width": 80.0,
+    "web_height": 100.0,
+    "wall_thickness": 4.0
+  },
+  "_engineering_note": "Longitudinal chassis rail typically C-channel or boxed section. Flanges resist bending, web carries shear. High-strength steel, often hydroformed or press-formed.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {
+        "face_1": {
+          "loop_1": {
+            "line_1": {"Start": [0.0, 0.0], "End": [80.0, 0.0]},
+            "line_2": {"Start": [80.0, 0.0], "End": [80.0, 100.0]},
+            "line_3": {"Start": [80.0, 100.0], "End": [0.0, 100.0]},
+            "line_4": {"Start": [0.0, 100.0], "End": [0.0, 96.0]},
+            "line_5": {"Start": [0.0, 96.0], "End": [76.0, 96.0]},
+            "line_6": {"Start": [76.0, 96.0], "End": [76.0, 4.0]},
+            "line_7": {"Start": [76.0, 4.0], "End": [0.0, 4.0]},
+            "line_8": {"Start": [0.0, 4.0], "End": [0.0, 0.0]}
+          }
+        }
+      },
+      "extrusion": {"extrude_depth_towards_normal": 2000.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "C-Channel Rail", "shape": "C-Section Extrusion", "length": 80.0, "width": 100.0, "height": 2000.0}
+    }
+  }
+}

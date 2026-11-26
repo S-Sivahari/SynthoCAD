@@ -1,0 +1,41 @@
+{
+  "final_name": "Brake_Disc_Vented",
+  "final_shape": "Vented brake rotor disc with top hat hub and radial ventilation channel ring",
+  "units": "mm",
+  "_template_category": "automotive/brakes",
+  "_editable_parameters": {
+    "rotor_diameter": 280.0,
+    "hat_diameter": 100.0,
+    "hat_depth": 30.0,
+    "rotor_thickness": 25.0,
+    "vent_height": 11.0,
+    "hat_bore": 68.0
+  },
+  "_engineering_note": "Vented rotor dissipates heat through radial airflow between swept faces. Hat section offsets disc from hub. Min thickness and discard thickness marked on hat. Grey cast iron; performance variants use composite or SiC.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 140.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 60.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 7.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Outer Friction Face", "shape": "Annular Disc", "length": 280.0, "width": 280.0, "height": 7.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 7.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 140.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 60.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 11.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Ventilation Ring", "shape": "Annular Disc (vent space)", "length": 280.0, "width": 280.0, "height": 11.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 18.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 140.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 60.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 7.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Inner Friction Face", "shape": "Annular Disc", "length": 280.0, "width": 280.0, "height": 7.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, -30.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 50.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 34.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Top Hat Hub", "shape": "Annular Cylinder Hub", "length": 100.0, "width": 100.0, "height": 30.0}
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "final_name": "ABS_Pump_Block",
+  "final_shape": "Rectangular ABS hydraulic control unit block with multiple valve and accumulator bore array",
+  "units": "mm",
+  "_template_category": "automotive/brakes",
+  "_editable_parameters": {
+    "block_length": 120.0,
+    "block_width": 80.0,
+    "block_height": 60.0,
+    "valve_bore_dia": 12.0,
+    "pump_bore_dia": 18.0
+  },
+  "_engineering_note": "ABS/ESC hydraulic control unit (HCU). Aluminium block houses solenoid valves, pump motor bores, and accumulator chambers. Manifold drilling connects inlet/outlet ports to brake circuits.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 120.0, "Y": 80.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 60.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "HCU Block", "shape": "Solid Rectangular Block", "length": 120.0, "width": 80.0, "height": 60.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [20.0, 40.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 6.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 40.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Solenoid Valve Bore", "shape": "Cylinder Cut", "length": 12.0, "width": 12.0, "height": 40.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [60.0, 40.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 9.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 45.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Pump Bore", "shape": "Cylinder Cut", "length": 18.0, "width": 18.0, "height": 45.0}
+    }
+  }
+}

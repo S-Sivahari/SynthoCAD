@@ -1,0 +1,22 @@
+{
+  "final_name": "Coil_Spring_Linear",
+  "final_shape": "Helical coil spring with flat end coils for linear rate suspension application",
+  "units": "mm",
+  "_template_category": "automotive/suspension",
+  "_editable_parameters": {
+    "coil_mean_diameter": 130.0,
+    "wire_diameter": 14.0,
+    "free_length": 320.0,
+    "active_coils": 6,
+    "spring_rate": 25.0
+  },
+  "_engineering_note": "Linear-rate suspension coil spring. Flat-ground end coils seat on perch and strut hat. Spring rate (N/mm) and free length determine ride height and body motion. High-tensile chrome-silicon steel.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 65.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 58.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 320.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Coil Spring Envelope", "shape": "Annular Helical Coil (approx. hollow cylinder envelope)", "length": 144.0, "width": 144.0, "height": 320.0}
+    }
+  }
+}

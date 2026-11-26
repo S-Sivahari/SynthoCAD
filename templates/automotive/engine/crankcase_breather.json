@@ -1,0 +1,33 @@
+{
+  "final_name": "Crankcase_Breather",
+  "final_shape": "Compact cylindrical PCV/crankcase ventilation housing with port baffles",
+  "units": "mm",
+  "_template_category": "automotive/engine",
+  "_editable_parameters": {
+    "housing_od": 60.0,
+    "housing_height": 45.0,
+    "port_od": 16.0,
+    "port_height": 20.0
+  },
+  "_engineering_note": "Crankcase breather (PCV housing) captures oil mist and returns vapour to intake. Internal baffle disc separates oil droplets from gases.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 30.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 27.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 45.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Breather Housing", "shape": "Annular Cylinder", "length": 60.0, "width": 60.0, "height": 45.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [0.0, 30.0, 30.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 8.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 20.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Vent Port", "shape": "Cylinder", "length": 16.0, "width": 16.0, "height": 20.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 22.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 26.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 2.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Baffle Disc", "shape": "Disc", "length": 52.0, "width": 52.0, "height": 2.0}
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "final_name": "Door_Handle_Pull",
+  "final_shape": "Interior door pull handle with lever bar, pivot boss and return spring anchor boss",
+  "units": "mm",
+  "_template_category": "automotive/interior",
+  "_editable_parameters": {
+    "lever_length": 130.0,
+    "lever_diameter": 18.0,
+    "pivot_boss_diameter": 22.0,
+    "spring_boss_diameter": 14.0
+  },
+  "_engineering_note": "Interior pull handle fitted to door inner trim. Die-cast zinc alloy or injection-moulded PA66+GF. Lever pivots on boss pin; torsion return spring boss locates spring leg. Cable or bowden link connects to latch mechanism.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 9.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 130.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Lever Handle Bar", "shape": "Cylinder Bar", "length": 18.0, "width": 18.0, "height": 130.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 11.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 18.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Pivot Boss", "shape": "Cylinder Pivot Boss", "length": 22.0, "width": 22.0, "height": 18.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 4.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 18.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Pivot Pin Bore", "shape": "Central Pin Bore", "length": 8.0, "width": 8.0, "height": 18.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 130.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 7.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 14.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Return Spring Boss", "shape": "Cylinder Spring Anchor", "length": 14.0, "width": 14.0, "height": 14.0}
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "final_name": "Brake_Drum_Rear",
+  "final_shape": "Cast iron rear brake drum with integral hub flange and open brake friction bore",
+  "units": "mm",
+  "_template_category": "automotive/brakes",
+  "_editable_parameters": {
+    "drum_od": 230.0,
+    "friction_bore": 200.0,
+    "drum_depth": 60.0,
+    "wall_thickness": 8.0,
+    "flange_od": 150.0,
+    "flange_thickness": 10.0,
+    "hub_bore": 58.0
+  },
+  "_engineering_note": "Rear drum brake drum rotating with axle. Friction bore surface is ground smooth for brake shoe contact. Flange accepts wheel studs and hub bearing. Cast iron for thermal mass.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 115.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 100.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 60.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Drum Shell", "shape": "Annular Cylinder", "length": 230.0, "width": 230.0, "height": 60.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 60.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 75.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 29.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 10.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Hub Flange", "shape": "Annular Disc", "length": 150.0, "width": 150.0, "height": 10.0}
+    }
+  }
+}

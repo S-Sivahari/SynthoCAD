@@ -1,0 +1,22 @@
+{
+    "final_name": "Input_Bearing_Retainer",
+    "final_shape": "Transmission Front Bearing Retainer Plate",
+    "units": "mm",
+    "_template_category": "automotive/transmission",
+    "_editable_parameters": { "plate_od": 140.0, "shaft_bore_dia": 52.0, "bearing_register_od": 90.0, "bearing_register_depth": 16.0, "plate_thickness": 10.0 },
+    "_engineering_note": "Front cover / input bearing retainer bolted to front face of transmission case. Registers and retains input shaft pilot bearing or roller bearing. Seal groove on shaft bore ID.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 70.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 26.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 10.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Retainer_Plate", "shape": "Annular Plate", "length": 140.0, "width": 140.0, "height": 10.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,10.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 45.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 26.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 16.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Bearing_Register_Boss", "shape": "Annular Boss", "length": 90.0, "width": 90.0, "height": 16.0 }
+        }
+    }
+}

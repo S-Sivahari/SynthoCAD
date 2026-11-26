@@ -1,0 +1,27 @@
+{
+  "final_name": "Mounting_Boss",
+  "final_shape": "Solid cylindrical mounting boss with flat base and tapped threaded hole for component attachment",
+  "units": "mm",
+  "_template_category": "Structural/boss",
+  "_editable_parameters": {
+    "boss_od": 20.0,
+    "boss_height": 15.0,
+    "thread_od": 6.0,
+    "thread_depth": 10.0
+  },
+  "_engineering_note": "Weld-on or cast-in mounting boss for attaching brackets, sensors, and accessories. Tapped blind hole for M6 bolt. Can be welded to flat plate or integrated in casting. Mild steel or aluminium.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 10.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 15.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Boss Cylinder", "shape": "Solid Cylinder", "length": 20.0, "width": 20.0, "height": 15.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 5.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 3.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 10.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Tapped Blind Hole", "shape": "Cylindrical Blind Bore", "length": 6.0, "width": 6.0, "height": 10.0}
+    }
+  }
+}

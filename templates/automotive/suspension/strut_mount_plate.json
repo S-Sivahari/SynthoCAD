@@ -1,0 +1,29 @@
+{
+  "final_name": "Strut_Mount_Plate",
+  "final_shape": "Circular strut top mount plate with central bearing bore and bolt circle",
+  "units": "mm",
+  "_template_category": "automotive/suspension",
+  "_editable_parameters": {
+    "plate_diameter": 130.0,
+    "plate_thickness": 10.0,
+    "bearing_bore": 42.0,
+    "bolt_circle_dia": 90.0,
+    "bolt_count": 3,
+    "bolt_hole_dia": 10.0
+  },
+  "_engineering_note": "Strut top mount plate isolates strut from body. Central thrust bearing allows wheel steering rotation. Three or four bolt fastening to strut tower. May incorporate bump stop seat.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 65.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 10.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Mount Plate", "shape": "Solid Disc", "length": 130.0, "width": 130.0, "height": 10.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 21.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 10.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Bearing Bore", "shape": "Cylinder Cut", "length": 42.0, "width": 42.0, "height": 10.0}
+    }
+  }
+}

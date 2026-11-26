@@ -1,0 +1,36 @@
+{
+  "final_name": "Control_Arm_Upper_Wishbone",
+  "final_shape": "A-shaped upper wishbone control arm with two chassis pivot bushings and one ball joint boss",
+  "units": "mm",
+  "_template_category": "automotive/suspension",
+  "_editable_parameters": {
+    "arm_span": 280.0,
+    "arm_depth": 120.0,
+    "tube_diameter": 25.0,
+    "wall_thickness": 3.0,
+    "ball_joint_boss_od": 36.0,
+    "bushing_od": 30.0,
+    "bushing_length": 40.0
+  },
+  "_engineering_note": "Upper wishbone (A-arm) controls wheel camber and caster. Two chassis pivots accept rubber or pillow bushings. Outer end ball joint boss accepts press-fit ball joint. Typically forged or tubular steel.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 12.5}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 9.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 300.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Front Arm Tube", "shape": "Annular Tube", "length": 25.0, "width": 25.0, "height": 300.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [20.0, 0.0, 0.0], "Translation Vector": [0.0, 120.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 12.5}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 9.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 300.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Rear Arm Tube", "shape": "Annular Tube", "length": 25.0, "width": 25.0, "height": 300.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [-15.0, 60.0, 280.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 18.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 32.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Ball Joint Boss", "shape": "Cylinder Boss", "length": 36.0, "width": 36.0, "height": 32.0}
+    }
+  }
+}

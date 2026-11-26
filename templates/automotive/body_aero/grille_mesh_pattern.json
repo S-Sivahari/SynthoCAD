@@ -1,0 +1,41 @@
+{
+  "final_name": "Grille_Mesh_Pattern",
+  "final_shape": "Rectangular front grille mesh panel with surrounding frame border and angled vent aperture pattern",
+  "units": "mm",
+  "_template_category": "automotive/body_aero",
+  "_editable_parameters": {
+    "grille_width": 600.0,
+    "grille_height": 200.0,
+    "frame_thickness": 5.0,
+    "frame_depth": 20.0,
+    "bar_thickness": 4.0,
+    "bar_spacing": 20.0
+  },
+  "_engineering_note": "Front fascia grille assembly frame with upper and lower mounting points. Mesh/slat apertures allow sufficient air mass flow for cooling at design speed. ABS PC injection mould. Active grille shutter variants integrate servo-driven vanes.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 600.0, "Y": 200.0}}, "loop_2": {"Rectangle": {"X": 590.0, "Y": 190.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 20.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Grille Frame", "shape": "Hollow Rectangular Frame", "length": 600.0, "width": 200.0, "height": 20.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [5.0, 97.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 590.0, "Y": 4.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 20.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Mid Horizontal Bar", "shape": "Rectangular Bar", "length": 590.0, "width": 4.0, "height": 20.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [5.0, 50.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 590.0, "Y": 4.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 20.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Lower Horizontal Bar", "shape": "Rectangular Bar", "length": 590.0, "width": 4.0, "height": 20.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [5.0, 150.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 590.0, "Y": 4.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 20.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Upper Horizontal Bar", "shape": "Rectangular Bar", "length": 590.0, "width": 4.0, "height": 20.0}
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "final_name": "Leaf_Spring_Shackle",
+  "final_shape": "Flat U-shaped leaf spring shackle link with two eye bores and side plates",
+  "units": "mm",
+  "_template_category": "automotive/suspension",
+  "_editable_parameters": {
+    "shackle_length": 100.0,
+    "shackle_width": 50.0,
+    "plate_thickness": 8.0,
+    "eye_bore": 16.0,
+    "eye_od": 32.0
+  },
+  "_engineering_note": "Rear spring shackle allows leaf spring arc change during suspension travel. Two pivot pins through eyes. Shackle length can be modified to alter ride height and pinion angle.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 8.0, "Y": 100.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 50.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Side Plate Left", "shape": "Flat Plate", "length": 8.0, "width": 100.0, "height": 50.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [42.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 8.0, "Y": 100.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 50.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Side Plate Right", "shape": "Flat Plate", "length": 8.0, "width": 100.0, "height": 50.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [4.0, 25.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 16.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 8.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 42.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Top Bushing Tube", "shape": "Annular Cylinder", "length": 32.0, "width": 32.0, "height": 42.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [4.0, 25.0, 100.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 16.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 8.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 42.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Bottom Bushing Tube", "shape": "Annular Cylinder", "length": 32.0, "width": 32.0, "height": 42.0}
+    }
+  }
+}

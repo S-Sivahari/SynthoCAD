@@ -1,0 +1,39 @@
+{
+  "final_name": "Pipe_Nipple_Hex",
+  "final_shape": "Short hex-body close nipple with male pipe thread on both ends",
+  "units": "mm",
+  "_template_category": "fluid_power",
+  "_editable_parameters": {
+    "hex_width": 24.0,
+    "nibble_length": 50.0,
+    "thread_od": 21.3,
+    "bore_diameter": 15.0
+  },
+  "_engineering_note": "Hex nipple allows wrench engagement mid-body. Male NPT or BSPT threads both ends. Close nipple has threads meeting at hex centre. Used to join two female fittings. Brass or galvanised steel.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 24.0, "Y": 24.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 18.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Hex Body", "shape": "Square Prism (hex approx)", "length": 24.0, "width": 24.0, "height": 18.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-10.65, -10.65, -16.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 10.65}}}},
+      "extrusion": {"extrude_depth_towards_normal": 16.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Thread A", "shape": "Cylinder (threaded end)", "length": 21.3, "width": 21.3, "height": 16.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-10.65, -10.65, 18.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 10.65}}}},
+      "extrusion": {"extrude_depth_towards_normal": 16.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Thread B", "shape": "Cylinder (threaded end)", "length": 21.3, "width": 21.3, "height": 16.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-7.5, -7.5, -16.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 7.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 50.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Through Bore", "shape": "Cylinder Cut", "length": 15.0, "width": 15.0, "height": 50.0}
+    }
+  }
+}

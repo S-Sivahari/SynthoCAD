@@ -1,0 +1,52 @@
+{
+    "final_name": "Intake_Valve_33mm",
+    "final_shape": "Poppet Intake Valve",
+    "units": "mm",
+    "_template_category": "automotive/engine",
+    "_editable_parameters": {
+        "head_diameter": 33.0,
+        "stem_diameter": 6.0,
+        "stem_length": 95.0,
+        "neck_radius": 4.0,
+        "face_angle_deg": 45.0,
+        "keeper_groove_depth": 1.2,
+        "keeper_groove_width": 3.0
+    },
+    "_engineering_note": "Intake poppet valve, 33mm head diameter, 6mm stem, tulip profile. Keeper groove at stem top for spring retainer. Revolved profile. Stainless steel or titanium.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [0.0, 0.0, 0.0]
+            },
+            "revolve_profile": {
+                "face_1": {
+                    "loop_1": {
+                        "line_1": { "Start Point": [0.0, 0.0], "End Point": [16.5, 0.0] },
+                        "line_2": { "Start Point": [16.5, 0.0], "End Point": [5.0, 8.0] },
+                        "arc_1":  { "Start Point": [5.0, 8.0], "End Point": [3.0, 18.0], "Center Point": [0.0, 12.0] },
+                        "line_3": { "Start Point": [3.0, 18.0], "End Point": [3.0, 85.0] },
+                        "line_4": { "Start Point": [3.0, 85.0], "End Point": [1.8, 87.0] },
+                        "line_5": { "Start Point": [1.8, 87.0], "End Point": [3.0, 89.0] },
+                        "line_6": { "Start Point": [3.0, 89.0], "End Point": [3.0, 95.0] },
+                        "line_7": { "Start Point": [3.0, 95.0], "End Point": [0.0, 95.0] },
+                        "line_8": { "Start Point": [0.0, 95.0], "End Point": [0.0, 0.0] }
+                    }
+                }
+            },
+            "revolve": {
+                "axis_origin": [0.0, 0.0],
+                "axis_direction": [0.0, 1.0],
+                "angle": 360.0,
+                "operation": "NewBodyFeatureOperation"
+            },
+            "description": {
+                "name": "Intake_Valve_Body",
+                "shape": "Revolved Poppet Valve",
+                "length": 33.0,
+                "width": 33.0,
+                "height": 95.0
+            }
+        }
+    }
+}

@@ -1,6 +1,8 @@
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).parent.parent.parent
+DISABLE_RAG = os.getenv("DISABLE_RAG", "false").lower() in ("1", "true", "yes")
 BACKEND_DIR = BASE_DIR / "backend"
 OUTPUT_DIR = BASE_DIR / "outputs"
 TEMPLATES_DIR = BASE_DIR / "templates"
@@ -100,10 +102,12 @@ RETRY_MAX_DELAY = 60.0  # Maximum delay between retries
 RETRY_EXPONENTIAL_BASE = 2.0  # Exponential backoff base
 
 def get_rag_provider():
-    """Returns the configured RAG provider (Chroma or Null)."""
+    """Return the optional Chroma provider, or None when RAG is unavailable."""
+    if DISABLE_RAG:
+        return None
+
     try:
         from rag.provider import ChromaRAGProvider
         return ChromaRAGProvider()
     except Exception:
-        from rag.provider import NullRAGProvider
-        return NullRAGProvider()
+        return None

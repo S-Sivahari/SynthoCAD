@@ -1,0 +1,53 @@
+{
+  "final_name": "Hose_Barb_Straight",
+  "final_shape": "Straight inline hose barb fitting with hex body and multiple barb ridges",
+  "units": "mm",
+  "_template_category": "fluid_power",
+  "_editable_parameters": {
+    "hose_id": 12.0,
+    "barb_od": 14.5,
+    "barb_count": 3,
+    "thread_od": 16.0,
+    "thread_length": 12.0,
+    "hex_width": 19.0
+  },
+  "_engineering_note": "Hose barb fitting grips flexible hose by barb ridges on insertion. Hex section for wrench tightening. Male thread on opposite end for panel or manifold. Brass or nylon. Clamp over hose for pressure retention.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 19.0, "Y": 19.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 10.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Hex Body", "shape": "Square Prism (hex approx)", "length": 19.0, "width": 19.0, "height": 10.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-8.0, -8.0, -12.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 8.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Threaded Tail", "shape": "Cylinder (threaded)", "length": 16.0, "width": 16.0, "height": 12.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-6.0, -6.0, 10.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 6.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Barb Shank", "shape": "Cylinder", "length": 12.0, "width": 12.0, "height": 30.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-7.25, -7.25, 14.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 7.25}}}},
+      "extrusion": {"extrude_depth_towards_normal": 2.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Barb Ridge 1", "shape": "Disc (barb)", "length": 14.5, "width": 14.5, "height": 2.0}
+    },
+    "part_5": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-7.25, -7.25, 22.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 7.25}}}},
+      "extrusion": {"extrude_depth_towards_normal": 2.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Barb Ridge 2", "shape": "Disc (barb)", "length": 14.5, "width": 14.5, "height": 2.0}
+    },
+    "part_6": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-7.25, -7.25, 30.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 7.25}}}},
+      "extrusion": {"extrude_depth_towards_normal": 2.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Barb Ridge 3", "shape": "Disc (barb)", "length": 14.5, "width": 14.5, "height": 2.0}
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+    "final_name": "Valve_Retainer_6mm",
+    "final_shape": "Valve Spring Retainer",
+    "units": "mm",
+    "_template_category": "automotive/engine",
+    "_editable_parameters": { "od": 28.0, "id": 10.0, "taper_id": 7.5, "height": 10.0, "keeper_groove_angle_deg": 10.0 },
+    "_engineering_note": "Conical valve spring retainer. Locks onto valve stem via split keepers seated in tapered bore. Retains valve spring. Machined steel or titanium.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "revolve_profile": {
+                "face_1": {
+                    "loop_1": {
+                        "line_1": { "Start Point": [5.0, 0.0], "End Point": [14.0, 0.0] },
+                        "line_2": { "Start Point": [14.0, 0.0], "End Point": [14.0, 10.0] },
+                        "line_3": { "Start Point": [14.0, 10.0], "End Point": [3.75, 10.0] },
+                        "line_4": { "Start Point": [3.75, 10.0], "End Point": [5.0, 0.0] }
+                    }
+                }
+            },
+            "revolve": { "axis_origin": [0.0,0.0], "axis_direction": [0.0,1.0], "angle": 360.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Retainer_Body", "shape": "Conical Retainer", "length": 28.0, "width": 28.0, "height": 10.0 }
+        }
+    }
+}

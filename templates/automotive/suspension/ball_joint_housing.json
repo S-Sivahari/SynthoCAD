@@ -1,0 +1,35 @@
+{
+  "final_name": "Ball_Joint_Housing",
+  "final_shape": "Cylindrical ball joint housing with pressed-in stud socket and threaded shank",
+  "units": "mm",
+  "_template_category": "automotive/suspension",
+  "_editable_parameters": {
+    "housing_od": 42.0,
+    "housing_height": 30.0,
+    "socket_bore": 22.0,
+    "shank_diameter": 16.0,
+    "shank_length": 30.0,
+    "thread_pitch": 1.5
+  },
+  "_engineering_note": "Press-fit or bolt-in ball joint housing. The ball stud rotates and articulates inside the socket. Shank is threaded M16×1.5 for knuckle attachment. Grease fitting optional.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 21.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Joint Housing", "shape": "Solid Cylinder", "length": 42.0, "width": 42.0, "height": 30.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 30.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 8.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Threaded Shank", "shape": "Cylinder (threaded shank)", "length": 16.0, "width": 16.0, "height": 30.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 4.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 11.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 22.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Ball Socket Bore", "shape": "Cylinder Cut", "length": 22.0, "width": 22.0, "height": 22.0}
+    }
+  }
+}

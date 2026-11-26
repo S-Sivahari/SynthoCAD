@@ -1,0 +1,1428 @@
+{
+  "version": 1,
+  "last_sync_at": "2026-10-04T12:34:13.021228+00:00",
+  "source_zip": "D:\\Projects\\SynthoCAD\\templates.zip",
+  "source_zip_mtime": 1773975628.4552023,
+  "files": {
+    "automotive/body_aero/air_scoop_intake.json": {
+      "checksum": "3275156160:1712:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.901600+00:00"
+    },
+    "automotive/body_aero/diffuser_fin.json": {
+      "checksum": "314537572:2126:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.901600+00:00"
+    },
+    "automotive/body_aero/fender_liner_plastic.json": {
+      "checksum": "1837625928:1824:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.902594+00:00"
+    },
+    "automotive/body_aero/grille_mesh_pattern.json": {
+      "checksum": "2552120884:2748:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.902594+00:00"
+    },
+    "automotive/body_aero/headlight_lens_shell.json": {
+      "checksum": "4032402576:1652:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.902594+00:00"
+    },
+    "automotive/body_aero/heat_shield_dimpled.json": {
+      "checksum": "424456445:2653:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.902594+00:00"
+    },
+    "automotive/body_aero/impact_absorber_foam.json": {
+      "checksum": "3591994356:1153:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.903593+00:00"
+    },
+    "automotive/body_aero/mirror_housing_cap.json": {
+      "checksum": "3688233351:1650:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.903593+00:00"
+    },
+    "automotive/body_aero/skid_plate_aluminum.json": {
+      "checksum": "2830468485:2626:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.903593+00:00"
+    },
+    "automotive/body_aero/spoiler_wing_profile.json": {
+      "checksum": "3566517357:3192:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.903593+00:00"
+    },
+    "automotive/body_aero/tail_light_reflector.json": {
+      "checksum": "3414309075:2240:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.903593+00:00"
+    },
+    "automotive/body_structural/a_pillar_inner.json": {
+      "checksum": "1976589507:2081:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.904599+00:00"
+    },
+    "automotive/body_structural/bumper_beam_steel.json": {
+      "checksum": "833692450:2223:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.904599+00:00"
+    },
+    "automotive/body_structural/b_pillar_reinforcement.json": {
+      "checksum": "2102268311:1666:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.905592+00:00"
+    },
+    "automotive/body_structural/chassis_crossmember.json": {
+      "checksum": "496023719:1146:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.905592+00:00"
+    },
+    "automotive/body_structural/chassis_rail_c_channel.json": {
+      "checksum": "979136264:1610:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.905592+00:00"
+    },
+    "automotive/body_structural/door_hinge_pivot.json": {
+      "checksum": "3807306547:2197:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.906591+00:00"
+    },
+    "automotive/body_structural/door_impact_beam.json": {
+      "checksum": "3845802921:2253:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.906591+00:00"
+    },
+    "automotive/body_structural/hood_inner_frame.json": {
+      "checksum": "1431787049:2147:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.906591+00:00"
+    },
+    "automotive/body_structural/quarter_panel_rear.json": {
+      "checksum": "690613873:2180:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.907597+00:00"
+    },
+    "automotive/body_structural/rocker_panel_skin.json": {
+      "checksum": "4204732215:2161:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.907597+00:00"
+    },
+    "automotive/body_structural/subframe_cradle.json": {
+      "checksum": "1236304930:2838:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.908594+00:00"
+    },
+    "automotive/body_structural/sunroof_frame.json": {
+      "checksum": "664222278:3824:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.908594+00:00"
+    },
+    "automotive/body_structural/trunk_lid_skin.json": {
+      "checksum": "914977655:3123:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.908594+00:00"
+    },
+    "automotive/body_structural/wiper_pivot_housing.json": {
+      "checksum": "1486428684:2856:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.908594+00:00"
+    },
+    "automotive/brakes/abs_pump_block.json": {
+      "checksum": "32328035:2115:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.909589+00:00"
+    },
+    "automotive/brakes/brake_caliper_bridge.json": {
+      "checksum": "2254786681:2165:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.909589+00:00"
+    },
+    "automotive/brakes/brake_disc_vented.json": {
+      "checksum": "748385919:2959:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.910593+00:00"
+    },
+    "automotive/brakes/brake_drum_rear.json": {
+      "checksum": "1168967114:1778:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.910593+00:00"
+    },
+    "automotive/brakes/brake_piston_cylinder.json": {
+      "checksum": "1781564547:1664:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.910593+00:00"
+    },
+    "automotive/brakes/master_cylinder_bore.json": {
+      "checksum": "128687963:2625:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.910593+00:00"
+    },
+    "automotive/brakes/parking_brake_ratchet.json": {
+      "checksum": "4131466621:1200:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.911596+00:00"
+    },
+    "automotive/brakes/pedal_arm_brake.json": {
+      "checksum": "2143454845:1627:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.911596+00:00"
+    },
+    "automotive/drivetrain/axle_housing_tube.json": {
+      "checksum": "3937485692:2329:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.911596+00:00"
+    },
+    "automotive/drivetrain/axle_shaft.json": {
+      "checksum": "2645352600:2241:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.912590+00:00"
+    },
+    "automotive/drivetrain/clutch_disc_hub.json": {
+      "checksum": "4256855538:1795:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.912590+00:00"
+    },
+    "automotive/drivetrain/cv_axle_stub_shaft.json": {
+      "checksum": "1342613291:2174:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.913590+00:00"
+    },
+    "automotive/drivetrain/differential_cover.json": {
+      "checksum": "4094328157:2242:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.913590+00:00"
+    },
+    "automotive/drivetrain/differential_housing.json": {
+      "checksum": "3391579417:2284:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.914589+00:00"
+    },
+    "automotive/drivetrain/differential_spider_gear.json": {
+      "checksum": "439825954:1777:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.914589+00:00"
+    },
+    "automotive/drivetrain/diff_carrier_bearing_cap.json": {
+      "checksum": "2133955128:3154:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.914589+00:00"
+    },
+    "automotive/drivetrain/driveshaft_tube.json": {
+      "checksum": "4060011240:1120:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.914589+00:00"
+    },
+    "automotive/drivetrain/flex_plate.json": {
+      "checksum": "3888658083:1836:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.915588+00:00"
+    },
+    "automotive/drivetrain/flywheel_ring_gear.json": {
+      "checksum": "1106929798:2473:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.915588+00:00"
+    },
+    "automotive/drivetrain/output_companion_flange.json": {
+      "checksum": "3359670184:2391:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.915588+00:00"
+    },
+    "automotive/drivetrain/pinion_gear.json": {
+      "checksum": "178448613:1687:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.915588+00:00"
+    },
+    "automotive/drivetrain/ring_gear_hypoid.json": {
+      "checksum": "494978994:1809:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.915588+00:00"
+    },
+    "automotive/drivetrain/slip_yoke.json": {
+      "checksum": "2094011849:1926:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.916590+00:00"
+    },
+    "automotive/drivetrain/torque_converter_pilot_hub.json": {
+      "checksum": "2907344248:2382:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.916590+00:00"
+    },
+    "automotive/drivetrain/u_joint_cross.json": {
+      "checksum": "255107665:3429:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.916590+00:00"
+    },
+    "automotive/drivetrain/u_joint_yoke.json": {
+      "checksum": "4265439289:3212:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.916590+00:00"
+    },
+    "automotive/drivetrain/wheel_hub_5bolt.json": {
+      "checksum": "4234329122:2372:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.917591+00:00"
+    },
+    "automotive/drivetrain/wheel_stud.json": {
+      "checksum": "3644986433:1594:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.918177+00:00"
+    },
+    "automotive/engine/alternator_housing_front.json": {
+      "checksum": "1720207062:2059:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.918177+00:00"
+    },
+    "automotive/engine/balance_shaft.json": {
+      "checksum": "1490092478:1708:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.919245+00:00"
+    },
+    "automotive/engine/camshaft_lobe.json": {
+      "checksum": "355902073:2410:(2026, 3, 10, 11, 17, 50)",
+      "updated_at": "2026-10-04T12:34:12.919245+00:00"
+    },
+    "automotive/engine/catalytic_converter_shell.json": {
+      "checksum": "4083839397:1460:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.920242+00:00"
+    },
+    "automotive/engine/connecting_rod.json": {
+      "checksum": "3375966956:3982:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.921241+00:00"
+    },
+    "automotive/engine/connecting_rod_i_beam.json": {
+      "checksum": "2171038279:1852:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.921241+00:00"
+    },
+    "automotive/engine/crankcase_breather.json": {
+      "checksum": "3677911213:2071:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.922241+00:00"
+    },
+    "automotive/engine/crankshaft_journal.json": {
+      "checksum": "3571701171:4906:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.922241+00:00"
+    },
+    "automotive/engine/crankshaft_pulley.json": {
+      "checksum": "4150514796:2725:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.923243+00:00"
+    },
+    "automotive/engine/crankshaft_web.json": {
+      "checksum": "121044163:1276:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.923243+00:00"
+    },
+    "automotive/engine/cylinder_head_casting.json": {
+      "checksum": "2304830764:896:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.924142+00:00"
+    },
+    "automotive/engine/cylinder_liner.json": {
+      "checksum": "1236811626:2680:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.924142+00:00"
+    },
+    "automotive/engine/cylinder_liner_wet.json": {
+      "checksum": "88100007:1668:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.924142+00:00"
+    },
+    "automotive/engine/dipstick_handle.json": {
+      "checksum": "3632320875:1613:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.925303+00:00"
+    },
+    "automotive/engine/egr_cooler_tube.json": {
+      "checksum": "3347503109:2078:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.925303+00:00"
+    },
+    "automotive/engine/engine_mount_bracket.json": {
+      "checksum": "3440641944:3939:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.926300+00:00"
+    },
+    "automotive/engine/exhaust_manifold_flange.json": {
+      "checksum": "3753547258:3429:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.926300+00:00"
+    },
+    "automotive/engine/fuel_injector_body.json": {
+      "checksum": "2726616554:3639:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.926300+00:00"
+    },
+    "automotive/engine/fuel_rail_extrusion.json": {
+      "checksum": "311881215:1428:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.926300+00:00"
+    },
+    "automotive/engine/head_gasket_blank.json": {
+      "checksum": "4059626638:3601:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.926300+00:00"
+    },
+    "automotive/engine/hydraulic_lifter_body.json": {
+      "checksum": "14383565:881:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.927300+00:00"
+    },
+    "automotive/engine/idler_pulley.json": {
+      "checksum": "1346158782:1614:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.927300+00:00"
+    },
+    "automotive/engine/intake_manifold_flange.json": {
+      "checksum": "3938807000:4848:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.928306+00:00"
+    },
+    "automotive/engine/intake_manifold_runner.json": {
+      "checksum": "2349578204:955:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.928306+00:00"
+    },
+    "automotive/engine/intercooler_end_tank.json": {
+      "checksum": "2218099009:1640:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.928306+00:00"
+    },
+    "automotive/engine/main_bearing_cap_block.json": {
+      "checksum": "2635641772:1288:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.929301+00:00"
+    },
+    "automotive/engine/muffler_internal_baffle.json": {
+      "checksum": "216537825:1289:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.929301+00:00"
+    },
+    "automotive/engine/oil_filter_adapter.json": {
+      "checksum": "485469648:2351:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.929301+00:00"
+    },
+    "automotive/engine/oil_pan_sump.json": {
+      "checksum": "654430022:3997:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.929301+00:00"
+    },
+    "automotive/engine/oil_pressure_sensor_boss.json": {
+      "checksum": "3377773091:1553:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.930302+00:00"
+    },
+    "automotive/engine/oil_pump_drive_gear.json": {
+      "checksum": "2601093356:1088:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.930302+00:00"
+    },
+    "automotive/engine/oil_pump_geronter.json": {
+      "checksum": "3690435708:956:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.931302+00:00"
+    },
+    "automotive/engine/pedal_arm_throttle.json": {
+      "checksum": "210478247:1704:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.931753+00:00"
+    },
+    "automotive/engine/piston.json": {
+      "checksum": "2435159008:6589:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.931753+00:00"
+    },
+    "automotive/engine/piston_crown.json": {
+      "checksum": "906593352:895:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.931753+00:00"
+    },
+    "automotive/engine/piston_pin.json": {
+      "checksum": "3910712185:1528:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.931753+00:00"
+    },
+    "automotive/engine/piston_ring_gap.json": {
+      "checksum": "3480470533:1088:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.932813+00:00"
+    },
+    "automotive/engine/pushrod.json": {
+      "checksum": "591450544:1630:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.932813+00:00"
+    },
+    "automotive/engine/radiator_header.json": {
+      "checksum": "3367063512:1658:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.932813+00:00"
+    },
+    "automotive/engine/rocker_arm.json": {
+      "checksum": "3232491560:2746:(2026, 3, 10, 11, 33, 8)",
+      "updated_at": "2026-10-04T12:34:12.932813+00:00"
+    },
+    "automotive/engine/spark_plug_boss.json": {
+      "checksum": "1145402000:1580:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.932813+00:00"
+    },
+    "automotive/engine/spark_plug_insulator.json": {
+      "checksum": "911001652:919:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.932813+00:00"
+    },
+    "automotive/engine/starter_pinion_gear.json": {
+      "checksum": "210863864:1740:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.933662+00:00"
+    },
+    "automotive/engine/tensioner_pivot_arm.json": {
+      "checksum": "1765300079:3540:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.933997+00:00"
+    },
+    "automotive/engine/thermostat_housing.json": {
+      "checksum": "1066468642:3300:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.933997+00:00"
+    },
+    "automotive/engine/throttle_body_bore.json": {
+      "checksum": "1165934810:1723:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.933997+00:00"
+    },
+    "automotive/engine/throttle_body_flange.json": {
+      "checksum": "1780440818:2516:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.933997+00:00"
+    },
+    "automotive/engine/timing_chain_guide.json": {
+      "checksum": "36143410:1267:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.935028+00:00"
+    },
+    "automotive/engine/timing_chain_sprocket.json": {
+      "checksum": "3222325471:4082:(2026, 3, 10, 11, 33, 10)",
+      "updated_at": "2026-10-04T12:34:12.935028+00:00"
+    },
+    "automotive/engine/turbocharger_volute.json": {
+      "checksum": "1357689773:1459:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.936028+00:00"
+    },
+    "automotive/engine/valve_exhaust.json": {
+      "checksum": "103883503:2215:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.936028+00:00"
+    },
+    "automotive/engine/valve_guide_sleeve.json": {
+      "checksum": "4281996339:916:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.936028+00:00"
+    },
+    "automotive/engine/valve_intake.json": {
+      "checksum": "3743909344:2301:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.937028+00:00"
+    },
+    "automotive/engine/valve_retainer.json": {
+      "checksum": "491030294:1416:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.937028+00:00"
+    },
+    "automotive/engine/valve_seat_insert.json": {
+      "checksum": "138405086:899:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.938029+00:00"
+    },
+    "automotive/engine/valve_spring.json": {
+      "checksum": "2925353909:1690:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.938689+00:00"
+    },
+    "automotive/engine/vvt_phaser_housing.json": {
+      "checksum": "1118797730:1422:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.938689+00:00"
+    },
+    "automotive/engine/wastegate_flapper.json": {
+      "checksum": "1120361729:1274:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.939239+00:00"
+    },
+    "automotive/engine/water_pump_impeller.json": {
+      "checksum": "1593382812:3883:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.939239+00:00"
+    },
+    "automotive/engine/wrist_pin_hollow.json": {
+      "checksum": "4140849200:1094:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.939609+00:00"
+    },
+    "automotive/interior/battery_tray_bracket.json": {
+      "checksum": "1572459810:3082:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.940006+00:00"
+    },
+    "automotive/interior/dashboard_substrate.json": {
+      "checksum": "515750148:1773:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.940006+00:00"
+    },
+    "automotive/interior/door_handle_pull.json": {
+      "checksum": "1162950195:2659:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.940006+00:00"
+    },
+    "automotive/interior/fuel_tank_saddle.json": {
+      "checksum": "4003204828:2252:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.941185+00:00"
+    },
+    "automotive/interior/fuse_box_base.json": {
+      "checksum": "1919943820:2201:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.941185+00:00"
+    },
+    "automotive/interior/seat_backrest_frame.json": {
+      "checksum": "217139102:2855:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.941185+00:00"
+    },
+    "automotive/interior/seat_slider_rail.json": {
+      "checksum": "1945554146:1857:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.941185+00:00"
+    },
+    "automotive/interior/shift_boot_ring.json": {
+      "checksum": "2147929430:1768:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.942181+00:00"
+    },
+    "automotive/interior/steering_wheel_hub.json": {
+      "checksum": "2770525344:2236:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.942181+00:00"
+    },
+    "automotive/interior/window_regulator_track.json": {
+      "checksum": "2580207642:3460:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.942181+00:00"
+    },
+    "automotive/interior/wiring_channel.json": {
+      "checksum": "2086366196:3050:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.942181+00:00"
+    },
+    "automotive/steering/pitman_arm_splined.json": {
+      "checksum": "2335177071:2284:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.943183+00:00"
+    },
+    "automotive/steering/power_steering_rack_housing.json": {
+      "checksum": "1809237389:1813:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.943778+00:00"
+    },
+    "automotive/steering/steering_column_shaft.json": {
+      "checksum": "4121028817:1749:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.943778+00:00"
+    },
+    "automotive/steering/steering_knuckle_spindle.json": {
+      "checksum": "2773806474:2725:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.943778+00:00"
+    },
+    "automotive/steering/tie_rod_sleeve.json": {
+      "checksum": "3335905032:1613:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.944926+00:00"
+    },
+    "automotive/suspension/ball_joint_housing.json": {
+      "checksum": "1848820718:2142:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.944926+00:00"
+    },
+    "automotive/suspension/bump_stop_rubber.json": {
+      "checksum": "2306691662:1674:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.944926+00:00"
+    },
+    "automotive/suspension/coil_over_sleeve.json": {
+      "checksum": "1125368201:1753:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.946019+00:00"
+    },
+    "automotive/suspension/coil_spring_linear.json": {
+      "checksum": "2200598311:1246:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.946422+00:00"
+    },
+    "automotive/suspension/control_arm_lower_a_frame.json": {
+      "checksum": "4273707968:1656:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.946422+00:00"
+    },
+    "automotive/suspension/control_arm_upper_wishbone.json": {
+      "checksum": "1711371990:2346:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.946422+00:00"
+    },
+    "automotive/suspension/leaf_spring_master.json": {
+      "checksum": "1931889417:2291:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.947581+00:00"
+    },
+    "automotive/suspension/leaf_spring_shackle.json": {
+      "checksum": "3351970602:2710:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.947581+00:00"
+    },
+    "automotive/suspension/lug_stud_threaded.json": {
+      "checksum": "3281618582:1614:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.947581+00:00"
+    },
+    "automotive/suspension/panhard_rod_end.json": {
+      "checksum": "2456188523:2215:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.947581+00:00"
+    },
+    "automotive/suspension/shock_absorber_body.json": {
+      "checksum": "3537809207:2152:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.948777+00:00"
+    },
+    "automotive/suspension/strut_mount_plate.json": {
+      "checksum": "997228858:1627:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.948777+00:00"
+    },
+    "automotive/suspension/sway_bar_link_rod.json": {
+      "checksum": "3637744946:2190:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.949305+00:00"
+    },
+    "automotive/suspension/sway_bar_torsion.json": {
+      "checksum": "162722971:2345:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.949305+00:00"
+    },
+    "automotive/suspension/wheel_rim_barrel.json": {
+      "checksum": "4031228988:2266:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.949305+00:00"
+    },
+    "automotive/suspension/wheel_spoke_face.json": {
+      "checksum": "3430617827:1156:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.950381+00:00"
+    },
+    "automotive/transmission/clutch_hub_spline.json": {
+      "checksum": "913493178:1787:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.950381+00:00"
+    },
+    "automotive/transmission/countershaft.json": {
+      "checksum": "642276439:3581:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.951379+00:00"
+    },
+    "automotive/transmission/detent_spring_ball_boss.json": {
+      "checksum": "147012978:1627:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.952029+00:00"
+    },
+    "automotive/transmission/gear_oil_pump_rotor.json": {
+      "checksum": "807047291:1137:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.952593+00:00"
+    },
+    "automotive/transmission/gear_selector_shaft.json": {
+      "checksum": "2316600476:2139:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.953154+00:00"
+    },
+    "automotive/transmission/input_bearing_retainer.json": {
+      "checksum": "3888231081:1808:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.953154+00:00"
+    },
+    "automotive/transmission/input_shaft.json": {
+      "checksum": "3823259333:2769:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.953734+00:00"
+    },
+    "automotive/transmission/output_shaft.json": {
+      "checksum": "501970951:2324:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.953734+00:00"
+    },
+    "automotive/transmission/park_pawl_gear.json": {
+      "checksum": "775547507:1161:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.954781+00:00"
+    },
+    "automotive/transmission/planetary_carrier_disc.json": {
+      "checksum": "2784747623:3369:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.954781+00:00"
+    },
+    "automotive/transmission/planetary_ring_gear.json": {
+      "checksum": "1408791382:1770:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.954781+00:00"
+    },
+    "automotive/transmission/planetary_sun_gear.json": {
+      "checksum": "2215552353:1636:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.955785+00:00"
+    },
+    "automotive/transmission/reverse_idler_gear.json": {
+      "checksum": "1781510152:1660:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.955785+00:00"
+    },
+    "automotive/transmission/shift_fork.json": {
+      "checksum": "1817751086:2610:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.956592+00:00"
+    },
+    "automotive/transmission/shift_lever_pivot.json": {
+      "checksum": "1273092995:2180:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.956592+00:00"
+    },
+    "automotive/transmission/speedometer_driven_gear.json": {
+      "checksum": "545754660:1691:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.956592+00:00"
+    },
+    "automotive/transmission/synchro_hub.json": {
+      "checksum": "799352482:1143:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.956592+00:00"
+    },
+    "automotive/transmission/synchro_sleeve.json": {
+      "checksum": "1484807052:1774:(2026, 3, 10, 11, 33, 12)",
+      "updated_at": "2026-10-04T12:34:12.956592+00:00"
+    },
+    "automotive/transmission/transmission_case_boss.json": {
+      "checksum": "1192291034:1669:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.957278+00:00"
+    },
+    "automotive/transmission/transmission_end_cover.json": {
+      "checksum": "1535221651:1761:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.957278+00:00"
+    },
+    "basic/box.json": {
+      "checksum": "4050236553:1071:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.957278+00:00"
+    },
+    "basic/box_50x30x10.json": {
+      "checksum": "3445856971:1070:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.957278+00:00"
+    },
+    "basic/cylinder.json": {
+      "checksum": "3946946119:892:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.958312+00:00"
+    },
+    "basic/cylinder_10x20.json": {
+      "checksum": "3655975979:904:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.958312+00:00"
+    },
+    "basic/tube.json": {
+      "checksum": "3437068694:2121:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.958812+00:00"
+    },
+    "Electrical/pcb_standoff.json": {
+      "checksum": "2869218901:2580:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.958812+00:00"
+    },
+    "Electrical/terminal_block.json": {
+      "checksum": "2150673697:5032:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.959644+00:00"
+    },
+    "enclosures/electronics_enclosure_ip67.json": {
+      "checksum": "3575960265:13705:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.960290+00:00"
+    },
+    "enclosures/lathe_tailstock_body.json": {
+      "checksum": "2828114617:8774:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.960290+00:00"
+    },
+    "enclosures/nema_motor_mount.json": {
+      "checksum": "3956742799:11134:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.960290+00:00"
+    },
+    "Fasteners/acorn_nut.json": {
+      "checksum": "3793928523:1183:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.961259+00:00"
+    },
+    "Fasteners/anchor_bolt.json": {
+      "checksum": "4273621900:858:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.961259+00:00"
+    },
+    "Fasteners/belleville_disc_spring.json": {
+      "checksum": "2615101626:901:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.962317+00:00"
+    },
+    "Fasteners/button_head_screw.json": {
+      "checksum": "1167419280:2597:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.962317+00:00"
+    },
+    "Fasteners/carriage_bolt.json": {
+      "checksum": "2636257364:1682:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.963316+00:00"
+    },
+    "Fasteners/castle_nut.json": {
+      "checksum": "1695481542:1401:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.963316+00:00"
+    },
+    "Fasteners/clevis_pin.json": {
+      "checksum": "1969735541:1221:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.964319+00:00"
+    },
+    "Fasteners/compression_spring_conical.json": {
+      "checksum": "2114603960:923:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.964319+00:00"
+    },
+    "Fasteners/coupler_nut.json": {
+      "checksum": "4240555876:840:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.965319+00:00"
+    },
+    "Fasteners/dowel_pin.json": {
+      "checksum": "447491091:3829:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.965911+00:00"
+    },
+    "Fasteners/eye_bolt_lifting.json": {
+      "checksum": "2047855493:1735:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.966251+00:00"
+    },
+    "Fasteners/e_style_circlip.json": {
+      "checksum": "3834880514:873:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.967106+00:00"
+    },
+    "Fasteners/fender_washer.json": {
+      "checksum": "4291396390:1677:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.967440+00:00"
+    },
+    "Fasteners/flange_nut.json": {
+      "checksum": "3602620488:1344:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.967440+00:00"
+    },
+    "Fasteners/flat_head_screw.json": {
+      "checksum": "353411311:2605:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.969521+00:00"
+    },
+    "Fasteners/flat_washer.json": {
+      "checksum": "2018978585:1660:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.970748+00:00"
+    },
+    "Fasteners/gib_head_key.json": {
+      "checksum": "1617115899:1254:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.970748+00:00"
+    },
+    "Fasteners/grease_zerk_fitting.json": {
+      "checksum": "1260320212:1679:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.971761+00:00"
+    },
+    "Fasteners/helicoil_insert.json": {
+      "checksum": "3492864387:874:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.971761+00:00"
+    },
+    "Fasteners/hex_bolt_m10.json": {
+      "checksum": "3616498942:1179:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.973519+00:00"
+    },
+    "Fasteners/hex_bolt_m12.json": {
+      "checksum": "819584072:1169:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.974227+00:00"
+    },
+    "Fasteners/hex_bolt_m16.json": {
+      "checksum": "37912483:1179:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.974227+00:00"
+    },
+    "Fasteners/hex_bolt_m4.json": {
+      "checksum": "1154783271:1163:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.974227+00:00"
+    },
+    "Fasteners/hex_bolt_m5.json": {
+      "checksum": "1843014078:1139:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.975240+00:00"
+    },
+    "Fasteners/hex_bolt_m6.json": {
+      "checksum": "1384572746:1182:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.975240+00:00"
+    },
+    "Fasteners/hex_bolt_m8.json": {
+      "checksum": "678024203:1182:(2026, 3, 10, 11, 41, 44)",
+      "updated_at": "2026-10-04T12:34:12.975240+00:00"
+    },
+    "Fasteners/hex_head_bolt.json": {
+      "checksum": "278974301:5674:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.975240+00:00"
+    },
+    "Fasteners/hex_nut.json": {
+      "checksum": "1289865389:5651:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.976240+00:00"
+    },
+    "Fasteners/internal_snap_ring.json": {
+      "checksum": "3254179372:892:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.976240+00:00"
+    },
+    "Fasteners/lag_screw.json": {
+      "checksum": "568602444:1271:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.976240+00:00"
+    },
+    "Fasteners/lock_washer.json": {
+      "checksum": "1019605934:1683:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.976240+00:00"
+    },
+    "Fasteners/nylon_lock_nut.json": {
+      "checksum": "2114337004:1372:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.976240+00:00"
+    },
+    "Fasteners/parallel_key_square.json": {
+      "checksum": "1847254491:789:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.978853+00:00"
+    },
+    "Fasteners/retaining_ring.json": {
+      "checksum": "895145696:1697:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.979625+00:00"
+    },
+    "Fasteners/rivet_nut_blind.json": {
+      "checksum": "1550564158:1306:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.979625+00:00"
+    },
+    "Fasteners/rivet_solid.json": {
+      "checksum": "2869604843:1210:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.980665+00:00"
+    },
+    "Fasteners/self_tapping_screw.json": {
+      "checksum": "3449144915:1204:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.980665+00:00"
+    },
+    "Fasteners/set_screw.json": {
+      "checksum": "260456973:5689:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.980665+00:00"
+    },
+    "Fasteners/shoulder_bolt.json": {
+      "checksum": "1970432361:3831:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.980665+00:00"
+    },
+    "Fasteners/slotted_spring_pin.json": {
+      "checksum": "65498542:877:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.980665+00:00"
+    },
+    "Fasteners/socket_head_cap_screw.json": {
+      "checksum": "2749320372:6931:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.981920+00:00"
+    },
+    "Fasteners/spring_plunger.json": {
+      "checksum": "359696200:1257:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.981920+00:00"
+    },
+    "Fasteners/square_head_bolt.json": {
+      "checksum": "2042531018:1193:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.981920+00:00"
+    },
+    "Fasteners/square_nut.json": {
+      "checksum": "663800788:804:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.981920+00:00"
+    },
+    "Fasteners/stud_bolt_double_end.json": {
+      "checksum": "3059063278:860:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.982923+00:00"
+    },
+    "Fasteners/taper_pin_threaded.json": {
+      "checksum": "383576567:824:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.982923+00:00"
+    },
+    "Fasteners/threaded_rod.json": {
+      "checksum": "3685293574:757:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.982923+00:00"
+    },
+    "Fasteners/t_nut.json": {
+      "checksum": "1370693631:3797:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.983920+00:00"
+    },
+    "Fasteners/u_bolt_round.json": {
+      "checksum": "2153079528:1694:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.983920+00:00"
+    },
+    "Fasteners/wave_washer.json": {
+      "checksum": "2654916477:895:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.983920+00:00"
+    },
+    "Fasteners/wing_nut.json": {
+      "checksum": "1103275512:5535:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.983920+00:00"
+    },
+    "Fasteners/woodruff_key_metric.json": {
+      "checksum": "1408945527:780:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.983920+00:00"
+    },
+    "fluid_power/ball_valve_sphere.json": {
+      "checksum": "2548665814:1601:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.984923+00:00"
+    },
+    "fluid_power/butterfly_valve_disk.json": {
+      "checksum": "269553558:1162:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.984923+00:00"
+    },
+    "fluid_power/camlock_coupler.json": {
+      "checksum": "2600649059:2749:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.985932+00:00"
+    },
+    "fluid_power/centrifugal_impeller.json": {
+      "checksum": "4161075902:9019:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.985932+00:00"
+    },
+    "fluid_power/check_valve_body.json": {
+      "checksum": "1649062624:1580:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.985932+00:00"
+    },
+    "fluid_power/expansion_tank.json": {
+      "checksum": "3731276376:2638:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.985932+00:00"
+    },
+    "fluid_power/filter_housing_canister.json": {
+      "checksum": "1166049792:2718:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.985932+00:00"
+    },
+    "fluid_power/gasket_profile.json": {
+      "checksum": "2998659753:1121:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.987944+00:00"
+    },
+    "fluid_power/gate_valve_wedge.json": {
+      "checksum": "2110173207:1643:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.988340+00:00"
+    },
+    "fluid_power/globe_valve_plug.json": {
+      "checksum": "2740915863:1608:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.988340+00:00"
+    },
+    "fluid_power/heat_exchanger_tube_sheet.json": {
+      "checksum": "4144569196:6632:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.988657+00:00"
+    },
+    "fluid_power/hose_barb_straight.json": {
+      "checksum": "3661661581:3619:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.988657+00:00"
+    },
+    "fluid_power/hose_clamp_worm.json": {
+      "checksum": "2146657136:1692:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.988657+00:00"
+    },
+    "fluid_power/hydraulic_cylinder_barrel.json": {
+      "checksum": "594567640:2197:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.988657+00:00"
+    },
+    "fluid_power/hydraulic_end_cap.json": {
+      "checksum": "3813446929:2102:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.989764+00:00"
+    },
+    "fluid_power/hydraulic_manifold_block.json": {
+      "checksum": "3465048794:7725:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.989764+00:00"
+    },
+    "fluid_power/hydraulic_piston_rod.json": {
+      "checksum": "2798983278:2200:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.989764+00:00"
+    },
+    "fluid_power/oil_seal_lip.json": {
+      "checksum": "3535590080:2215:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.990772+00:00"
+    },
+    "fluid_power/o_ring_groove.json": {
+      "checksum": "1786069473:1767:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.990772+00:00"
+    },
+    "fluid_power/pipe_cap_threaded.json": {
+      "checksum": "2699801230:2065:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.990772+00:00"
+    },
+    "fluid_power/pipe_cross_fitting.json": {
+      "checksum": "221333158:1698:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.990772+00:00"
+    },
+    "fluid_power/pipe_elbow_90_long.json": {
+      "checksum": "1233069792:1686:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.990772+00:00"
+    },
+    "fluid_power/pipe_flange_ansi.json": {
+      "checksum": "4079793865:1801:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.992074+00:00"
+    },
+    "fluid_power/pipe_nipple_hex.json": {
+      "checksum": "2660131147:2576:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.992074+00:00"
+    },
+    "fluid_power/pipe_tee_equal.json": {
+      "checksum": "943765352:1675:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.992074+00:00"
+    },
+    "fluid_power/pipe_union_nut.json": {
+      "checksum": "1925574780:1605:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.992074+00:00"
+    },
+    "fluid_power/pneumatic_fitting_push.json": {
+      "checksum": "4072422040:2092:(2026, 3, 10, 13, 0, 38)",
+      "updated_at": "2026-10-04T12:34:12.992074+00:00"
+    },
+    "fluid_power/pressure_gauge_dial.json": {
+      "checksum": "3582024157:2134:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.992074+00:00"
+    },
+    "fluid_power/reducing_bushing_hex.json": {
+      "checksum": "2600557678:2142:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.992074+00:00"
+    },
+    "fluid_power/solenoid_valve_housing.json": {
+      "checksum": "1188037799:2652:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.992074+00:00"
+    },
+    "fluid_power/spray_tip_flat.json": {
+      "checksum": "579937916:2067:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:12.992074+00:00"
+    },
+    "fluid_power/venturi_nozzle.json": {
+      "checksum": "2390297484:8877:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.992074+00:00"
+    },
+    "linkages/knuckle_joint.json": {
+      "checksum": "1716236568:9349:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.992074+00:00"
+    },
+    "linkages/rod_end_bearing_housing.json": {
+      "checksum": "228543801:7536:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.992074+00:00"
+    },
+    "linkages/universal_coupling_yoke.json": {
+      "checksum": "2113352021:8672:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.992074+00:00"
+    },
+    "mechanical/ball_bearing.json": {
+      "checksum": "3984030473:3214:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.992074+00:00"
+    },
+    "mechanical/flange.json": {
+      "checksum": "2143728651:2547:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.992074+00:00"
+    },
+    "mechanical/flanged_bushing.json": {
+      "checksum": "918736846:3219:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.992074+00:00"
+    },
+    "mechanical/lead_screw.json": {
+      "checksum": "4007652376:1359:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.993208+00:00"
+    },
+    "mechanical/leveling_foot.json": {
+      "checksum": "2973532438:2592:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.993664+00:00"
+    },
+    "mechanical/l_bracket.json": {
+      "checksum": "2838613472:2619:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.993664+00:00"
+    },
+    "mechanical/rigid_caster.json": {
+      "checksum": "739908636:13698:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.993664+00:00"
+    },
+    "mechanical/rigid_coupling.json": {
+      "checksum": "1117674148:3828:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.994926+00:00"
+    },
+    "mechanical/shaft_collar_split.json": {
+      "checksum": "2057270228:5360:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.994926+00:00"
+    },
+    "mechanical/sleeve_bushing.json": {
+      "checksum": "3695588862:1679:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.994926+00:00"
+    },
+    "mechanical/spur_gear.json": {
+      "checksum": "2419161889:6675:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.994926+00:00"
+    },
+    "mechanical/swivel_caster.json": {
+      "checksum": "1008490613:18847:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.995892+00:00"
+    },
+    "mechanical/threaded_rod.json": {
+      "checksum": "774525376:1369:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.996522+00:00"
+    },
+    "mechanical/timing_belt_pulley.json": {
+      "checksum": "1770773332:2589:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.996522+00:00"
+    },
+    "mechanical/timing_pulley.json": {
+      "checksum": "488063911:9061:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.996522+00:00"
+    },
+    "patterns/bolt_circle.json": {
+      "checksum": "451637483:2516:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.996522+00:00"
+    },
+    "patterns/linear_array.json": {
+      "checksum": "258438579:3687:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.996522+00:00"
+    },
+    "Piping/elbow_fitting.json": {
+      "checksum": "2027697160:3824:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.996522+00:00"
+    },
+    "Piping/hose_clamp.json": {
+      "checksum": "763332660:1670:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.996522+00:00"
+    },
+    "Piping/o_ring.json": {
+      "checksum": "4163169459:1656:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:12.996522+00:00"
+    },
+    "power_transmission/2_bolt_flange_bearing.json": {
+      "checksum": "1653242316:1331:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.996522+00:00"
+    },
+    "power_transmission/4_bolt_flange_bearing.json": {
+      "checksum": "3047290334:1341:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.996522+00:00"
+    },
+    "power_transmission/angular_contact_bearing.json": {
+      "checksum": "4138904419:937:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.996522+00:00"
+    },
+    "power_transmission/ball_bearing_deep_groove.json": {
+      "checksum": "447670309:927:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:12.996522+00:00"
+    },
+    "power_transmission/ball_screw_nut.json": {
+      "checksum": "3220377186:6057:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:13.000912+00:00"
+    },
+    "power_transmission/ball_screw_spindle.json": {
+      "checksum": "310051007:1291:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:13.000912+00:00"
+    },
+    "power_transmission/beam_coupling.json": {
+      "checksum": "1297013723:911:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:13.000912+00:00"
+    },
+    "power_transmission/cv_joint_housing.json": {
+      "checksum": "1441309170:4498:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/geneva_drive.json": {
+      "checksum": "3689834268:7331:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/harmonic_balancer_core.json": {
+      "checksum": "3968639493:1451:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/helical_gear.json": {
+      "checksum": "147355163:6116:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/helical_gear_lh.json": {
+      "checksum": "136758742:911:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/helical_gear_rh.json": {
+      "checksum": "3180479593:906:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/internal_ring_gear.json": {
+      "checksum": "2426958872:922:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/jaw_coupling_spider.json": {
+      "checksum": "3773452613:926:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/lead_screw_acme.json": {
+      "checksum": "437622790:810:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/oldham_coupling.json": {
+      "checksum": "169581902:1838:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/pillow_block_housing.json": {
+      "checksum": "2021883555:1353:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/planetary_planet_carrier.json": {
+      "checksum": "576397741:1380:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/rack_gear_straight.json": {
+      "checksum": "1271790456:843:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/rigid_sleeve_coupling.json": {
+      "checksum": "620031617:894:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/shaft_collar_single_split.json": {
+      "checksum": "2096773749:905:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/splined_hub.json": {
+      "checksum": "1595771305:1418:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/spline_shaft.json": {
+      "checksum": "817760105:5109:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/spur_gear.json": {
+      "checksum": "2394167498:892:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/straight_bevel_gear.json": {
+      "checksum": "1759098244:947:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/taper_lock_bushing.json": {
+      "checksum": "3310291624:910:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/timing_belt_pulley_gt2.json": {
+      "checksum": "2462296665:1388:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/timing_belt_pulley_htd.json": {
+      "checksum": "4031040489:1385:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/v_belt_sheave.json": {
+      "checksum": "39656500:920:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/wheel_hub_flange.json": {
+      "checksum": "1644257724:1440:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/worm_gear_set.json": {
+      "checksum": "3890350983:7267:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "power_transmission/worm_screw.json": {
+      "checksum": "3649864324:1364:(2026, 3, 10, 11, 53, 48)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "Structural/angle_bracket.json": {
+      "checksum": "467412072:6288:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:13.002063+00:00"
+    },
+    "Structural/cable_gland_body.json": {
+      "checksum": "755425368:2143:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.007442+00:00"
+    },
+    "Structural/caster_wheel_yoke.json": {
+      "checksum": "1827357353:2617:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.007442+00:00"
+    },
+    "Structural/corner_gusset.json": {
+      "checksum": "2813660121:3433:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:13.008460+00:00"
+    },
+    "Structural/din_rail.json": {
+      "checksum": "2357657529:16030:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:13.008460+00:00"
+    },
+    "Structural/enclosure_lid.json": {
+      "checksum": "1682367284:2059:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.008460+00:00"
+    },
+    "Structural/enclosure_wall.json": {
+      "checksum": "4246310003:2054:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.009459+00:00"
+    },
+    "Structural/end_cap.json": {
+      "checksum": "4278437575:5031:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:13.009459+00:00"
+    },
+    "Structural/floor_base_mount.json": {
+      "checksum": "2892940813:1623:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.009459+00:00"
+    },
+    "Structural/gas_spring_body.json": {
+      "checksum": "53685976:2720:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.009459+00:00"
+    },
+    "Structural/grommet_panel.json": {
+      "checksum": "2929770645:2321:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.010456+00:00"
+    },
+    "Structural/heatsink_fin_array.json": {
+      "checksum": "1635089838:7000:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.010456+00:00"
+    },
+    "Structural/hinge_butt_leaf.json": {
+      "checksum": "1278875074:2100:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.010456+00:00"
+    },
+    "Structural/hinge_piano_strip.json": {
+      "checksum": "1623804308:2099:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.010456+00:00"
+    },
+    "Structural/inside_corner_bracket.json": {
+      "checksum": "3119040075:1562:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.011669+00:00"
+    },
+    "Structural/joint_plate_flat.json": {
+      "checksum": "2283905098:1107:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.011669+00:00"
+    },
+    "Structural/latch_draw_toggle.json": {
+      "checksum": "3179878490:1640:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.011669+00:00"
+    },
+    "Structural/leveling_foot_pad.json": {
+      "checksum": "2740162145:2105:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.011669+00:00"
+    },
+    "Structural/mounting_boss.json": {
+      "checksum": "3627896279:1601:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.011669+00:00"
+    },
+    "Structural/pcb_standoff.json": {
+      "checksum": "4200059346:2068:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.011669+00:00"
+    },
+    "Structural/pull_handle_u_shape.json": {
+      "checksum": "936124445:3111:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.013006+00:00"
+    },
+    "Structural/slot_tab_connection.json": {
+      "checksum": "1015757684:1680:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.013006+00:00"
+    },
+    "Structural/snap_fit_cantilever.json": {
+      "checksum": "3426117936:1676:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.014024+00:00"
+    },
+    "Structural/square_tubing.json": {
+      "checksum": "851284605:4163:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:13.014024+00:00"
+    },
+    "Structural/star_knob_female.json": {
+      "checksum": "1545428937:1603:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.015020+00:00"
+    },
+    "Structural/t_slot_4040.json": {
+      "checksum": "3130781962:2589:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.015020+00:00"
+    },
+    "Structural/t_slot_extrusion.json": {
+      "checksum": "2479490548:7510:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:13.015020+00:00"
+    },
+    "Structural/v_slot_2040.json": {
+      "checksum": "4000352213:2071:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.016015+00:00"
+    },
+    "Structural/wing_screw_head.json": {
+      "checksum": "1525720780:1611:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.016015+00:00"
+    },
+    "tooling/cam_lever_pivot.json": {
+      "checksum": "1867693843:2134:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.016015+00:00"
+    },
+    "tooling/drill_bushing_headless.json": {
+      "checksum": "445114778:1155:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.017232+00:00"
+    },
+    "tooling/drill_jig_bushing_carrier.json": {
+      "checksum": "2726310362:11074:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:13.017232+00:00"
+    },
+    "tooling/indexing_plate.json": {
+      "checksum": "3835177259:8124:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:13.018239+00:00"
+    },
+    "tooling/index_plunger_knob.json": {
+      "checksum": "1486188069:2173:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.018239+00:00"
+    },
+    "tooling/locating_pin_diamond.json": {
+      "checksum": "1446034679:2212:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.018239+00:00"
+    },
+    "tooling/plummer_block_housing.json": {
+      "checksum": "2791973133:7252:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:13.019230+00:00"
+    },
+    "tooling/strap_clamp_point.json": {
+      "checksum": "692246225:2088:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.019230+00:00"
+    },
+    "tooling/toggle_clamp_base.json": {
+      "checksum": "4050340327:2138:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.020231+00:00"
+    },
+    "tooling/toggle_clamp_handle.json": {
+      "checksum": "714690449:1601:(2026, 3, 10, 14, 23, 8)",
+      "updated_at": "2026-10-04T12:34:13.020231+00:00"
+    },
+    "tooling/vise_jaw.json": {
+      "checksum": "3326450920:8005:(2026, 2, 19, 10, 47, 14)",
+      "updated_at": "2026-10-04T12:34:13.020231+00:00"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+    "final_name": "Crankshaft_Pulley_150mm",
+    "final_shape": "Crankshaft Harmonic Balancer Pulley",
+    "units": "mm",
+    "_template_category": "automotive/engine",
+    "_editable_parameters": {
+        "outer_diameter": 150.0,
+        "hub_diameter": 40.0,
+        "bore_diameter": 28.0,
+        "disc_thickness": 12.0,
+        "hub_length": 55.0,
+        "pulley_rib_count": 6,
+        "keyway_width": 8.0
+    },
+    "_engineering_note": "Harmonic balancer / crankshaft front pulley. Hub press-fit on crank snout with keyway. Outer ring for serpentine belt (6-rib or V-belt). Inertia ring bonded with rubber for torsional damping.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [0.0, 0.0, 0.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 20.0 }
+                    },
+                    "loop_2": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 14.0 }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 55.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "NewBodyFeatureOperation"
+            },
+            "description": {
+                "name": "Hub_Body",
+                "shape": "Hollow Hub Cylinder",
+                "length": 40.0,
+                "width": 40.0,
+                "height": 55.0
+            }
+        },
+        "part_2": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [0.0, 0.0, 43.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 75.0 }
+                    },
+                    "loop_2": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 20.0 }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 12.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "JoinFeatureOperation"
+            },
+            "description": {
+                "name": "Pulley_Disc",
+                "shape": "Annular Disc",
+                "length": 150.0,
+                "width": 150.0,
+                "height": 12.0
+            }
+        }
+    }
+}

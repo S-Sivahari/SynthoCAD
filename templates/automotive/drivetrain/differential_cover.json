@@ -1,0 +1,35 @@
+{
+  "final_name": "Differential_Cover",
+  "final_shape": "Domed oval differential cover plate with stamped ribs and drain plug boss",
+  "units": "mm",
+  "_template_category": "automotive/drivetrain",
+  "_editable_parameters": {
+    "cover_width": 220.0,
+    "cover_height": 200.0,
+    "cover_depth": 40.0,
+    "wall_thickness": 4.0,
+    "bolt_count": 10,
+    "drain_plug_thread": 14.0
+  },
+  "_engineering_note": "Rear differential cover bolts to carrier housing and retains gear oil. Stamped steel or cast aluminium. Magnetic drain plug collects debris. Gasket or RTV seal. Aftermarket versions add capacity for additional fluid.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 110.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 4.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Cover Flange", "shape": "Solid Disc", "length": 220.0, "width": 220.0, "height": 4.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 4.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 106.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 102.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 36.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Cover Dome Wall", "shape": "Annular Cylinder", "length": 212.0, "width": 212.0, "height": 36.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, -95.0, 12.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 9.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 14.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Drain Plug Boss", "shape": "Cylinder Boss", "length": 18.0, "width": 18.0, "height": 14.0}
+    }
+  }
+}

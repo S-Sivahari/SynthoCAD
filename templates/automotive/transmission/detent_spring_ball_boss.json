@@ -1,0 +1,22 @@
+{
+    "final_name": "Detent_Spring_Ball_Boss",
+    "final_shape": "Shift Detent Ball and Spring Housing Boss",
+    "units": "mm",
+    "_template_category": "automotive/transmission",
+    "_editable_parameters": { "boss_od": 18.0, "boss_length": 28.0, "ball_bore_dia": 8.0, "spring_bore_depth": 20.0, "thread_length": 12.0 },
+    "_engineering_note": "Detent plunger housing boss in transmission case top cover. Spring-loaded ball engages detent groove on shift rail to provide positive gear position feel.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 9.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 28.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Boss_Body", "shape": "Solid Cylinder", "length": 18.0, "width": 18.0, "height": 28.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,8.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 4.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 20.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation" },
+            "description": { "name": "Spring_Ball_Bore", "shape": "Blind Cylindrical Bore", "length": 8.0, "width": 8.0, "height": 20.0 }
+        }
+    }
+}

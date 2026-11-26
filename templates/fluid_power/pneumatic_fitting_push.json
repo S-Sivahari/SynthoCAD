@@ -1,0 +1,34 @@
+{
+  "final_name": "Pneumatic_Fitting_Push",
+  "final_shape": "Push-to-connect pneumatic tube fitting body with hexagonal body and threaded tail",
+  "units": "mm",
+  "_template_category": "fluid_power",
+  "_editable_parameters": {
+    "body_hex_width": 14.0,
+    "body_length": 20.0,
+    "thread_od": 10.0,
+    "thread_length": 10.0,
+    "tube_bore": 6.0
+  },
+  "_engineering_note": "Push-to-connect (push-in) pneumatic fitting. Collet grips tube OD on insertion. Male thread (BSP/NPT/metric) for panel or manifold mounting. Brass or nickel-plated zinc body.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 14.0, "Y": 14.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 20.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Hex Body", "shape": "Square Prism (hex approx)", "length": 14.0, "width": 14.0, "height": 20.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-5.0, -5.0, 20.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 5.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 10.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Threaded Tail", "shape": "Cylinder (M10 thread)", "length": 10.0, "width": 10.0, "height": 10.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-5.0, -5.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 3.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Through Bore", "shape": "Cylinder Cut", "length": 6.0, "width": 6.0, "height": 30.0}
+    }
+  }
+}

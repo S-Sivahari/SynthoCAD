@@ -1,0 +1,49 @@
+{
+    "final_name": "Exhaust_Valve_28mm",
+    "final_shape": "Poppet Exhaust Valve",
+    "units": "mm",
+    "_template_category": "automotive/engine",
+    "_editable_parameters": {
+        "head_diameter": 28.0,
+        "stem_diameter": 6.0,
+        "stem_length": 97.0,
+        "face_angle_deg": 45.0
+    },
+    "_engineering_note": "Exhaust poppet valve 28mm head, sodium-filled stem option for heat dissipation. Smaller than intake. Inconel or NiCr alloy steel. Profile similar to intake but smaller head.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [0.0, 0.0, 0.0]
+            },
+            "revolve_profile": {
+                "face_1": {
+                    "loop_1": {
+                        "line_1": { "Start Point": [0.0, 0.0], "End Point": [14.0, 0.0] },
+                        "line_2": { "Start Point": [14.0, 0.0], "End Point": [4.0, 8.0] },
+                        "arc_1":  { "Start Point": [4.0, 8.0], "End Point": [3.0, 16.0], "Center Point": [0.0, 11.0] },
+                        "line_3": { "Start Point": [3.0, 16.0], "End Point": [3.0, 87.0] },
+                        "line_4": { "Start Point": [3.0, 87.0], "End Point": [1.8, 89.0] },
+                        "line_5": { "Start Point": [1.8, 89.0], "End Point": [3.0, 91.0] },
+                        "line_6": { "Start Point": [3.0, 91.0], "End Point": [3.0, 97.0] },
+                        "line_7": { "Start Point": [3.0, 97.0], "End Point": [0.0, 97.0] },
+                        "line_8": { "Start Point": [0.0, 97.0], "End Point": [0.0, 0.0] }
+                    }
+                }
+            },
+            "revolve": {
+                "axis_origin": [0.0, 0.0],
+                "axis_direction": [0.0, 1.0],
+                "angle": 360.0,
+                "operation": "NewBodyFeatureOperation"
+            },
+            "description": {
+                "name": "Exhaust_Valve_Body",
+                "shape": "Revolved Poppet Valve",
+                "length": 28.0,
+                "width": 28.0,
+                "height": 97.0
+            }
+        }
+    }
+}

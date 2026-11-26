@@ -1,0 +1,35 @@
+{
+  "final_name": "Cam_Lever_Pivot",
+  "final_shape": "Eccentric cam lever pivot with handle arm, eccentric disc cam, and shaft bore",
+  "units": "mm",
+  "_template_category": "tooling",
+  "_editable_parameters": {
+    "cam_od": 40.0,
+    "cam_thickness": 14.0,
+    "shaft_bore": 8.0,
+    "eccentricity": 6.0,
+    "handle_length": 80.0,
+    "handle_od": 12.0
+  },
+  "_engineering_note": "Quick-release eccentric cam lever. Rotation of lever rotates cam eccentrically, providing clamp/release action. Used on bicycle QR axles, machine guard safety latches, workholding. Cam hardened to 50 HRC.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 20.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 14.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Eccentric Cam Disc", "shape": "Solid Disc", "length": 40.0, "width": 40.0, "height": 14.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [6.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 4.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 14.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Eccentric Shaft Bore", "shape": "Cylindrical Bore", "length": 8.0, "width": 8.0, "height": 14.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [-20.0, 7.0, 7.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 6.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 80.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Lever Handle", "shape": "Cylinder", "length": 12.0, "width": 12.0, "height": 80.0}
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+    "final_name": "Cylinder_Liner_86x130",
+    "final_shape": "Wet Cylinder Liner",
+    "units": "mm",
+    "_template_category": "automotive/engine",
+    "_editable_parameters": {
+        "bore_diameter": 86.0,
+        "outer_diameter": 94.0,
+        "flange_diameter": 102.0,
+        "total_height": 130.0,
+        "flange_height": 8.0,
+        "wall_thickness": 4.0
+    },
+    "_engineering_note": "Wet removable cylinder liner with top flange that seats in block deck. Bore diameter 86mm. Flange provides head gasket sealing surface. Used in cast-iron or steel inserts for aluminum blocks.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [0.0, 0.0, 0.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 47.0 }
+                    },
+                    "loop_2": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 43.0 }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 122.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "NewBodyFeatureOperation"
+            },
+            "description": {
+                "name": "Liner_Body",
+                "shape": "Hollow Cylinder",
+                "length": 94.0,
+                "width": 94.0,
+                "height": 122.0
+            }
+        },
+        "part_2": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [0.0, 0.0, 122.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 51.0 }
+                    },
+                    "loop_2": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 43.0 }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 8.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "JoinFeatureOperation"
+            },
+            "description": {
+                "name": "Top_Flange",
+                "shape": "Annular Flange",
+                "length": 102.0,
+                "width": 102.0,
+                "height": 8.0
+            }
+        }
+    }
+}

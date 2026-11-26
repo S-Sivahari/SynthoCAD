@@ -1,0 +1,34 @@
+{
+  "final_name": "Pressure_Gauge_Dial",
+  "final_shape": "Circular face plate gauge body with rear bourdon tube housing and bottom entry male thread connection",
+  "units": "mm",
+  "_template_category": "fluid_power",
+  "_editable_parameters": {
+    "dial_diameter": 63.0,
+    "dial_thickness": 14.0,
+    "case_wall": 2.5,
+    "connection_od": 12.0,
+    "connection_length": 16.0
+  },
+  "_engineering_note": "Bourdon tube pressure gauge. Dial in 63mm or 100mm standard. EN837 compliant. Bottom or back entry. Stainless wetted parts for corrosive media. Scale face is flat disc, case is cylinder.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 31.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 14.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Gauge Case", "shape": "Solid Cylinder", "length": 63.0, "width": 63.0, "height": 14.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 13.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 30.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 2.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Dial Face Rim", "shape": "Thin Disc", "length": 61.0, "width": 61.0, "height": 2.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, -16.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 6.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 16.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Bottom Entry Thread Shank", "shape": "Cylinder", "length": 12.0, "width": 12.0, "height": 16.0}
+    }
+  }
+}

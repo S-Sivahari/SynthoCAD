@@ -1,0 +1,29 @@
+{
+  "final_name": "Pedal_Arm_Brake",
+  "final_shape": "Flat brake pedal arm with pivot bore at top, pad weld plate at bottom and pushrod eye",
+  "units": "mm",
+  "_template_category": "automotive/brakes",
+  "_editable_parameters": {
+    "arm_height": 280.0,
+    "arm_width": 40.0,
+    "arm_thickness": 8.0,
+    "pivot_bore": 14.0,
+    "pad_width": 80.0,
+    "pad_height": 50.0
+  },
+  "_engineering_note": "Brake pedal arm is the structural lever from foot to master cylinder pushrod. Pivot at top bracket. Rubber anti-slip pad at foot contact. Ratio (leverage) determines pedal feel and force multiplication.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 40.0, "Y": 280.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 8.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Pedal Arm Plate", "shape": "Flat Rectangular Arm", "length": 40.0, "width": 280.0, "height": 8.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-20.0, 230.0, -5.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 80.0, "Y": 50.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 5.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Foot Pad Plate", "shape": "Flat Plate", "length": 80.0, "width": 50.0, "height": 5.0}
+    }
+  }
+}

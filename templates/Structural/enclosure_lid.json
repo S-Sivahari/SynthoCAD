@@ -1,0 +1,33 @@
+{
+  "final_name": "Enclosure_Lid",
+  "final_shape": "Flat-lid enclosure cover panel with four corner bend flanges and captive nut locations",
+  "units": "mm",
+  "_template_category": "Structural/enclosure",
+  "_editable_parameters": {
+    "lid_width": 320.0,
+    "lid_depth": 220.0,
+    "sheet_thickness": 2.0,
+    "flange_depth": 18.0
+  },
+  "_engineering_note": "Sheet metal top lid for enclosures. Four-edge flanges fold down to overlap side walls. M4 captive PEM nuts on flanges for lid screw retention. Powder-coated steel. Can be single-piece press-formed.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 320.0, "Y": 220.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 2.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Top Panel", "shape": "Flat Sheet", "length": 320.0, "width": 220.0, "height": 2.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, -18.0, -16.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 320.0, "Y": 2.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 18.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Front Flange", "shape": "Bent Down Flange", "length": 320.0, "width": 2.0, "height": 18.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 220.0, -16.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 320.0, "Y": 2.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 18.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Rear Flange", "shape": "Bent Down Flange", "length": 320.0, "width": 2.0, "height": 18.0}
+    }
+  }
+}

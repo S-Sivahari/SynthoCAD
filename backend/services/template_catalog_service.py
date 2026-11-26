@@ -231,7 +231,8 @@ def _summarize(templates: List[Dict[str, Any]]) -> Dict[str, int]:
 
 
 def refresh_catalog(sync_zip: bool = True, force_sync: bool = False) -> Dict[str, Any]:
-    if sync_zip:
+    zip_path = config.BASE_DIR / 'templates.zip'
+    if sync_zip and zip_path.exists():
         sync_templates_from_zip(force=force_sync)
 
     existing = load_catalog()
@@ -250,7 +251,7 @@ def refresh_catalog(sync_zip: bool = True, force_sync: bool = False) -> Dict[str
 
     catalog = {
         'version': 1,
-        'source': 'templates.zip',
+        'source': 'templates.zip' if zip_path.exists() else 'templates directory',
         'last_sync_at': _utc_now(),
         'summary': _summarize(templates),
         'templates': templates,

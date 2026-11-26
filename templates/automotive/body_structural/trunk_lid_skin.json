@@ -1,0 +1,46 @@
+{
+  "final_name": "Trunk_Lid_Skin",
+  "final_shape": "Flat stamped outer trunk lid skin panel with perimeter hemming flange lip",
+  "units": "mm",
+  "_template_category": "automotive/body_structural",
+  "_editable_parameters": {
+    "lid_length": 1200.0,
+    "lid_width": 900.0,
+    "skin_thickness": 0.75,
+    "hem_flange_depth": 15.0,
+    "hem_return": 8.0
+  },
+  "_engineering_note": "Outer trunk lid cosmetic skin. 0.75 mm BH steel. Perimeter hem folds inward over inner panel and is clinched or bonded. Class-A exterior surface. Provides torsional skin for the lid assembly.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 1200.0, "Y": 900.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 0.75, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Outer Skin Panel", "shape": "Flat Rectangular Skin Sheet", "length": 1200.0, "width": 900.0, "height": 0.75}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, -15.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 1200.0, "Y": 15.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 8.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Front Hem Flange", "shape": "Rectangular Hem Return", "length": 1200.0, "width": 15.0, "height": 8.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 900.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 1200.0, "Y": 15.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 8.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Rear Hem Flange", "shape": "Rectangular Hem Return", "length": 1200.0, "width": 15.0, "height": 8.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [0.0, 90.0, 0.0], "Translation Vector": [-15.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 930.0, "Y": 15.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 8.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Left Hem Flange", "shape": "Rectangular Hem Return", "length": 930.0, "width": 15.0, "height": 8.0}
+    },
+    "part_5": {
+      "coordinate_system": {"Euler Angles": [0.0, 90.0, 0.0], "Translation Vector": [1200.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 930.0, "Y": 15.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 8.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Right Hem Flange", "shape": "Rectangular Hem Return", "length": 930.0, "width": 15.0, "height": 8.0}
+    }
+  }
+}

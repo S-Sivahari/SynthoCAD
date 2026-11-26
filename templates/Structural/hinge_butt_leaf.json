@@ -1,0 +1,34 @@
+{
+  "final_name": "Hinge_Butt_Leaf",
+  "final_shape": "Two-leaf butt hinge with central knuckle barrel and pin, for door and panel mounting",
+  "units": "mm",
+  "_template_category": "Structural/hardware",
+  "_editable_parameters": {
+    "leaf_width": 40.0,
+    "leaf_height": 75.0,
+    "leaf_thickness": 2.5,
+    "barrel_od": 10.0,
+    "pin_od": 4.0
+  },
+  "_engineering_note": "Standard butt hinge per BS EN 1935. Two leaves joined by a knuckle pin. Pressed steel, stainless, or brass. Countersunk clearance holes for wood screws. 75mm leaf height is typical residential/light-duty size.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 40.0, "Y": 75.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 2.5, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Fixed Leaf", "shape": "Flat Rectangular Plate", "length": 40.0, "width": 75.0, "height": 2.5}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [40.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 40.0, "Y": 75.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 2.5, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Door Leaf", "shape": "Flat Rectangular Plate", "length": 40.0, "width": 75.0, "height": 2.5}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [35.0, 0.0, 2.5]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 5.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 75.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Knuckle Barrel", "shape": "Cylinder", "length": 10.0, "width": 10.0, "height": 75.0}
+    }
+  }
+}

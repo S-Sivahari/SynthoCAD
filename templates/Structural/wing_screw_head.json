@@ -1,0 +1,28 @@
+{
+  "final_name": "Wing_Screw_Head",
+  "final_shape": "Thumb-wing screw with two butterfly wing lobes and central threaded shank",
+  "units": "mm",
+  "_template_category": "Structural/hardware",
+  "_editable_parameters": {
+    "wing_span": 32.0,
+    "wing_height": 14.0,
+    "wing_thickness": 5.0,
+    "shank_od": 6.0,
+    "shank_length": 25.0
+  },
+  "_engineering_note": "Wing/thumb screw for tool-free fastening. Lobes allow hand tightening only — not for torque-critical joints. DIN 316 / ISO 1480 standard. Zinc plated steel or stainless. M4, M5, M6 thread sizes most common.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-16.0, -2.5, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 32.0, "Y": 5.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 14.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 0.4, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Wing Lobes", "shape": "Tapered Flat Bar", "length": 32.0, "width": 5.0, "height": 14.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, -25.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 3.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 25.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Threaded Shank", "shape": "Cylinder (threaded)", "length": 6.0, "width": 6.0, "height": 25.0}
+    }
+  }
+}

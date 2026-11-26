@@ -1,0 +1,40 @@
+{
+  "final_name": "Expansion_Tank",
+  "final_shape": "Pressurised cylindrical expansion vessel with domed top cap and threaded neck boss",
+  "units": "mm",
+  "_template_category": "fluid_power",
+  "_editable_parameters": {
+    "tank_od": 120.0,
+    "tank_wall": 3.5,
+    "tank_height": 180.0,
+    "neck_od": 38.0,
+    "neck_height": 25.0
+  },
+  "_engineering_note": "Automotive or HVAC expansion/overflow tank. Receives thermal expansion of coolant or refrigerant. Usually polyethylene or steel. Cap includes pressure relief valve seat.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 60.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 56.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 180.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Tank Shell", "shape": "Annular Cylinder", "length": 120.0, "width": 120.0, "height": 180.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 180.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 60.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 0.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Domed Top Cap", "shape": "Cone/Dome", "length": 120.0, "width": 120.0, "height": 30.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 60.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 0.0, "extrude_depth_opposite_normal": 8.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Bottom Cap", "shape": "Solid Disc", "length": 120.0, "width": 120.0, "height": 8.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 205.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 19.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 25.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Filler/Pressure Neck", "shape": "Cylinder", "length": 38.0, "width": 38.0, "height": 25.0}
+    }
+  }
+}

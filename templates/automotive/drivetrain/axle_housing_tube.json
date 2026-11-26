@@ -1,0 +1,35 @@
+{
+  "final_name": "Axle_Housing_Tube",
+  "final_shape": "Large diameter hollow axle housing tube with differential centre carrier bore and flange ends",
+  "units": "mm",
+  "_template_category": "automotive/drivetrain",
+  "_editable_parameters": {
+    "tube_od": 90.0,
+    "tube_id": 82.0,
+    "tube_length": 800.0,
+    "flange_od": 150.0,
+    "flange_thickness": 12.0,
+    "carrier_bore": 180.0
+  },
+  "_engineering_note": "Solid rear axle housing tube. Differential carrier pressed or welded at centre banjo. Axle shafts run inside tube from differential to brake-flanged ends. Heavy gauge steel.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 45.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 41.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 800.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Axle Tube", "shape": "Annular Cylinder", "length": 90.0, "width": 90.0, "height": 800.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 75.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 41.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Left Flange", "shape": "Annular Disc", "length": 150.0, "width": 150.0, "height": 12.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 788.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 75.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 41.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Right Flange", "shape": "Annular Disc", "length": 150.0, "width": 150.0, "height": 12.0}
+    }
+  }
+}

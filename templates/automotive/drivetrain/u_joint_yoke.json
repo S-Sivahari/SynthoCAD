@@ -1,0 +1,34 @@
+{
+    "final_name": "U_Joint_Yoke",
+    "final_shape": "Universal Joint Yoke",
+    "units": "mm",
+    "_template_category": "automotive/drivetrain",
+    "_editable_parameters": { "tube_weld_diameter": 76.0, "yoke_width": 85.0, "yoke_height": 65.0, "ear_thickness": 12.0, "trunnion_bore": 28.0, "lug_separation": 32.0 },
+    "_engineering_note": "Weld-on driveshaft yoke for 1330 series universal joint. Two ears with trunnion bores for cross. Yoke welded or press-fit to driveshaft tube. Snap-ring groove in trunnion bore.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 38.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 34.5 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 40.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Tube_Stub", "shape": "Hollow Cylinder", "length": 76.0, "width": 76.0, "height": 40.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [-42.5,0.0,40.0] },
+            "sketch": { "face_1": { "loop_1": { "line_1": { "Start Point": [0.0,0.0], "End Point": [85.0,0.0] }, "line_2": { "Start Point": [85.0,0.0], "End Point": [85.0,65.0] }, "line_3": { "Start Point": [85.0,65.0], "End Point": [0.0,65.0] }, "line_4": { "Start Point": [0.0,65.0], "End Point": [0.0,0.0] } } } },
+            "extrusion": { "extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Yoke_Ear_1", "shape": "Rectangular Ear", "length": 85.0, "width": 65.0, "height": 12.0 }
+        },
+        "part_3": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [-42.5,0.0,72.0] },
+            "sketch": { "face_1": { "loop_1": { "line_1": { "Start Point": [0.0,0.0], "End Point": [85.0,0.0] }, "line_2": { "Start Point": [85.0,0.0], "End Point": [85.0,65.0] }, "line_3": { "Start Point": [85.0,65.0], "End Point": [0.0,65.0] }, "line_4": { "Start Point": [0.0,65.0], "End Point": [0.0,0.0] } } } },
+            "extrusion": { "extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Yoke_Ear_2", "shape": "Rectangular Ear", "length": 85.0, "width": 65.0, "height": 12.0 }
+        },
+        "part_4": {
+            "coordinate_system": { "Euler Angles": [90.0,0.0,0.0], "Translation Vector": [0.0,44.0,57.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 14.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 85.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation" },
+            "description": { "name": "Trunnion_Bore", "shape": "Through Hole", "length": 28.0, "width": 28.0, "height": 85.0 }
+        }
+    }
+}

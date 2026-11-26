@@ -1,0 +1,41 @@
+{
+  "final_name": "Subframe_Cradle",
+  "final_shape": "Rectangular hollow subframe cradle with four corner mounting pads and centre crossbrace",
+  "units": "mm",
+  "_template_category": "automotive/body_structural",
+  "_editable_parameters": {
+    "cradle_length": 800.0,
+    "cradle_width": 600.0,
+    "tube_od": 50.0,
+    "tube_wall": 3.0,
+    "pad_diameter": 40.0,
+    "pad_thickness": 8.0
+  },
+  "_engineering_note": "Front or rear subframe cradle isolates suspension and driveline loads from body. Hydroformed tubes or steel box sections welded at nodes. Rubber bushed mounting pads.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 25.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 22.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 800.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Longitudinal Rail", "shape": "Annular Tube", "length": 50.0, "width": 50.0, "height": 800.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [0.0, 300.0, 100.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 25.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 22.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 600.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Front Crossmember", "shape": "Annular Tube", "length": 50.0, "width": 50.0, "height": 600.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [0.0, 300.0, 700.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 25.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 22.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 600.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Rear Crossmember", "shape": "Annular Tube", "length": 50.0, "width": 50.0, "height": 600.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-20.0, -20.0, -8.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 20.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 8.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Corner Mount Pad", "shape": "Disc", "length": 40.0, "width": 40.0, "height": 8.0}
+    }
+  }
+}

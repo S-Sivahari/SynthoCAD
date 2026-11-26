@@ -1,0 +1,28 @@
+{
+    "final_name": "Axle_Shaft_RWD",
+    "final_shape": "Rear Drive Axle Shaft",
+    "units": "mm",
+    "_template_category": "automotive/drivetrain",
+    "_editable_parameters": { "total_length": 600.0, "shaft_diameter": 32.0, "flange_diameter": 130.0, "flange_thickness": 14.0, "spline_od": 34.0, "spline_length": 60.0, "stud_circle_diameter": 100.0, "stud_count": 4 },
+    "_engineering_note": "Semi-floating rear axle shaft. Splined inner end engages differential side gear. Outer flange bolts to brake drum/disc and wheel. Forged or rolled alloy steel, induction-hardened.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 16.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 540.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Shaft_Body", "shape": "Cylinder", "length": 32.0, "width": 32.0, "height": 540.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,540.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 65.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 14.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Wheel_Flange", "shape": "Disc Flange", "length": 130.0, "width": 130.0, "height": 14.0 }
+        },
+        "part_3": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,-60.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 17.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 60.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Spline_Section", "shape": "Splined Cylinder End", "length": 34.0, "width": 34.0, "height": 60.0 }
+        }
+    }
+}

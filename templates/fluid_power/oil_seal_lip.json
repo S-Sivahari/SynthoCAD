@@ -1,0 +1,33 @@
+{
+  "final_name": "Oil_Seal_Lip",
+  "final_shape": "Cassette lip seal housing with outer press-fit ring and inner lip cylinder bore",
+  "units": "mm",
+  "_template_category": "fluid_power",
+  "_editable_parameters": {
+    "seal_od": 52.0,
+    "seal_id": 35.0,
+    "seal_width": 10.0,
+    "lip_id": 35.0
+  },
+  "_engineering_note": "Radial shaft seal (lip seal) for oil retention and contamination exclusion. Single or double lip. PTFE or NBR lip material. Metal outer case press-fit into housing bore. DIN 3760 / ISO 6194 standard dimensions.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 26.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 24.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 10.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Outer Metal Case Ring", "shape": "Annular Cylinder", "length": 52.0, "width": 52.0, "height": 10.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 24.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 17.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 10.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Inner Seal Body", "shape": "Annular Disc", "length": 48.0, "width": 48.0, "height": 10.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 17.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 2.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 0.9, "operation": "CutFeatureOperation"},
+      "description": {"name": "Lip Cavity", "shape": "Tapered Bore Cut", "length": 35.0, "width": 35.0, "height": 2.0}
+    }
+  }
+}

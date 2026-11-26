@@ -1,0 +1,34 @@
+{
+  "final_name": "Quarter_Panel_Rear",
+  "final_shape": "Stamped sheet steel rear quarter panel skin with wheel arch opening cut and trunk gutter flange",
+  "units": "mm",
+  "_template_category": "automotive/body_structural",
+  "_editable_parameters": {
+    "panel_length": 900.0,
+    "panel_height": 600.0,
+    "panel_thickness": 0.8,
+    "arch_radius": 330.0,
+    "flange_width": 18.0
+  },
+  "_engineering_note": "Outer body skin panel spanning from B-pillar to tail lamp. 0.8 mm drawing-quality steel. Wheel arch aperture punched and hemmed. Upper trunk gutter flange spot-welded to inner quarter. Class-A exterior surface.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 900.0, "Y": 600.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 0.8, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Panel Skin Sheet", "shape": "Flat Rectangular Sheet", "length": 900.0, "width": 600.0, "height": 0.8}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [450.0, 0.0, -0.1]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 330.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 1.1, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Wheel Arch Cut", "shape": "Circular Arch Aperture", "length": 660.0, "width": 660.0, "height": 1.1}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 600.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 900.0, "Y": 18.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Trunk Gutter Flange", "shape": "Bent Weld Flange Strip", "length": 900.0, "width": 18.0, "height": 12.0}
+    }
+  }
+}

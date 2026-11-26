@@ -1,0 +1,30 @@
+{
+  "final_name": "Pedal_Arm_Throttle",
+  "final_shape": "Slim throttle pedal arm with pivot bore, cable or sensor bracket and foot pad",
+  "units": "mm",
+  "_template_category": "automotive/engine",
+  "_editable_parameters": {
+    "arm_height": 200.0,
+    "arm_width": 30.0,
+    "arm_thickness": 6.0,
+    "pivot_bore": 10.0,
+    "pad_width": 60.0,
+    "pad_height": 40.0
+  },
+  "_engineering_note": "Throttle (accelerator) pedal arm. Cable throttle version has cable spool boss at pivot. Drive-by-wire version has TPS sensor bracket. Typically thin-gauge steel or moulded plastic.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 30.0, "Y": 200.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 6.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Throttle Arm", "shape": "Flat Rectangular Arm", "length": 30.0, "width": 200.0, "height": 6.0}
+    },
+    "part_2": {
+      "coordinate_region": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-15.0, 160.0, -3.0]},
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-15.0, 160.0, -3.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 60.0, "Y": 40.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 3.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Foot Pad Plate", "shape": "Flat Plate", "length": 60.0, "width": 40.0, "height": 3.0}
+    }
+  }
+}

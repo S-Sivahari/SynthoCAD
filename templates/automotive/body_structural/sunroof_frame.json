@@ -1,0 +1,53 @@
+{
+  "final_name": "Sunroof_Frame",
+  "final_shape": "Rectangular hollow steel sunroof aperture frame with perimeter drainage channel flange",
+  "units": "mm",
+  "_template_category": "automotive/body_structural",
+  "_editable_parameters": {
+    "frame_length": 800.0,
+    "frame_width": 600.0,
+    "aperture_length": 760.0,
+    "aperture_width": 560.0,
+    "frame_depth": 35.0,
+    "drain_flange_width": 12.0
+  },
+  "_engineering_note": "Sunroof mounting frame welded into body roof aperture. Box-section perimeter provides rigidity and glass seal surface. Integral drainage channel flange directs water to body cavity drain tubes at four corners.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 800.0, "Y": 600.0}}, "loop_2": {"Rectangle": {"X": 760.0, "Y": 560.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 4.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Frame Top Face", "shape": "Hollow Rectangular Top Skin", "length": 800.0, "width": 600.0, "height": 4.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, -35.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 800.0, "Y": 600.0}}, "loop_2": {"Rectangle": {"X": 760.0, "Y": 560.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 4.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Frame Bottom Face", "shape": "Hollow Rectangular Bottom Skin", "length": 800.0, "width": 600.0, "height": 4.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, -35.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 4.0, "Y": 600.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 35.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Left Side Wall", "shape": "Rectangular Vertical Side", "length": 4.0, "width": 600.0, "height": 35.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [796.0, 0.0, -35.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 4.0, "Y": 600.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 35.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Right Side Wall", "shape": "Rectangular Vertical Side", "length": 4.0, "width": 600.0, "height": 35.0}
+    },
+    "part_5": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, -12.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 800.0, "Y": 12.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 3.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Front Drain Channel Flange", "shape": "Horizontal Drainage Gutter", "length": 800.0, "width": 12.0, "height": 3.0}
+    },
+    "part_6": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 600.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 800.0, "Y": 12.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 3.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Rear Drain Channel Flange", "shape": "Horizontal Drainage Gutter", "length": 800.0, "width": 12.0, "height": 3.0}
+    }
+  }
+}

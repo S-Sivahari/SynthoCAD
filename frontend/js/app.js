@@ -3,11 +3,15 @@
  * Component-based architecture with clean separation
  */
 
+const APP_ORIGIN = window.location.origin;
+
 // ========================================
 // State Management
 // ========================================
 const state = {
     currentModel: null,
+    ratioTemplateId: '',
+    templateScaleFactor: 1.0,
 
     // Unified template system
     allTemplates: [],              // All templates (generation + prebuilt)
@@ -540,6 +544,13 @@ async function loadJsonContent(baseName) {
     const viewer = DOM.jsonViewer();
     viewer.textContent = 'Loading...';
     try {
+        if (state.currentModel?.templateId) {
+            const templateJson = state.currentModel.templateJson
+                || (await api.getTemplateById(state.currentModel.templateId)).template;
+            viewer.textContent = JSON.stringify(templateJson, null, 2);
+            return;
+        }
+
         const result = await api.viewJsonFile(`${baseName}.json`);
         viewer.textContent = result.success ? result.content_str : `Error: ${result.message}`;
     } catch (error) {
@@ -551,6 +562,20 @@ async function loadPythonContent(baseName) {
     const viewer = DOM.pythonViewer();
     viewer.textContent = 'Loading...';
     try {
+        if (state.currentModel?.templateId) {
+            const templateId = state.currentModel.templateId
+                .split('/')
+                .map(encodeURIComponent)
+                .join('/');
+            const pythonUrl = `${APP_ORIGIN}/outputs/py/templates/${templateId}_generated.py`;
+            const response = await fetch(pythonUrl);
+            if (!response.ok) {
+                throw new Error(`Python source not found (HTTP ${response.status})`);
+            }
+            viewer.textContent = await response.text();
+            return;
+        }
+
         const result = await api.viewPythonFile(`${baseName}_generated.py`);
         viewer.textContent = result.success ? result.content : `Error: ${result.message}`;
     } catch (error) {
@@ -561,6 +586,42 @@ async function loadPythonContent(baseName) {
 async function loadStepContent(baseName) {
     const container = DOM.stepInfo();
     try {
+        if (state.currentModel?.templateId) {
+            const stepUrl = state.currentModel.step_url;
+            const response = await fetch(stepUrl, { method: 'HEAD' });
+            if (!response.ok) {
+                throw new Error(`STEP file not found (HTTP ${response.status})`);
+            }
+
+            const sizeBytes = Number(response.headers.get('content-length')) || 0;
+            const details = document.createElement('div');
+            details.className = 'step-details';
+            [
+                ['Filename', state.currentModel.step_file],
+                ['Size', `${(sizeBytes / 1024).toFixed(2)} KB`],
+                ['Path', stepUrl],
+            ].forEach(([label, value]) => {
+                const row = document.createElement('div');
+                row.className = 'step-row';
+                const labelElement = document.createElement('span');
+                labelElement.className = 'step-label';
+                labelElement.textContent = label;
+                const valueElement = document.createElement('span');
+                valueElement.className = 'step-value';
+                valueElement.textContent = value;
+                row.append(labelElement, valueElement);
+                details.appendChild(row);
+            });
+
+            const download = document.createElement('a');
+            download.className = 'download-btn';
+            download.href = stepUrl;
+            download.download = state.currentModel.step_file;
+            download.textContent = 'Download STEP File';
+            container.replaceChildren(details, download);
+            return;
+        }
+
         const result = await api.viewStepFile(`${baseName}.step`);
         if (result.success) {
             container.innerHTML = `
@@ -600,14 +661,25 @@ async function loadParameters() {
 
     // For generated models use the STEP filename; for uploads use the file name directly.
     // The backend /ocp/<filename> endpoint searches both outputs/step/ and data/uploads/.
-    const filename = state.currentModel
-        ? (extractFilename(state.currentModel.step_file || state.currentModel.py_file || ''))
+    let filename = state.currentModel
+        ? (state.currentModel.ocpFilename || extractFilename(state.currentModel.step_file || state.currentModel.py_file || ''))
         : state.previewFile.name;
 
     form.innerHTML = '<p class="params-placeholder">Analyzing geometry...</p>';
 
     // For uploaded files, ensure the file is on the backend so OCP can read it.
-    if (!state.currentModel && state.previewFile) {
+    if (state.currentModel?.templateId && state.previewFile && !state.currentModel.ocpFilename) {
+        try {
+            const uploaded = await api.uploadStepFile(state.previewFile);
+            state.currentModel.ocpFilename = uploaded.filename;
+            filename = uploaded.filename;
+        } catch (uploadErr) {
+            console.warn('Template STEP upload for OCP failed:', uploadErr);
+            form.innerHTML = `<p class="params-placeholder">Error: ${uploadErr.message}</p>`;
+            regenBtn.classList.add('hidden');
+            return;
+        }
+    } else if (!state.currentModel && state.previewFile) {
         try {
             await api.uploadStepFile(state.previewFile);
         } catch (uploadErr) {
@@ -695,11 +767,11 @@ function _renderUnifiedTemplateGrid() {
     }
 
     gridEl.innerHTML = '';
-    const BASE = 'http://localhost:5000';
+    const BASE = APP_ORIGIN;
 
     templates.forEach((template) => {
         const isReady = template.buildStatus === 'ready';
-        const hasStep = !!template.stepUrl;
+        const hasStep = !!template.stepUrl && template.buildStatus === 'ready';
         const card = document.createElement('div');
         card.className = [
             'template-card',
@@ -804,12 +876,19 @@ async function handleTemplateSelect(templateId) {
         return;
     }
 
-    await loadTemplateIntoViewer({
-        templateId: template.templateId,
-        name: template.name,
-        stepUrl: template.stepUrl,
-        categoryText: template.categoryText,
-    });
+    try {
+        await loadTemplateIntoViewer({
+            templateId: template.templateId,
+            name: template.name,
+            stepUrl: template.stepUrl,
+            categoryText: template.categoryText,
+        });
+    } catch (error) {
+        console.error('[template] Failed to load template:', error);
+        showToast(`Failed to load template: ${error.message}`, 'error');
+        return;
+    }
+
     state.workflowPhase = 'editing';
     updateSmartActionButton();
 }
@@ -1582,7 +1661,7 @@ function renderPromptTemplateGrid() {
     }
 
     gridEl.innerHTML = '';
-    const BASE = 'http://localhost:5000';
+    const BASE = APP_ORIGIN;
 
     templates.forEach((template) => {
         const card = document.createElement('div');
@@ -1781,7 +1860,7 @@ function renderEditTemplateGrid() {
     }
 
     gridEl.innerHTML = '';
-    const BASE = 'http://localhost:5000';
+    const BASE = APP_ORIGIN;
 
     templates.forEach((template) => {
         const card = document.createElement('div');
@@ -1854,7 +1933,7 @@ async function handleEditTemplateLoad(templateId) {
     setSidepanelView('workflow');
     syncEditDockVisibility();
 
-    const BASE = 'http://localhost:5000';
+    const BASE = APP_ORIGIN;
     const stepUrl = `${BASE}${template.stepUrl}`;
     const fileName = `${template.templateId.split('/').pop()}.step`;
 
@@ -1872,6 +1951,9 @@ async function handleEditTemplateLoad(templateId) {
         await ensurePreviewRendered({ switchToPreviewTab: false });
 
         state.selectedEditTemplateId = template.templateId;
+        state.ratioTemplateId = ['automotive/drivetrain/axle_shaft', 'automotive/drivetrain/axle_housing_tube'].includes(template.templateId)
+            ? template.templateId : '';
+        state.templateScaleFactor = 1.0;
         state.workflowPhase = 'editing';
         updateSmartActionButton();
         renderEditTemplateGrid();
@@ -1992,26 +2074,46 @@ async function loadTemplateIntoViewer(templateData) {
     const { templateId, name, stepUrl, categoryText } = templateData;
 
     // Validate required data
-    if (!stepUrl) {
-        throw new Error('Template does not have a STEP file available');
+    if (!templateId || !stepUrl) {
+        throw new Error('Template ID and STEP file are required');
     }
 
     setSidepanelView('workflow');
     syncEditDockVisibility();
 
     // Construct full URL
-    const BASE = 'http://localhost:5000';
+    const BASE = APP_ORIGIN;
     const fullStepUrl = stepUrl.startsWith('http') ? stepUrl : `${BASE}${stepUrl}`;
-    const fileName = `${templateId.split('/').pop()}.step`;
+    const baseName = templateId.split('/').pop();
+    const fileName = `${baseName}.step`;
 
     showLoading(`Loading template "${name}"...`);
 
     try {
+        const templateResponse = await api.getTemplateById(templateId);
+        if (!templateResponse?.success || !templateResponse.template) {
+            throw new Error(templateResponse?.message || 'Template JSON could not be loaded');
+        }
+
         // Load STEP file into state for editing
         const loaded = await _autoLoadStepForEditing(fullStepUrl, fileName);
         if (!loaded) {
             throw new Error('Unable to fetch template STEP file');
         }
+
+        state.currentModel = {
+            templateId,
+            templateJson: templateResponse.template,
+            baseName,
+            step_file: fileName,
+            step_url: fullStepUrl,
+            py_file: `${baseName}_generated.py`,
+            name,
+        };
+        state.ocpFeatures = null;
+        state.previewFeatures = null;
+        state.selectedTemplateId = templateId;
+        state.selectedEditTemplateId = templateId;
 
         // Switch to 3D Viewer tab
         switchTab('viewer3d');
@@ -2028,12 +2130,20 @@ async function loadTemplateIntoViewer(templateData) {
             stepViewer.setFaceFeatures(state.ocpFeatures);
         }
 
+        await Promise.all([
+            loadJsonContent(baseName),
+            loadPythonContent(baseName),
+            loadStepContent(baseName),
+        ]);
         await ensurePreviewRendered({ switchToPreviewTab: false });
 
         // Update UI to reflect loaded template
-        state.selectedEditTemplateId = templateId;
+        state.ratioTemplateId = ['automotive/drivetrain/axle_shaft', 'automotive/drivetrain/axle_housing_tube'].includes(templateId)
+            ? templateId : '';
+        state.templateScaleFactor = 1.0;
         state.workflowPhase = 'editing';
         updateSmartActionButton();
+        _renderUnifiedTemplateGrid();
         renderEditTemplateGrid();
 
     } finally {
@@ -2079,7 +2189,7 @@ async function handleGenerate() {
             if (state.ocpFeatures) stepViewer.setFaceFeatures(state.ocpFeatures);
 
             // Auto-load the generated STEP into the 3D viewer
-            const stepUrl = `http://localhost:5000/outputs/step/${stepFile}`;
+            const stepUrl = `${APP_ORIGIN}/outputs/step/${stepFile}`;
             switchTab('viewer3d');
             await stepViewer.loadStepUrl(stepUrl);
             addToHistoryFromUrl(stepFile, stepUrl);
@@ -2091,7 +2201,12 @@ async function handleGenerate() {
 
             state.workflowPhase = 'generated';
             updateSmartActionButton();
-            showToast('Model generated successfully', 'success');
+            showToast(
+                result.generation_mode === 'basic_shape_fallback'
+                    ? `Basic ${result.final_shape || 'shape'} generated locally`
+                    : 'Model generated successfully',
+                'success'
+            );
         } catch (error) {
             showError(error.message);
             showToast(`Error: ${error.message}`, 'error');
@@ -2126,7 +2241,7 @@ async function handleBrepGenerate() {
         if (!stepFileUrl) throw new Error("No STEP file URL returned by BREP API.");
         
         const fileName = stepFileUrl.substring(stepFileUrl.lastIndexOf('/') + 1) || "brep_model.step";
-        const fullStepUrl = stepFileUrl.startsWith('http') ? stepFileUrl : `http://localhost:5000${stepFileUrl}`;
+        const fullStepUrl = stepFileUrl.startsWith('http') ? stepFileUrl : `${APP_ORIGIN}${stepFileUrl}`;
 
         // Auto-load the generated STEP into the 3D viewer
         switchTab('viewer3d');
@@ -2203,7 +2318,7 @@ async function handleRegenerate() {
         // Derive the filename the backend will use to find the STEP file.
         // For generated models use the STEP filename; for uploads use previewFile.name.
         const filename = state.currentModel
-            ? extractFilename(state.currentModel.step_file || state.currentModel.py_file || '')
+            ? (state.currentModel.ocpFilename || extractFilename(state.currentModel.step_file || state.currentModel.py_file || ''))
             : state.previewFile.name;
 
         // If this is an uploaded file, make sure it's on the backend before regenerating.
@@ -2324,7 +2439,7 @@ async function handleRegenerate() {
 
             // Load into viewer
             if (result.step_file) {
-                const stepUrl = `http://localhost:5000/outputs/step/${extractFilename(result.step_file)}`;
+                const stepUrl = `${APP_ORIGIN}/outputs/step/${extractFilename(result.step_file)}`;
                 switchTab('viewer3d');
                 await stepViewer.loadStepUrl(stepUrl);
                 addToHistoryFromUrl(extractFilename(result.step_file), stepUrl);
@@ -2355,7 +2470,7 @@ function handleVisualize() {
         showToast('No 3D model available. Generate a model first.', 'error');
         return;
     }
-    const BASE = 'http://localhost:5000';
+    const BASE = APP_ORIGIN;
     const glbUrl = BASE + state.currentModel.glb_url;
     const mv = DOM.modelViewer();
 
@@ -2386,6 +2501,9 @@ function handleVisualize() {
 
 function selectStepFile(file) {
     state.previewFile = file;
+    state.selectedEditTemplateId = '';
+    state.ratioTemplateId = '';
+    state.templateScaleFactor = 1.0;
     _setSelectedFileUI(file);
     if (DOM.previewBtn()) DOM.previewBtn().disabled = false;
     if (DOM.view3dBtn()) DOM.view3dBtn().disabled = false;
@@ -2510,7 +2628,7 @@ function renderPreviewGallery(imageUrls) {
     // Reset pan and zoom whenever a new preview loads
     _resetTransform();
 
-    const BASE = 'http://localhost:5000';
+    const BASE = APP_ORIGIN;
     const strip = DOM.viewStrip();
     strip.innerHTML = '';
 
@@ -2543,7 +2661,7 @@ function renderPreviewGallery(imageUrls) {
 }
 
 function selectView(thumbEl, item) {
-    const BASE = 'http://localhost:5000';
+    const BASE = APP_ORIGIN;
     // Update active state
     document.querySelectorAll('.view-thumb').forEach(t => t.classList.remove('active'));
     thumbEl.classList.add('active');
@@ -2677,10 +2795,19 @@ async function handleEditStep() {
         const formData = new FormData();
         formData.append('file', state.previewFile);
         formData.append('provider', state.llmProvider);
+        if (state.ratioTemplateId) {
+            formData.append('ratio_template_id', state.ratioTemplateId);
+            formData.append('template_scale_factor', String(state.templateScaleFactor || 1.0));
+        }
 
         const isTemplateCmd = isTemplatePlacementCommand(prompt);
+        const shouldDoubleAirScoop =
+            state.selectedEditTemplateId === 'automotive/body_aero/air_scoop_intake';
+        if (shouldDoubleAirScoop) {
+            formData.append('demo_scale_template_id', state.selectedEditTemplateId);
+        }
         let result;
-        if (isTemplateCmd) {
+        if (isTemplateCmd && !shouldDoubleAirScoop) {
             formData.append('command', prompt);
             updateLoading('Applying template placement command…');
             result = await api.templateCommand(formData);
@@ -2700,6 +2827,10 @@ async function handleEditStep() {
                 baseName,
                 step_file: result.step_file,
             };
+            if (result.template_ratio_preserved) {
+                state.ratioTemplateId = result.ratio_template_id || state.ratioTemplateId;
+                state.templateScaleFactor = Number(result.template_scale_factor) || 1.0;
+            }
 
             // Reload available output tabs
             updateLoading('Loading edited model…');
@@ -2711,7 +2842,7 @@ async function handleEditStep() {
             if (state.ocpFeatures) stepViewer.setFaceFeatures(state.ocpFeatures);
 
             // auto-load into 3D viewer
-            const stepUrl = `http://localhost:5000/outputs/step/${stepFilename}`;
+            const stepUrl = `${APP_ORIGIN}/outputs/step/${stepFilename}`;
             switchTab('viewer3d');
             await stepViewer.loadStepUrl(stepUrl);
             addToHistoryFromUrl(stepFilename, stepUrl);
@@ -2723,7 +2854,12 @@ async function handleEditStep() {
 
             state.workflowPhase = 'editing';
             updateSmartActionButton();
-            showToast(isTemplateCmd ? 'Template placement applied — model updated' : 'STEP edited — model updated', 'success');
+            const editToast = shouldDoubleAirScoop
+                ? 'Air scoop shown at 2× size with its proportions preserved'
+                : (result.template_ratio_preserved
+                    ? `Axle resized proportionally to ${Number(result.template_scale_factor).toFixed(2)}×`
+                    : (isTemplateCmd ? 'Template placement applied — model updated' : 'STEP edited — model updated'));
+            showToast(editToast, 'success');
         } else {
             showToast('Edit complete (no step_url returned)', 'warning');
         }
@@ -2749,7 +2885,7 @@ function downloadStepFile() {
     if (!state.currentModel) return;
     const stepPath = state.currentModel.step_file;
     const filename = extractFilename(stepPath);
-    const url = `http://localhost:5000/outputs/step/${filename}`;
+    const url = state.currentModel.step_url || `${APP_ORIGIN}/outputs/step/${filename}`;
     const a = document.createElement('a');
     a.href = url;
     a.download = filename;

@@ -1,0 +1,16 @@
+{
+    "final_name": "Gear_Oil_Pump_Rotor",
+    "final_shape": "ATX Internal Gear Oil Pump Inner Rotor",
+    "units": "mm",
+    "_template_category": "automotive/transmission",
+    "_editable_parameters": { "rotor_od": 58.0, "rotor_id": 18.0, "rotor_height": 20.0, "drive_flat_width": 14.0 },
+    "_engineering_note": "Automatic transmission hydraulic pump inner rotor (gerotor). Driven by torque converter hub. Lobed profile generates hydraulic pressure for clutch actuation and lubrication.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 29.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 9.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 20.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Rotor_Body", "shape": "Annular Lobed Disc", "length": 58.0, "width": 58.0, "height": 20.0 }
+        }
+    }
+}

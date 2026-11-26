@@ -1,0 +1,28 @@
+{
+    "final_name": "Shift_Lever_Pivot",
+    "final_shape": "External Gear Shift Lever Pivot Block",
+    "units": "mm",
+    "_template_category": "automotive/transmission",
+    "_editable_parameters": { "block_length": 55.0, "block_width": 30.0, "block_height": 45.0, "pivot_bore_dia": 14.0, "mount_flange_height": 10.0 },
+    "_engineering_note": "External shift lever pivot housing bolted to transmission case. Pivot bore accepts shift lever cross-pin. Converts lever fore-aft and lateral motion to shift rail selection and engagement.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "Rectangle": { "X": 55.0, "Y": 30.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 10.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Mount_Flange", "shape": "Rectangular Plate", "length": 55.0, "width": 30.0, "height": 10.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [12.5,5.0,10.0] },
+            "sketch": { "face_1": { "loop_1": { "Rectangle": { "X": 30.0, "Y": 20.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 35.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Pivot_Block_Body", "shape": "Rectangular Block", "length": 30.0, "width": 20.0, "height": 35.0 }
+        },
+        "part_3": {
+            "coordinate_system": { "Euler Angles": [90.0,0.0,0.0], "Translation Vector": [27.5,25.0,27.5] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 7.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation" },
+            "description": { "name": "Pivot_Bore", "shape": "Transverse Bore", "length": 14.0, "width": 30.0, "height": 14.0 }
+        }
+    }
+}

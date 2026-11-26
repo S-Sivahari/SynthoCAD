@@ -1,0 +1,28 @@
+{
+  "final_name": "Steering_Column_Shaft",
+  "final_shape": "Collapsible steering column shaft with splined upper end and UJ lower end",
+  "units": "mm",
+  "_template_category": "automotive/steering",
+  "_editable_parameters": {
+    "shaft_od": 32.0,
+    "shaft_length": 500.0,
+    "wall_thickness": 3.0,
+    "spline_length": 60.0,
+    "uj_yoke_od": 45.0
+  },
+  "_engineering_note": "Steering column shaft transmits wheel input to rack pinion or steering box. Collapsible section absorbs crash energy. Upper end has steering-wheel spline; lower end has universal joint yoke.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 16.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 13.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 500.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Column Tube", "shape": "Annular Cylinder", "length": 32.0, "width": 32.0, "height": 500.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 500.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 22.5}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 13.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 35.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "UJ Yoke", "shape": "Annular Cylinder (yoke)", "length": 45.0, "width": 45.0, "height": 35.0}
+    }
+  }
+}

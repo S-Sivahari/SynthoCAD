@@ -1,0 +1,16 @@
+{
+    "final_name": "Park_Pawl_Gear",
+    "final_shape": "Automatic Transmission Park Lock Ratchet Gear",
+    "units": "mm",
+    "_template_category": "automotive/transmission",
+    "_editable_parameters": { "gear_od": 120.0, "gear_id": 38.0, "gear_thickness": 18.0, "num_teeth": 16, "tooth_depth": 8.0 },
+    "_engineering_note": "ATX park pawl engagement gear fixed to output shaft. Pawl drops into tooth space when Park is selected, locking output shaft. Coarse teeth withstand vehicle hold loads.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 60.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 19.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 18.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Gear_Disc", "shape": "Annular Disc with Ratchet Teeth", "length": 120.0, "width": 120.0, "height": 18.0 }
+        }
+    }
+}

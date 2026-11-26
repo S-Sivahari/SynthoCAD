@@ -1,0 +1,22 @@
+{
+    "final_name": "Synchro_Sleeve",
+    "final_shape": "Synchronizer Sliding Sleeve",
+    "units": "mm",
+    "_template_category": "automotive/transmission",
+    "_editable_parameters": { "sleeve_od": 82.0, "sleeve_id": 74.0, "sleeve_height": 22.0, "shift_fork_groove_od": 86.0, "shift_fork_groove_width": 6.0 },
+    "_engineering_note": "Synchromesh sliding sleeve. Slides axially on hub outer splines to engage gear dog teeth. Shift fork groove on OD for fork engagement. Internal splines match hub outer splines.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 41.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 37.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 22.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Sleeve_Ring", "shape": "Annular Cylinder", "length": 82.0, "width": 82.0, "height": 22.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,8.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 43.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 41.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 6.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Fork_Groove_Flange", "shape": "Annular Flange", "length": 86.0, "width": 86.0, "height": 6.0 }
+        }
+    }
+}

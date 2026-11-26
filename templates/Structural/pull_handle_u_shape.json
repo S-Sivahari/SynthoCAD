@@ -1,0 +1,46 @@
+{
+  "final_name": "Pull_Handle_U_Shape",
+  "final_shape": "U-shape pull handle bar with two parallel legs and crossbar grip",
+  "units": "mm",
+  "_template_category": "Structural/hardware",
+  "_editable_parameters": {
+    "handle_span": 120.0,
+    "leg_length": 60.0,
+    "bar_diameter": 12.0,
+    "mount_pad_od": 22.0,
+    "mount_pad_height": 8.0
+  },
+  "_engineering_note": "U-bar pull handle for enclosure doors, instrument panels, and machine guards. Stainless steel or zinc-plated bar stock bent. Mounting pads (bosses) with M5 through-holes. ELESA / Norelem catalogue equivalent.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [-60.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 6.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 120.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Crossbar Grip", "shape": "Cylinder", "length": 12.0, "width": 120.0, "height": 12.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-60.0, -6.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 6.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 60.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Left Leg", "shape": "Cylinder", "length": 12.0, "width": 12.0, "height": 60.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [60.0, -6.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 6.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 60.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Right Leg", "shape": "Cylinder", "length": 12.0, "width": 12.0, "height": 60.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-60.0, -6.0, 60.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 11.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 8.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Left Mounting Boss", "shape": "Solid Disc", "length": 22.0, "width": 22.0, "height": 8.0}
+    },
+    "part_5": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [60.0, -6.0, 60.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 11.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 8.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Right Mounting Boss", "shape": "Solid Disc", "length": 22.0, "width": 22.0, "height": 8.0}
+    }
+  }
+}

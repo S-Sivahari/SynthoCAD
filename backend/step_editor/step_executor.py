@@ -275,66 +275,48 @@ def _get_action_from_llm(prompt: str, features: dict, provider: str = 'gemini') 
                 f"{len(features.get('planes', []))} planes")
 
     system_prompt = f"""You must output ONLY the raw JSON array. No explanation, no markdown, no prose.
-    You are a CAD editing assistant mapping user text directly to a geometric operation.
-    Given this dictionary of existing geometric features in the model:
-    {context_str}
-    
-    And the user's edit prompt:
-    "{prompt}"
-    
-    Return a strictly formatted JSON array of action objects. Support multiple faces if asked!
-    Supported actions:
-    
-    1. Resize a Hole (internal cylinder, e.g. bore/through-hole):
-    {{"action": "resize_hole", "face_id": "f5", "new_radius": 3.0}}
-    
-    2. Resize an external Shaft / Boss / Cylinder:
-    {{"action": "resize_hole", "face_id": "f10", "new_radius": 1.0}}
-    (Use the same action for both — the system detects hole vs shaft automatically.)
-    
-    3. Defeature (Delete a feature entirely):
-    {{"action": "defeature", "face_id": "f12"}}
-    
-    4. Extrude / Move a Planar Face (to change block dimensions, etc.):
-    {{"action": "extrude_face", "face_id": "f4", "distance": 5.0}}
-    (Positive distance pushes outward adding volume. Negative distance pushes inward cutting volume.)
-    
-    5. Reposition a Hole or Cylinder / Cone to a new XYZ location (keeps all other geometry):
-    {{"action": "reposition", "face_id": "f5", "new_location": [x, y, z]}}
-    The axis direction is preserved; only the centre position moves.
-    
-    6. Create a brand-new Cylinder or cylindrical Hole at any position:
-    {{"action": "create_cylinder", "location": [x, y, z], "axis": [0, 0, 1], "radius": 5.0, "height": 20.0, "is_hole": false}}
-    Set "is_hole": true to cut a hole, false to add a solid boss/cylinder.
-    
-    7. Create a brand-new Cone or conical Hole at any position:
-    {{"action": "create_cone", "location": [x, y, z], "axis": [0, 0, 1], "base_radius": 10.0, "top_radius": 0.0, "height": 15.0, "is_hole": false}}
-    "top_radius": 0.0 = sharp tip; >0 = frustum (truncated cone). Set "is_hole": true to cut.
-    
-    MULTI-OPERATION EXAMPLES — when the prompt mentions more than one change, always return
-    ALL operations as a single JSON array in execution order:
+You are an expert CAD geometric editing compiler. Your job is to translate the user's edit prompt into exact, deterministic geometric operations on the model features.
 
-    Example A — resize two faces:
-    [{{"action": "resize_hole", "face_id": "f3", "new_radius": 5.0}},
-     {{"action": "resize_hole", "face_id": "f9", "new_radius": 2.5}}]
+CRITICAL DIMENSIONAL RULES:
+1. RADIUS vs DIAMETER:
+   - When the user specifies "diameter", "dia", or "bore" (e.g. "diameter 10mm" or "10mm hole"), you MUST compute new_radius = diameter / 2.0 (e.g. 5.0).
+   - NEVER set new_radius equal to the diameter value. new_radius is always half of the diameter.
+2. RELATIVE vs ABSOLUTE CHANGES:
+   - If the user says "increase/decrease by X" or "make it X larger/smaller":
+     Look up the current radius/height of the target face in the features dictionary.
+     Compute: new_radius = current_radius +/- (X / 2 if diameter, else X).
+   - If the user says "set/change to X" or "make it X mm":
+     Set the absolute value directly (remembering radius = diameter / 2).
+3. FACE TARGETING:
+   - If the prompt names a specific face (e.g. 'f0', 'f3'), your action MUST use that exact "face_id".
+   - If the prompt does NOT name a face, examine the provided features (e.g. looking for is_hole: true, radius, coordinates) to select the closest matching face_id.
+4. PLANAR EXTRUSIONS:
+   - "extrude_face" takes "distance" in mm.
+   - Positive distance pushes outward (adds material / makes block longer/taller).
+   - Negative distance pushes inward (cuts material / makes block shorter/thinner).
 
-    Example B — resize then reposition:
-    [{{"action": "resize_hole", "face_id": "f3", "new_radius": 6.0}},
-     {{"action": "reposition", "face_id": "f3", "new_location": [10.0, 15.0, 0.0]}}]
+Existing features in the model:
+{context_str}
 
-    Example C — delete a feature, create a new cylinder, add a conical hole:
-    [{{"action": "defeature", "face_id": "f12"}},
-     {{"action": "create_cylinder", "location": [0, 0, 5], "axis": [0, 0, 1], "radius": 8.0, "height": 20.0, "is_hole": false}},
-     {{"action": "create_cone", "location": [0, 0, 25], "axis": [0, 0, 1], "base_radius": 8.0, "top_radius": 0.0, "height": 10.0, "is_hole": true}}]
+User's edit prompt:
+"{prompt}"
 
-    Example D — move a boss and extrude a face:
-    [{{"action": "reposition", "face_id": "f7", "new_location": [20.0, 0.0, 0.0]}},
-     {{"action": "extrude_face", "face_id": "f4", "distance": 5.0}}]
+Supported actions:
+1. Resize a Hole or Shaft / Cylinder:
+   {{"action": "resize_hole", "face_id": "f5", "new_radius": 3.0}}
+2. Defeature (Delete a hole, boss, or feature entirely):
+   {{"action": "defeature", "face_id": "f12"}}
+3. Extrude / Move a Planar Face (to change block length, height, or wall thickness):
+   {{"action": "extrude_face", "face_id": "f4", "distance": 5.0}}
+4. Reposition a Hole or Cylinder to a new XYZ location (keeps all other geometry):
+   {{"action": "reposition", "face_id": "f5", "new_location": [x, y, z]}}
+5. Create a brand-new Cylinder or cylindrical Hole:
+   {{"action": "create_cylinder", "location": [x, y, z], "axis": [0, 0, 1], "radius": 5.0, "height": 20.0, "is_hole": false}}
+6. Create a brand-new Cone:
+   {{"action": "create_cone", "location": [x, y, z], "axis": [0, 0, 1], "base_radius": 10.0, "top_radius": 0.0, "height": 15.0, "is_hole": false}}
 
-    CRITICAL: If the user describes N distinct changes, return EXACTLY N action objects in the array.
-    Never collapse multiple requested operations into one. Never omit any operation the user stated.
-    Output ONLY the raw JSON array. No markdown, no explanation, no prose.
-    """
+Output ONLY the raw JSON array.
+"""
     
     try:
         logger.info(f"[LLM] Calling {_provider_label}...")
@@ -393,6 +375,107 @@ def _face_ids_in_prompt(prompt: str) -> Set[str]:
     return {m.lower() for m in re.findall(r'\bf\d+\b', prompt, re.IGNORECASE)}
 
 
+def _enrich_features(features: dict) -> dict:
+    """Enrich feature representations so LLMs have clear radius, diameter, and dimensions."""
+    enriched = dict(features)
+    if "cylinders" in enriched:
+        new_cyls = []
+        for c in enriched["cylinders"]:
+            c_dict = dict(c)
+            r = float(c.get("radius_mm", 0.0))
+            c_dict["diameter_mm"] = round(r * 2.0, 4)
+            new_cyls.append(c_dict)
+        enriched["cylinders"] = new_cyls
+    return enriched
+
+
+def _validate_and_guard_actions(commands: List[dict], prompt: str, features: dict) -> List[dict]:
+    """
+    Deterministic post-processing guard against LLM hallucination in CAD edits:
+    1. Diameter vs. Radius correction:
+       If the prompt explicitly mentions 'diameter', 'dia', or 'bore' with a value X,
+       and the LLM set new_radius = X (forgetting that radius = diameter / 2),
+       auto-correct new_radius to X / 2.0.
+    2. Relative delta correction:
+       If the prompt specifies a delta like 'increase by 2mm' or 'enlarge by 1.5mm',
+       and the LLM set new_radius equal to the delta value rather than current + delta,
+       auto-correct new_radius to current_radius + delta.
+    3. Planar Extrusion sign enforcement:
+       If the prompt specifies reduction/shortening/cutting and distance > 0, negate it.
+       If the prompt specifies lengthening/extension/adding and distance < 0, make it positive.
+    """
+    guarded = []
+    cyls_map = {c["id"]: c for c in features.get("cylinders", [])}
+
+    for cmd in commands:
+        if not isinstance(cmd, dict):
+            continue
+        cmd_copy = dict(cmd)
+        action = cmd_copy.get("action")
+        face_id = cmd_copy.get("face_id")
+
+        if action == "resize_hole" and face_id in cyls_map:
+            cyl = cyls_map[face_id]
+            curr_r = float(cyl.get("radius_mm", 0.0))
+            new_r = float(cmd_copy.get("new_radius", curr_r))
+
+            # Guard 1: Stated Diameter Mixup (e.g., prompt says "10mm diameter" and LLM set new_radius=10.0)
+            dia_match = re.search(r'(?:diameter|dia|bore)\s*(?:is|of|=|:|\s)?\s*([0-9]+(?:\.[0-9]+)?)', prompt, re.I)
+            if dia_match:
+                stated_dia = float(dia_match.group(1))
+                if abs(new_r - stated_dia) < 1e-3 and stated_dia > 0:
+                    corrected_r = round(stated_dia / 2.0, 4)
+                    logger.info(
+                        f"[Guard] Corrected diameter->radius for {face_id}: prompt specified dia {stated_dia}mm, "
+                        f"adjusting new_radius from {new_r}mm to {corrected_r}mm"
+                    )
+                    cmd_copy["new_radius"] = corrected_r
+                    new_r = corrected_r
+
+            # Guard 2: Relative Delta (Increase / Decrease by X)
+            inc_match = re.search(r'\b(?:increase|enlarge|expand|grow|widen|bigger)\b.*?\b(?:by\s+)?([0-9]+(?:\.[0-9]+)?)\s*(?:mm)?\b', prompt, re.I)
+            dec_match = re.search(r'\b(?:decrease|shrink|narrow|reduce|smaller)\b.*?\b(?:by\s+)?([0-9]+(?:\.[0-9]+)?)\s*(?:mm)?\b', prompt, re.I)
+            is_dia_delta = bool(re.search(r'\b(?:diameter|dia|bore)\b', prompt, re.I))
+
+            if inc_match:
+                delta_val = float(inc_match.group(1))
+                delta_r = delta_val / 2.0 if is_dia_delta else delta_val
+                # If LLM returned the delta as the absolute radius, or failed to increase:
+                if abs(new_r - delta_val) < 1e-3 or abs(new_r - delta_r) < 1e-3 or new_r <= curr_r:
+                    corrected_r = round(curr_r + delta_r, 4)
+                    logger.info(
+                        f"[Guard] Corrected relative increase for {face_id}: current_r={curr_r}mm, delta={delta_r}mm, "
+                        f"updating new_radius from {new_r}mm to {corrected_r}mm"
+                    )
+                    cmd_copy["new_radius"] = corrected_r
+
+            elif dec_match:
+                delta_val = float(dec_match.group(1))
+                delta_r = delta_val / 2.0 if is_dia_delta else delta_val
+                if abs(new_r - delta_val) < 1e-3 or abs(new_r - delta_r) < 1e-3 or new_r >= curr_r:
+                    corrected_r = max(0.1, round(curr_r - delta_r, 4))
+                    logger.info(
+                        f"[Guard] Corrected relative decrease for {face_id}: current_r={curr_r}mm, delta={delta_r}mm, "
+                        f"updating new_radius from {new_r}mm to {corrected_r}mm"
+                    )
+                    cmd_copy["new_radius"] = corrected_r
+
+        elif action == "extrude_face":
+            dist = float(cmd_copy.get("distance", 0.0))
+            is_shrink = bool(re.search(r'\b(?:shorten|reduce|shrink|cut|decrease|remove|trim)\b', prompt, re.I))
+            is_expand = bool(re.search(r'\b(?:lengthen|extend|grow|increase|add|expand|longer|taller)\b', prompt, re.I))
+            if is_shrink and dist > 0:
+                logger.info(f"[Guard] Corrected extrude_face distance to negative for shrinkage: {dist} -> {-dist}")
+                cmd_copy["distance"] = -dist
+            elif is_expand and dist < 0:
+                logger.info(f"[Guard] Corrected extrude_face distance to positive for expansion: {dist} -> {abs(dist)}")
+                cmd_copy["distance"] = abs(dist)
+
+        guarded.append(cmd_copy)
+
+    return guarded
+
+
 def execute_edit_from_prompt(step_path: str, prompt: str, pre_analyzed_features: dict = None, provider: str = 'gemini') -> Dict[str, Any]:
     logger.info(f"[Pipeline] execute_edit_from_prompt: prompt={prompt!r}, step={step_path}")
 
@@ -403,6 +486,7 @@ def execute_edit_from_prompt(step_path: str, prompt: str, pre_analyzed_features:
         logger.info("[Pipeline] No pre-analyzed features -- running step_analyzer.analyze()")
         features = step_analyzer.analyze(step_path)
 
+    features = _enrich_features(features)
     all_cyls   = features.get("cylinders", [])
     all_planes = features.get("planes", [])
     face_count = features.get("face_count", 0)
@@ -424,7 +508,7 @@ def execute_edit_from_prompt(step_path: str, prompt: str, pre_analyzed_features:
         if not cyls_ctx and not planes_ctx:
             logger.warning(
                 f"[Pipeline] WARNING: face ID(s) {named_ids} were not found in "
-                f"cylinders or planes.  The face may be a cone/torus/other type. "
+                f"cylinders or planes. The face may be a cone/torus/other type. "
                 f"Available cylinder IDs: {[c['id'] for c in all_cyls[:20]]} ..."
             )
         simplified_features = {
@@ -455,9 +539,13 @@ def execute_edit_from_prompt(step_path: str, prompt: str, pre_analyzed_features:
         )
 
     commands = _get_action_from_llm(prompt, simplified_features, provider=provider)
-    logger.info(f"[Pipeline] LLM determined actions: {commands}")
+    logger.info(f"[Pipeline] LLM determined raw actions: {commands}")
 
-    return execute_action(step_path, commands, features)
+    # Guard and validate actions against dimensional hallucinations
+    guarded_commands = _validate_and_guard_actions(commands, prompt, features)
+    logger.info(f"[Pipeline] Guarded actions to execute: {guarded_commands}")
+
+    return execute_action(step_path, guarded_commands, features)
 
 
 def execute_action(step_path: str, commands: List[dict], original_features: dict) -> Dict[str, Any]:

@@ -18,16 +18,157 @@ from services.freecad_instance_generator import FreeCADInstanceGenerator
 from services.gemini_service import call_gemini
 from services.error_recovery_service import ErrorRecoveryService, RetryConfig, RetryableError
 from services.template_index import TemplateIndex
-from rag.provider import RAGProvider, RAGResult, NullRAGProvider
 from utils.errors import *
 from utils.logger import pipeline_logger
 from core import config
 from core.schema_loader import build_generation_prompt
 
 
+class NullRAGProvider:
+    """No-op retrieval provider used when the optional RAG package is absent."""
+
+    def is_ready(self) -> bool:
+        return False
+
+    def query(self, prompt: str, n_results: int = 3) -> list:
+        return []
+
+
+def _basic_shape_from_prompt(prompt: str) -> Optional[Dict[str, Any]]:
+    """Build a small, deterministic SCL model when Gemini cannot handle a basic shape."""
+    lower = prompt.lower()
+    is_tube = any(word in lower for word in ("tube", "pipe", "hollow cylinder"))
+    is_box = any(word in lower for word in ("box", "cube", "cuboid", "block", "rectangular plate"))
+    is_cylinder = any(word in lower for word in ("cylinder", "rod", "shaft", "pin"))
+    if not (is_tube or is_box or is_cylinder):
+        return None
+
+    number_re = re.compile(r"(?<![\d.])\d+(?:\.\d+)?")
+    unit_re = re.compile(r"\s*(millimeters?|mm|centimeters?|cm|inches?|in|meters?|m)\b", re.I)
+    factors = {
+        "mm": 1.0, "millimeter": 1.0, "millimeters": 1.0,
+        "cm": 10.0, "centimeter": 10.0, "centimeters": 10.0,
+        "in": 25.4, "inch": 25.4, "inches": 25.4,
+        "m": 1000.0, "meter": 1000.0, "meters": 1000.0,
+    }
+    raw = []
+    for match in number_re.finditer(prompt):
+        before = prompt[match.start() - 1] if match.start() else ""
+        if before.isalpha() and before.lower() != "x":
+            continue
+        unit_match = unit_re.match(prompt, match.end())
+        after_index = unit_match.end() if unit_match else match.end()
+        after = prompt[after_index:after_index + 1]
+        if after.isalpha() and after.lower() != "x":
+            continue
+        raw.append((float(match.group()), unit_match.group(1).lower() if unit_match else None))
+    if not raw:
+        return None
+
+    default_unit = next((unit for _, unit in raw if unit), "mm")
+    dims = [value * factors.get(unit or default_unit, 1.0) for value, unit in raw]
+
+    def labelled_value(labels: str) -> Optional[float]:
+        number = r"(?P<value>\d+(?:\.\d+)?)\s*(?P<unit>millimeters?|mm|centimeters?|cm|inches?|in|meters?|m)?"
+        candidates = (
+            re.search(rf"\b(?:{labels})\b\s*(?:is|of|=|:)?\s*{number}(?![A-Za-z])", lower, re.I),
+            re.search(rf"{number}\s*\b(?:{labels})\b", lower, re.I),
+        )
+        match = next((candidate for candidate in candidates if candidate), None)
+        if not match:
+            return None
+        unit = (match.group("unit") or default_unit).lower()
+        return float(match.group("value")) * factors.get(unit, 1.0)
+
+    def valid(value: Optional[float]) -> bool:
+        return value is not None and 0.1 <= value <= 10000.0
+
+    def fmt(value: float) -> str:
+        return f"{value:g}"
+
+    if is_tube:
+        outer = labelled_value(r"(?:outer\s*(?:diameter|dia)|od)")
+        inner = labelled_value(r"(?:inner\s*(?:diameter|dia)|id)")
+        outer_radius = labelled_value(r"outer\s*radius")
+        inner_radius = labelled_value(r"inner\s*radius")
+        height = labelled_value(r"(?:height|tall|high|length|long)")
+        if outer is None and outer_radius is not None: outer = outer_radius * 2
+        if inner is None and inner_radius is not None: inner = inner_radius * 2
+        if len(dims) >= 3:
+            outer = outer or dims[0]
+            inner = inner or dims[1]
+            height = height or dims[2]
+        if not all(valid(value) for value in (outer, inner, height)) or inner >= outer:
+            return None
+        shape, final_shape = "Tube", "Tube"
+        name = f"Tube_OD{fmt(outer)}_ID{fmt(inner)}_H{fmt(height)}"
+        profiles = [(outer / 2, "NewBodyFeatureOperation"), (inner / 2, "CutFeatureOperation")]
+    elif is_box:
+        if "cube" in lower and len(dims) == 1:
+            length = width = height = dims[0]
+        else:
+            length = labelled_value(r"(?:length|long)") or (dims[0] if dims else None)
+            width = labelled_value(r"(?:width|wide)") or (dims[1] if len(dims) > 1 else length)
+            height = labelled_value(r"(?:height|tall|high|thickness|thick)") or (dims[2] if len(dims) > 2 else None)
+        if not all(valid(value) for value in (length, width, height)):
+            return None
+        shape, final_shape = "Box", "Box"
+        name = f"Box_{fmt(length)}x{fmt(width)}x{fmt(height)}"
+        profiles = []
+    else:
+        radius = labelled_value(r"radius")
+        diameter = labelled_value(r"(?:diameter|dia)")
+        height = labelled_value(r"(?:height|tall|high|length|long)")
+        if radius is None and diameter is not None: radius = diameter / 2
+        if radius is None and dims: radius = dims[0] / 2
+        if height is None and len(dims) > 1: height = dims[1]
+        if not valid(radius) or not valid(height):
+            return None
+        shape, final_shape = "Cylinder", "Cylinder"
+        name = f"Cylinder_D{fmt(radius * 2)}_H{fmt(height)}"
+        profiles = [(radius, "NewBodyFeatureOperation")]
+
+    parts: Dict[str, Any] = {}
+    part_count = 2 if is_tube else 1
+    for index in range(part_count):
+        part: Dict[str, Any] = {
+            "coordinate_system": {"Euler Angles": [0, 0, 0], "Translation Vector": [0, 0, 0]},
+            "extrusion": {
+                "extrude_depth_towards_normal": height,
+                "extrude_depth_opposite_normal": 0,
+                "sketch_scale": 1,
+                "operation": profiles[index][1] if is_tube else "NewBodyFeatureOperation",
+            },
+        }
+        if is_box:
+            part["sketch"] = {"face_1": {"loop_1": {
+                "line_1": {"Start Point": [0, 0], "End Point": [length, 0]},
+                "line_2": {"Start Point": [length, 0], "End Point": [length, width]},
+                "line_3": {"Start Point": [length, width], "End Point": [0, width]},
+                "line_4": {"Start Point": [0, width], "End Point": [0, 0]},
+            }}}
+            description = {"length": length, "width": width, "height": height}
+        else:
+            radius = profiles[index][0] if is_tube else profiles[0][0]
+            part["sketch"] = {"face_1": {"loop_1": {"circle_1": {
+                "Center": [0, 0], "Radius": radius,
+            }}}}
+            description = {"length": radius * 2, "width": radius * 2, "height": height}
+        part["description"] = {"name": name, "shape": shape, **description}
+        parts[f"part_{index + 1}"] = part
+
+    return {
+        "final_name": name,
+        "final_shape": final_shape,
+        "description": f"{shape} generated from basic shape prompt in millimeters",
+        "units": "mm",
+        "parts": parts,
+    }
+
+
 class SynthoCadPipeline:
 
-    def __init__(self, rag_provider: Optional[RAGProvider] = None):
+    def __init__(self, rag_provider: Optional[Any] = None):
         self.prompt_validator = PromptValidator()
         self.generator = CadQueryGenerator
         self.param_extractor = ParameterExtractor()
@@ -147,7 +288,10 @@ class SynthoCadPipeline:
 
                 validation2 = validate_json_detailed(json_data)
                 if not validation2["valid"]:
-                    self.logger.warning(f"Retry still has errors: {validation2['errors']}")
+                    raise JSONGenerationError(
+                        "Gemini returned invalid CAD JSON after retry: "
+                        + "; ".join(validation2["errors"][:5])
+                    )
 
             if validation.get("warnings"):
                 self.logger.info(f"JSON warnings: {validation['warnings']}")
@@ -423,10 +567,25 @@ class SynthoCadPipeline:
 
         try:
             self.validate_prompt(prompt)
+            generation_mode = "gemini"
+            try:
+                json_data = self.generate_json_from_prompt(prompt)
+            except JSONGenerationError as exc:
+                json_data = _basic_shape_from_prompt(prompt)
+                if json_data is None:
+                    raise
+                generation_mode = "basic_shape_fallback"
+                self.logger.warning(
+                    "Gemini generation failed; using the built-in basic shape "
+                    "generator for %s (%s)",
+                    json_data.get("final_shape", "shape"),
+                    exc,
+                )
 
-            json_data = self.generate_json_from_prompt(prompt)
-
-            return self.process_from_json(json_data, open_freecad=open_freecad)
+            result = self.process_from_json(json_data, open_freecad=open_freecad)
+            if result.get("status") == "success":
+                result["generation_mode"] = generation_mode
+            return result
 
         except NotImplementedError as e:
             return {"status": "error", "error": {"code": "NOT_IMPLEMENTED", "message": str(e)}}

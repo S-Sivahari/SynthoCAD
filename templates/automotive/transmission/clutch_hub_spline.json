@@ -1,0 +1,22 @@
+{
+    "final_name": "Clutch_Hub_Spline",
+    "final_shape": "ATX Multi-Disc Clutch Hub with Internal Splines",
+    "units": "mm",
+    "_template_category": "automotive/transmission",
+    "_editable_parameters": { "hub_od": 110.0, "hub_id": 36.0, "hub_height": 55.0, "drum_flange_od": 120.0, "drum_flange_thickness": 6.0 },
+    "_engineering_note": "Automatic transmission clutch hub. External teeth carry clutch disc internal tangs. Integral drum flange bolts or welds to drum shell. Center bore splined to shaft member.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 55.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 18.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 55.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Hub_Cylinder", "shape": "Thick Annular Cylinder", "length": 110.0, "width": 110.0, "height": 55.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,55.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 60.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 55.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 6.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Drum_Flange_Ring", "shape": "Annular Flange", "length": 120.0, "width": 120.0, "height": 6.0 }
+        }
+    }
+}

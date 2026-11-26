@@ -1,0 +1,99 @@
+{
+    "final_name": "Fuel_Injector_Body",
+    "final_shape": "Port Fuel Injector",
+    "units": "mm",
+    "_template_category": "automotive/engine",
+    "_editable_parameters": {
+        "body_diameter": 14.5,
+        "body_length": 60.0,
+        "connector_width": 18.0,
+        "connector_height": 22.0,
+        "tip_diameter": 9.5,
+        "tip_length": 14.0,
+        "o_ring_groove_depth": 1.8
+    },
+    "_engineering_note": "Bosch-style EV1/EV6 port fuel injector body. Cylindrical body with electrical connector block, tip with O-ring grooves for manifold seal. Flow rate not modeled. Simplified geometry for layout / packaging.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [0.0, 0.0, 0.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 7.25 }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 60.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "NewBodyFeatureOperation"
+            },
+            "description": {
+                "name": "Injector_Body",
+                "shape": "Cylinder",
+                "length": 14.5,
+                "width": 14.5,
+                "height": 60.0
+            }
+        },
+        "part_2": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [-9.0, -7.25, 28.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "line_1": { "Start Point": [0.0, 0.0], "End Point": [18.0, 0.0] },
+                        "line_2": { "Start Point": [18.0, 0.0], "End Point": [18.0, 22.0] },
+                        "line_3": { "Start Point": [18.0, 22.0], "End Point": [0.0, 22.0] },
+                        "line_4": { "Start Point": [0.0, 22.0], "End Point": [0.0, 0.0] }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 14.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "JoinFeatureOperation"
+            },
+            "description": {
+                "name": "Electrical_Connector_Block",
+                "shape": "Rectangular Block",
+                "length": 18.0,
+                "width": 22.0,
+                "height": 14.0
+            }
+        },
+        "part_3": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [0.0, 0.0, -14.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 4.75 }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 14.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "JoinFeatureOperation"
+            },
+            "description": {
+                "name": "Injector_Tip",
+                "shape": "Cylinder",
+                "length": 9.5,
+                "width": 9.5,
+                "height": 14.0
+            }
+        }
+    }
+}

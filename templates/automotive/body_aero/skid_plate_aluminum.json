@@ -1,0 +1,40 @@
+{
+  "final_name": "Skid_Plate_Aluminum",
+  "final_shape": "Flat aluminium underbody skid plate with stiffening ribs and four corner bolt pattern",
+  "units": "mm",
+  "_template_category": "automotive/body_aero",
+  "_editable_parameters": {
+    "plate_length": 600.0,
+    "plate_width": 400.0,
+    "plate_thickness": 4.0,
+    "rib_height": 10.0,
+    "rib_thickness": 3.0
+  },
+  "_engineering_note": "Underbody protection skid plate in 5052-H32 or 6061-T6 aluminium. Bolted to chassis rails with rubber isolators. Longitudinal ribs add bending rigidity. Protects sump oil pan and transmission from rock strikes.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 600.0, "Y": 400.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 4.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Main Plate", "shape": "Flat Rectangular Plate", "length": 600.0, "width": 400.0, "height": 4.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [100.0, 0.0, 4.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 3.0, "Y": 400.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 10.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Left Stiffening Rib", "shape": "Rectangular Rib", "length": 3.0, "width": 400.0, "height": 10.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [300.0, 0.0, 4.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 3.0, "Y": 400.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 10.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Centre Stiffening Rib", "shape": "Rectangular Rib", "length": 3.0, "width": 400.0, "height": 10.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [500.0, 0.0, 4.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 3.0, "Y": 400.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 10.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Right Stiffening Rib", "shape": "Rectangular Rib", "length": 3.0, "width": 400.0, "height": 10.0}
+    }
+  }
+}

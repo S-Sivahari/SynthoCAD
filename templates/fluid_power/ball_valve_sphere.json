@@ -1,0 +1,27 @@
+{
+  "final_name": "Ball_Valve_Sphere",
+  "final_shape": "Spherical ball valve closure element with through bore and shaft flats",
+  "units": "mm",
+  "_template_category": "fluid_power",
+  "_editable_parameters": {
+    "ball_diameter": 40.0,
+    "through_bore": 20.0,
+    "shaft_flat_width": 12.0,
+    "shaft_flat_height": 6.0
+  },
+  "_engineering_note": "Ball valve spherical closure member. 90-degree rotation fully opens or closes bore. Seats seal against ball surface. Shaft flats engage operator handle/actuator. Chromium-plated brass or stainless steel.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 20.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 40.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Ball Body", "shape": "Sphere (cylinder envelope)", "length": 40.0, "width": 40.0, "height": 40.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 10.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 40.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Through Bore", "shape": "Cylinder Cut", "length": 20.0, "width": 20.0, "height": 40.0}
+    }
+  }
+}

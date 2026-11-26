@@ -1,0 +1,28 @@
+{
+    "final_name": "Output_Shaft",
+    "final_shape": "Transmission Output Shaft",
+    "units": "mm",
+    "_template_category": "automotive/transmission",
+    "_editable_parameters": { "shaft_od": 35.0, "shaft_length": 340.0, "spline_od": 42.0, "spline_length": 55.0, "rear_bearing_journal_od": 45.0, "yoke_pilot_od": 30.0 },
+    "_engineering_note": "Manual transmission output (mainshaft) rear section. Exits case into tailshaft housing. Splined rear end accepts output yoke or slip yoke for driveshaft coupling.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 17.5 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 340.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Shaft_Body", "shape": "Solid Cylinder", "length": 35.0, "width": 35.0, "height": 340.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,280.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 21.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 17.5 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 55.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Spline_Section", "shape": "Splined Cylinder", "length": 42.0, "width": 42.0, "height": 55.0 }
+        },
+        "part_3": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,260.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 22.5 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 17.5 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 20.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Rear_Bearing_Journal", "shape": "Bearing Journal", "length": 45.0, "width": 45.0, "height": 20.0 }
+        }
+    }
+}

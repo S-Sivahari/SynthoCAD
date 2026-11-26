@@ -1,0 +1,41 @@
+{
+  "final_name": "Camlock_Coupler",
+  "final_shape": "Cam-and-groove coupler body with female socket, two cam arms and coupling groove",
+  "units": "mm",
+  "_template_category": "fluid_power",
+  "_editable_parameters": {
+    "body_od": 58.0,
+    "body_length": 50.0,
+    "bore_diameter": 50.0,
+    "tail_length": 30.0,
+    "hose_barb_od": 55.0,
+    "cam_arm_width": 12.0
+  },
+  "_engineering_note": "Cam-lock (Type C) female coupler. Cam arms engage groove on male adapter. Quarter-turn locks. Used for quick-disconnect dry or wet connections in fluid transfer. Aluminium, brass or stainless.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 29.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 25.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 50.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Coupler Body", "shape": "Annular Cylinder", "length": 58.0, "width": 58.0, "height": 50.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 50.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 27.5}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 25.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Hose Tail", "shape": "Annular Cylinder (barbed)", "length": 55.0, "width": 55.0, "height": 30.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [29.0, -6.0, 12.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 18.0, "Y": 12.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 24.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Cam Arm Left", "shape": "Rectangular Tab", "length": 18.0, "width": 12.0, "height": 24.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-47.0, -6.0, 12.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 18.0, "Y": 12.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 24.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Cam Arm Right", "shape": "Rectangular Tab", "length": 18.0, "width": 12.0, "height": 24.0}
+    }
+  }
+}

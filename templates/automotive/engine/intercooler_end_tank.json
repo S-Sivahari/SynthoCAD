@@ -1,0 +1,29 @@
+{
+  "final_name": "Intercooler_End_Tank",
+  "final_shape": "Rectangular end tank box with central inlet/outlet tube port for charge-air cooler",
+  "units": "mm",
+  "_template_category": "automotive/engine",
+  "_editable_parameters": {
+    "tank_width": 80.0,
+    "tank_height": 60.0,
+    "tank_depth": 50.0,
+    "wall_thickness": 3.0,
+    "port_od": 50.0,
+    "port_length": 30.0
+  },
+  "_engineering_note": "Intercooler end tank distributes compressed charge air across core tubes. Cast aluminium, pressure-rated to 2.5 bar. Port is typical 50mm turbo pipe OD.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 80.0, "Y": 60.0}}, "loop_2": {"Rectangle": {"X": 74.0, "Y": 54.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 50.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "End Tank Box", "shape": "Hollow Rectangular Box", "length": 80.0, "width": 60.0, "height": 50.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 50.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 25.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Charge Air Port", "shape": "Cylinder", "length": 50.0, "width": 50.0, "height": 30.0}
+    }
+  }
+}

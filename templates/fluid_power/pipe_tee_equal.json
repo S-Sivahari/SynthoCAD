@@ -1,0 +1,27 @@
+{
+  "final_name": "Pipe_Tee_Equal",
+  "final_shape": "Equal-diameter T-junction pipe tee with three socket ends",
+  "units": "mm",
+  "_template_category": "fluid_power",
+  "_editable_parameters": {
+    "pipe_od": 60.0,
+    "pipe_wall": 3.5,
+    "run_length": 120.0,
+    "branch_length": 60.0
+  },
+  "_engineering_note": "Equal tee (equal-bore branch). Branch is perpendicular to run centre-line. Used for flow splitting or combining. Butt-weld, socket-weld, or threaded ends. Carbon steel ASTM A234 or PVC.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [0.0, 60.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 30.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 26.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 120.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Run Pipe", "shape": "Annular Cylinder", "length": 60.0, "width": 60.0, "height": 120.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 60.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 30.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 26.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 60.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Branch Pipe", "shape": "Annular Cylinder", "length": 60.0, "width": 60.0, "height": 60.0}
+    }
+  }
+}

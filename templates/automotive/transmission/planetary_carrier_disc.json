@@ -1,0 +1,40 @@
+{
+    "final_name": "Planetary_Carrier_Disc",
+    "final_shape": "ATX Planet Carrier Spider Disc",
+    "units": "mm",
+    "_template_category": "automotive/transmission",
+    "_editable_parameters": { "carrier_od": 148.0, "carrier_id": 30.0, "disc_thickness": 14.0, "pinion_pin_pcd": 98.0, "pinion_pin_dia": 20.0, "num_pinions": 4 },
+    "_engineering_note": "Automatic transmission planet carrier front retainer disc. Pinion pin bores locate planet pinion shafts. Center bore splined to output or reaction member.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 74.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 15.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 14.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Carrier_Disc", "shape": "Annular Disc", "length": 148.0, "width": 148.0, "height": 14.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [49.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 10.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 14.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation" },
+            "description": { "name": "Pinion_Pin_Bore_1", "shape": "Circular Through Hole", "length": 20.0, "width": 20.0, "height": 14.0 }
+        },
+        "part_3": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [-49.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 10.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 14.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation" },
+            "description": { "name": "Pinion_Pin_Bore_2", "shape": "Circular Through Hole", "length": 20.0, "width": 20.0, "height": 14.0 }
+        },
+        "part_4": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,49.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 10.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 14.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation" },
+            "description": { "name": "Pinion_Pin_Bore_3", "shape": "Circular Through Hole", "length": 20.0, "width": 20.0, "height": 14.0 }
+        },
+        "part_5": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,-49.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 10.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 14.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation" },
+            "description": { "name": "Pinion_Pin_Bore_4", "shape": "Circular Through Hole", "length": 20.0, "width": 20.0, "height": 14.0 }
+        }
+    }
+}

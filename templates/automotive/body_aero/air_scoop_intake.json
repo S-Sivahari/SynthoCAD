@@ -1,0 +1,29 @@
+{
+  "final_name": "Air_Scoop_Intake",
+  "final_shape": "NACA or ram-air intake scoop with flat base, diverging rectangular duct body, and mounting lip flange",
+  "units": "mm",
+  "_template_category": "automotive/body_aero",
+  "_editable_parameters": {
+    "inlet_width": 80.0,
+    "inlet_height": 40.0,
+    "outlet_width": 120.0,
+    "outlet_height": 60.0,
+    "scoop_length": 200.0,
+    "wall_thickness": 3.0
+  },
+  "_engineering_note": "Hood or bonnet ram-air intake scoop. Diverging duct increases static pressure (ram pressure recovery). Moulded fibreglass or ABS/PP. Sealed to air box or induction system. Exit area > inlet area (diffuser ratio 1.5:1 typical).",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 80.0, "Y": 40.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 200.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.5, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Scoop Duct Body", "shape": "Diverging Rectangular Duct", "length": 80.0, "width": 40.0, "height": 200.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-10.0, -3.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 100.0, "Y": 3.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 200.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Base Mounting Lip Flange", "shape": "Flat Flange Strip", "length": 100.0, "width": 3.0, "height": 200.0}
+    }
+  }
+}

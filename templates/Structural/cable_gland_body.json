@@ -1,0 +1,34 @@
+{
+  "final_name": "Cable_Gland_Body",
+  "final_shape": "Cable gland body with compression clamping nut, cable entry bore, and panel mounting thread",
+  "units": "mm",
+  "_template_category": "Structural/hardware",
+  "_editable_parameters": {
+    "gland_body_od": 20.0,
+    "gland_thread_od": 16.0,
+    "panel_thread_length": 10.0,
+    "nut_af": 22.0,
+    "cable_bore": 8.0
+  },
+  "_engineering_note": "PG or M-thread cable gland for sealed electrical cable entry. Tightening the cap nut compresses an elastomeric seal around cable OD. IP68 rated. Nylon PA or brass. PG13.5 accepts cables 7-12mm diameter.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 10.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 24.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Gland Body", "shape": "Solid Cylinder", "length": 20.0, "width": 20.0, "height": 24.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-11.0, -11.0, 24.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 22.0, "Y": 22.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 10.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Clamping Nut Hex", "shape": "Hex Nut Body", "length": 22.0, "width": 22.0, "height": 10.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 4.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 34.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Cable Through Bore", "shape": "Cylindrical Through-bore", "length": 8.0, "width": 8.0, "height": 34.0}
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+    "final_name": "Slip_Yoke_Spline",
+    "final_shape": "Transmission Slip Yoke",
+    "units": "mm",
+    "_template_category": "automotive/drivetrain",
+    "_editable_parameters": { "spline_od": 34.0, "spline_length": 80.0, "yoke_width": 82.0, "yoke_ear_height": 60.0, "ear_thickness": 12.0, "trunnion_bore": 28.0 },
+    "_engineering_note": "Slip yoke slides on transmission output shaft spline to accommodate driveshaft plunge. Integral U-joint yoke at outer end. Internal spline with grease groove. Seal rides on outer OD.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 22.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 17.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 80.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Spline_Tube", "shape": "Hollow Cylinder", "length": 44.0, "width": 44.0, "height": 80.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [-41.0,0.0,80.0] },
+            "sketch": { "face_1": { "loop_1": { "line_1": { "Start Point": [0.0,0.0], "End Point": [82.0,0.0] }, "line_2": { "Start Point": [82.0,0.0], "End Point": [82.0,60.0] }, "line_3": { "Start Point": [82.0,60.0], "End Point": [0.0,60.0] }, "line_4": { "Start Point": [0.0,60.0], "End Point": [0.0,0.0] } } } },
+            "extrusion": { "extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Yoke_Ear_1", "shape": "Rectangular Ear", "length": 82.0, "width": 60.0, "height": 12.0 }
+        }
+    }
+}

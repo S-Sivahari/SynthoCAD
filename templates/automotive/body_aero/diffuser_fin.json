@@ -1,0 +1,35 @@
+{
+  "final_name": "Diffuser_Fin",
+  "final_shape": "Underbody diffuser fin blade with angled flat profile and two attachment tab feet",
+  "units": "mm",
+  "_template_category": "automotive/body_aero",
+  "_editable_parameters": {
+    "fin_height": 60.0,
+    "fin_length": 400.0,
+    "fin_thickness": 3.0,
+    "tab_width": 20.0,
+    "tab_length": 40.0,
+    "tab_thickness": 5.0
+  },
+  "_engineering_note": "Rear underbody diffuser vertical fin. Separates flow channels, preventing lateral cross-flow to improve diffuser efficiency and downforce. Carbon fibre or glass-filled PA66. Angle swept rearward for diffuser expansion ratio.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 3.0, "Y": 60.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 400.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Fin Blade", "shape": "Thin Tall Plate", "length": 3.0, "width": 60.0, "height": 400.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-8.5, -5.0, 20.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 20.0, "Y": 5.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 40.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Front Attachment Tab", "shape": "Flat Tab", "length": 20.0, "width": 5.0, "height": 40.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-8.5, -5.0, 340.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 20.0, "Y": 5.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 40.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Rear Attachment Tab", "shape": "Flat Tab", "length": 20.0, "width": 5.0, "height": 40.0}
+    }
+  }
+}

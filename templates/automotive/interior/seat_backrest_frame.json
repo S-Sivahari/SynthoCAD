@@ -1,0 +1,40 @@
+{
+  "final_name": "Seat_Backrest_Frame",
+  "final_shape": "Rectangular seat back frame with top cross rail, two side tubes, and lumbar cross brace",
+  "units": "mm",
+  "_template_category": "automotive/interior",
+  "_editable_parameters": {
+    "frame_width": 440.0,
+    "frame_height": 550.0,
+    "tube_od": 25.0,
+    "tube_wall": 2.0,
+    "recline_hub_od": 50.0
+  },
+  "_engineering_note": "Steel seat backrest structural frame. Tubular steel or stamped construction. Side tubes terminate in recline mechanism hubs connecting to seat cushion frame. Head restraint guides welded to top rail. FMVSS 202a whiplash performance.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 550.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 12.5}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 10.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 440.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Top Cross Rail", "shape": "Annular Tube", "length": 25.0, "width": 25.0, "height": 440.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 12.5}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 10.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 550.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Left Side Tube", "shape": "Annular Tube", "length": 25.0, "width": 25.0, "height": 550.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [440.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 12.5}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 10.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 550.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Right Side Tube", "shape": "Annular Tube", "length": 25.0, "width": 25.0, "height": 550.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 220.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 3.0, "Y": 25.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 440.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Lumbar Cross Brace", "shape": "Flat Strip", "length": 3.0, "width": 25.0, "height": 440.0}
+    }
+  }
+}

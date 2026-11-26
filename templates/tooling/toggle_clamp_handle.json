@@ -1,0 +1,29 @@
+{
+  "final_name": "Toggle_Clamp_Handle",
+  "final_shape": "Curved lever arm handle for toggle clamp with pivot bore and clamping bar slot",
+  "units": "mm",
+  "_template_category": "tooling",
+  "_editable_parameters": {
+    "arm_length": 110.0,
+    "arm_width": 18.0,
+    "arm_thickness": 6.0,
+    "pivot_bore": 8.0,
+    "clamp_slot_width": 8.0,
+    "clamp_slot_length": 20.0
+  },
+  "_engineering_note": "Toggle clamp lever arm (handle). Pivots on base ear boss. Slotted end connects to clamping bar via adjustable pin. Over-centre geometry provides locking action at full closure. Press-formed steel.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 110.0, "Y": 18.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 6.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Lever Arm", "shape": "Flat Bar", "length": 110.0, "width": 18.0, "height": 6.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [100.0, 5.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 8.0, "Y": 20.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 6.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Clamp Bar Slot", "shape": "Rectangular Cut", "length": 8.0, "width": 20.0, "height": 6.0}
+    }
+  }
+}

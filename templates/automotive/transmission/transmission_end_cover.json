@@ -1,0 +1,22 @@
+{
+    "final_name": "Transmission_End_Cover",
+    "final_shape": "Transmission Tail Housing End Plate",
+    "units": "mm",
+    "_template_category": "automotive/transmission",
+    "_editable_parameters": { "plate_od": 180.0, "shaft_bore_dia": 48.0, "plate_thickness": 12.0, "bolt_pcd": 155.0, "num_bolts": 8 },
+    "_engineering_note": "Rear end plate / tail housing cover sealing the transmission output bore. Output shaft passes through central bore. Locates rear output bearing. Bolts to main case.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 90.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 24.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Cover_Plate", "shape": "Annular Plate", "length": 180.0, "width": 180.0, "height": 12.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,12.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 28.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 24.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 15.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Bearing_Register_Boss", "shape": "Annular Boss", "length": 56.0, "width": 56.0, "height": 15.0 }
+        }
+    }
+}

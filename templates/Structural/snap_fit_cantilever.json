@@ -1,0 +1,29 @@
+{
+  "final_name": "Snap_Fit_Cantilever",
+  "final_shape": "Cantilever snap-fit beam with tapered deflection arm and retention hook head",
+  "units": "mm",
+  "_template_category": "Structural/plastics",
+  "_editable_parameters": {
+    "beam_length": 12.0,
+    "beam_width": 5.0,
+    "beam_thickness_root": 2.0,
+    "beam_thickness_tip": 0.8,
+    "hook_height": 1.5,
+    "hook_depth": 1.2
+  },
+  "_engineering_note": "Cantilever snap-fit latch moulded into enclosure or cover. Undercut hook on free end engages receptor edge. Tapered beam reduces von-Mises stress concentration at root. POM or PA66 for fatigue resistance. 2% strain rule for deflection limit.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 5.0, "Y": 2.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 0.4, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Cantilever Beam", "shape": "Tapered Flat Beam", "length": 5.0, "width": 2.0, "height": 12.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 12.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 5.0, "Y": 1.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 1.2, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Retention Hook", "shape": "Rectangular Undercut Hook", "length": 5.0, "width": 1.5, "height": 1.2}
+    }
+  }
+}

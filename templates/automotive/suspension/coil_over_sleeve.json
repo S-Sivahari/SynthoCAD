@@ -1,0 +1,28 @@
+{
+  "final_name": "Coil_Over_Sleeve",
+  "final_shape": "Threaded aluminium coil-over spring perch sleeve for ride height adjustment",
+  "units": "mm",
+  "_template_category": "automotive/suspension",
+  "_editable_parameters": {
+    "sleeve_od": 60.0,
+    "sleeve_id": 54.0,
+    "sleeve_length": 70.0,
+    "thread_pitch": 2.0,
+    "lock_ring_width": 12.0
+  },
+  "_engineering_note": "Coil-over spring collar threads onto damper tube. Rotating collar changes spring preload and ride height. Lock ring prevents collar rotation under vibration. Anodised 6061 aluminium.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 30.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 27.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 70.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Spring Collar", "shape": "Annular Cylinder (threaded)", "length": 60.0, "width": 60.0, "height": 70.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 58.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 32.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 27.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Lock Ring", "shape": "Annular Disc (lock ring)", "length": 64.0, "width": 64.0, "height": 12.0}
+    }
+  }
+}

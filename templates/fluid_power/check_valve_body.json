@@ -1,0 +1,28 @@
+{
+  "final_name": "Check_Valve_Body",
+  "final_shape": "Inline check valve body with threaded inlet/outlet ports and internal spring seat bore",
+  "units": "mm",
+  "_template_category": "fluid_power",
+  "_editable_parameters": {
+    "body_od": 32.0,
+    "body_length": 70.0,
+    "port_thread_od": 16.0,
+    "bore_diameter": 18.0,
+    "spring_bore": 12.0
+  },
+  "_engineering_note": "Inline check valve allows flow in one direction only. Spring-loaded poppet lifts off seat at cracking pressure. Brass or stainless steel body. BSP or NPT threaded ends.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 16.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 70.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Valve Body", "shape": "Solid Cylinder", "length": 32.0, "width": 32.0, "height": 70.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 9.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 60.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Flow Bore", "shape": "Cylinder Cut", "length": 18.0, "width": 18.0, "height": 60.0}
+    }
+  }
+}

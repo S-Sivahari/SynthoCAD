@@ -1,0 +1,28 @@
+{
+    "final_name": "Torque_Converter_Pilot_Hub",
+    "final_shape": "Torque Converter Pilot Hub",
+    "units": "mm",
+    "_template_category": "automotive/drivetrain",
+    "_editable_parameters": { "pilot_od": 38.0, "pilot_length": 22.0, "body_od": 65.0, "body_length": 18.0, "stud_bolt_circle": 58.0, "num_studs": 3, "stud_hole_diameter": 10.0, "bore_diameter": 22.0 },
+    "_engineering_note": "Torque converter nose hub that pilots into crankshaft center bore. Three or four bolt holes attach to flexplate. Center bore pilots on crankshaft snout. Brazed or welded to torque converter front cover.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 32.5 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 11.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 18.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Body_Disc", "shape": "Annular Disc", "length": 65.0, "width": 65.0, "height": 18.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,-22.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 19.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 11.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 22.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Pilot_Nose", "shape": "Hollow Cylinder", "length": 38.0, "width": 38.0, "height": 22.0 }
+        },
+        "part_3": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [29.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 5.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 18.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation" },
+            "description": { "name": "Bolt_Hole", "shape": "Through Hole", "length": 10.0, "width": 10.0, "height": 18.0 }
+        }
+    }
+}

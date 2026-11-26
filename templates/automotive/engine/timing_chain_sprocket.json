@@ -1,0 +1,111 @@
+{
+    "final_name": "Timing_Chain_Sprocket_24T",
+    "final_shape": "Timing Sprocket",
+    "units": "mm",
+    "_template_category": "automotive/engine",
+    "_editable_parameters": {
+        "num_teeth": 24,
+        "pitch_diameter": 97.0,
+        "outer_diameter": 104.0,
+        "root_diameter": 89.0,
+        "bore_diameter": 28.0,
+        "hub_diameter": 50.0,
+        "face_width": 12.0,
+        "hub_length": 18.0,
+        "keyway_width": 8.0,
+        "keyway_depth": 3.5
+    },
+    "_engineering_note": "Camshaft timing sprocket, 24 teeth for 3/8in chain pitch. Hub with woodruff key slot. Bore to suit camshaft snout. Tooth profile simplified as rectangular protrusions from root circle.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [0.0, 0.0, 0.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 44.5 }
+                    },
+                    "loop_2": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 14.0 }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 12.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "NewBodyFeatureOperation"
+            },
+            "description": {
+                "name": "Sprocket_Disc",
+                "shape": "Annular Disc",
+                "length": 89.0,
+                "width": 89.0,
+                "height": 12.0
+            }
+        },
+        "part_2": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [44.5, -4.0, 0.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "line_1": { "Start Point": [0.0, 0.0], "End Point": [7.5, 0.0] },
+                        "line_2": { "Start Point": [7.5, 0.0], "End Point": [7.5, 8.0] },
+                        "line_3": { "Start Point": [7.5, 8.0], "End Point": [0.0, 8.0] },
+                        "line_4": { "Start Point": [0.0, 8.0], "End Point": [0.0, 0.0] }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 12.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "JoinFeatureOperation"
+            },
+            "post_processing": [
+                { "type": "fillet", "radius": 1.5, "edge_selector": "all_vertical" }
+            ],
+            "description": {
+                "name": "Sample_Tooth",
+                "shape": "Sprocket Tooth",
+                "length": 7.5,
+                "width": 8.0,
+                "height": 12.0
+            }
+        },
+        "part_3": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [0.0, 0.0, 12.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 25.0 }
+                    },
+                    "loop_2": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 14.0 }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 18.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "JoinFeatureOperation"
+            },
+            "description": {
+                "name": "Hub",
+                "shape": "Cylindrical Hub",
+                "length": 50.0,
+                "width": 50.0,
+                "height": 18.0
+            }
+        }
+    }
+}

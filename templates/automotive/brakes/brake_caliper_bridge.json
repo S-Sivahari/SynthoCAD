@@ -1,0 +1,35 @@
+{
+  "final_name": "Brake_Caliper_Bridge",
+  "final_shape": "Twin-piston fixed brake caliper bridge body with central rotor slot and hydraulic crossover passage",
+  "units": "mm",
+  "_template_category": "automotive/brakes",
+  "_editable_parameters": {
+    "caliper_width": 90.0,
+    "caliper_height": 80.0,
+    "caliper_length": 130.0,
+    "piston_bore": 44.0,
+    "rotor_slot_width": 32.0,
+    "bridge_wall": 8.0
+  },
+  "_engineering_note": "Fixed (opposed-piston) caliper straddles the rotor. Central bridge slot accepts disc. Twin piston bores on each side. Hydraulic crossover drilling links inboard/outboard circuits. Aluminium alloy.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 130.0, "Y": 80.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 90.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Caliper Body Block", "shape": "Rectangular Block", "length": 130.0, "width": 80.0, "height": 90.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 29.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 130.0, "Y": 80.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 32.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Rotor Slot", "shape": "Rectangular Cut", "length": 130.0, "width": 80.0, "height": 32.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [40.0, 90.0, 20.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 22.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Piston Bore Outer", "shape": "Cylinder Cut", "length": 44.0, "width": 44.0, "height": 30.0}
+    }
+  }
+}

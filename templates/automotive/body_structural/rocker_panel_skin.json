@@ -1,0 +1,34 @@
+{
+  "final_name": "Rocker_Panel_Skin",
+  "final_shape": "Outer rocker sill panel skin with box section and lower pinch weld flange along door aperture",
+  "units": "mm",
+  "_template_category": "automotive/body_structural",
+  "_editable_parameters": {
+    "rocker_length": 1200.0,
+    "rocker_height": 90.0,
+    "rocker_depth": 60.0,
+    "sheet_thickness": 0.8,
+    "flange_width": 16.0
+  },
+  "_engineering_note": "Body-in-white outer rocker/sill panel. Cosmetic outer skin plus inner stiffener form a closed box. Lower pinch weld closes underbody. Critical for torsional rigidity. Typically visible below door sill in production vehicles.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 0.8, "Y": 90.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 1200.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Outer Skin Face", "shape": "Tall Thin Sheet", "length": 0.8, "width": 90.0, "height": 1200.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.8, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 60.0, "Y": 0.8}}}},
+      "extrusion": {"extrude_depth_towards_normal": 1200.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Bottom Soffit", "shape": "Horizontal Strip", "length": 60.0, "width": 0.8, "height": 1200.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.8, -16.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 16.0, "Y": 0.8}}}},
+      "extrusion": {"extrude_depth_towards_normal": 1200.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Lower Pinch Weld Flange", "shape": "Weld Flange Strip", "length": 16.0, "width": 0.8, "height": 1200.0}
+    }
+  }
+}

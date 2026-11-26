@@ -1,0 +1,35 @@
+{
+  "final_name": "Door_Hinge_Pivot",
+  "final_shape": "Door hinge body with two cylindrical barrel knuckles and two flat mounting plates at 90 degrees",
+  "units": "mm",
+  "_template_category": "automotive/body_structural",
+  "_editable_parameters": {
+    "plate_width": 50.0,
+    "plate_height": 80.0,
+    "plate_thickness": 4.0,
+    "barrel_od": 16.0,
+    "barrel_length": 30.0,
+    "pin_od": 8.0
+  },
+  "_engineering_note": "Door hinge for passenger car. Two knuckle barrels sandwich a centre leaf knuckle on a common pin (removed-able or pressed). Body-side and door-side plates have oblong holes for vertical/fore-aft adjustment. Zinc-plated or stainless.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 50.0, "Y": 80.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 4.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Body-Side Mounting Plate", "shape": "Flat Bracket Plate", "length": 50.0, "width": 80.0, "height": 4.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [50.0, 80.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 50.0, "Y": 80.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 4.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Door-Side Mounting Plate", "shape": "Flat Bracket Plate", "length": 50.0, "width": 80.0, "height": 4.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [46.0, 25.0, 4.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 8.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Knuckle Barrel", "shape": "Cylinder", "length": 16.0, "width": 16.0, "height": 30.0}
+    }
+  }
+}

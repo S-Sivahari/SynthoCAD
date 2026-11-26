@@ -1,0 +1,33 @@
+{
+  "final_name": "Enclosure_Wall",
+  "final_shape": "Flat rectangular sheet metal enclosure wall panel with lip bend edges",
+  "units": "mm",
+  "_template_category": "Structural/enclosure",
+  "_editable_parameters": {
+    "panel_width": 300.0,
+    "panel_height": 200.0,
+    "sheet_thickness": 2.0,
+    "lip_depth": 15.0
+  },
+  "_engineering_note": "Sheet metal enclosure side wall. 90-degree lip bends on all four edges form flange for jointing to adjacent panels. 2mm mild steel, zinc-plated or powder-coated. IP54 rated when sealed with gasket.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 300.0, "Y": 200.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 2.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Main Panel", "shape": "Flat Sheet", "length": 300.0, "width": 200.0, "height": 2.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 2.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 300.0, "Y": 15.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 15.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Bottom Lip Flange", "shape": "Bent Flange Strip", "length": 300.0, "width": 15.0, "height": 15.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 185.0, 2.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 300.0, "Y": 15.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 15.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Top Lip Flange", "shape": "Bent Flange Strip", "length": 300.0, "width": 15.0, "height": 15.0}
+    }
+  }
+}

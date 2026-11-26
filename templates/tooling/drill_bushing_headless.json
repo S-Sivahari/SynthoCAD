@@ -1,0 +1,20 @@
+{
+  "final_name": "Drill_Bushing_Headless",
+  "final_shape": "Headless press-fit drill bushing cylinder with precise bore for drill guidance",
+  "units": "mm",
+  "_template_category": "tooling",
+  "_editable_parameters": {
+    "bushing_od": 16.0,
+    "bushing_id": 10.5,
+    "bushing_length": 20.0
+  },
+  "_engineering_note": "Hardened press-fit drill bushing per ISO 4247 / ANSI B94.33. OD pressed into jig plate bore. ID gives drill guidance and minimises run-out. Hardened and ground to h6/H7 tolerance. Standard drill sizes from 1.5mm to 25mm.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 8.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 5.25}}}},
+      "extrusion": {"extrude_depth_towards_normal": 20.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Drill Bushing Body", "shape": "Annular Cylinder", "length": 16.0, "width": 16.0, "height": 20.0}
+    }
+  }
+}

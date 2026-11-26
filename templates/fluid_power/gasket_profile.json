@@ -1,0 +1,20 @@
+{
+  "final_name": "Gasket_Profile",
+  "final_shape": "Flat annular gasket blank with inner and outer diameters for face sealing",
+  "units": "mm",
+  "_template_category": "fluid_power",
+  "_editable_parameters": {
+    "gasket_od": 80.0,
+    "gasket_id": 42.0,
+    "gasket_thickness": 2.0
+  },
+  "_engineering_note": "Cut gasket blank for pipe flanges, valve bodies, and end covers. Material: rubber, compressed fibre (CAF), PTFE, spiral wound metallic. Thickness 0.5-3mm typical. Bolt circle pattern holes can be added.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 40.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 21.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 2.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Gasket Blank", "shape": "Flat Annular Disc", "length": 80.0, "width": 80.0, "height": 2.0}
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "final_name": "Impact_Absorber_Foam",
+  "final_shape": "Rectangular block of energy-absorbing expanded polypropylene foam for bumper crash management",
+  "units": "mm",
+  "_template_category": "automotive/body_aero",
+  "_editable_parameters": {
+    "block_length": 1100.0,
+    "block_width": 100.0,
+    "block_height": 80.0
+  },
+  "_engineering_note": "EPP or EPS foam crash absorber sits between bumper skin and steel cross-beam. Deforms progressively at low-speed impact to absorb energy before permanent beam deformation. Conforms to RCAR/IIHS low-speed bumper standards. Density typically 25–50 g/L.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 1100.0, "Y": 80.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 100.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Foam Absorber Block", "shape": "Rectangular Prism Block", "length": 1100.0, "width": 80.0, "height": 100.0}
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+    "final_name": "Wheel_Hub_5x114_3",
+    "final_shape": "Wheel Hub 5-Bolt",
+    "units": "mm",
+    "_template_category": "automotive/drivetrain",
+    "_editable_parameters": { "hub_flange_diameter": 130.0, "hub_body_diameter": 65.0, "hub_body_length": 60.0, "bearing_bore": 35.0, "stud_circle_diameter": 114.3, "stud_count": 5, "stud_hole_diameter": 14.3, "center_bore": 60.1 },
+    "_engineering_note": "Front or rear wheel hub, 5x114.3 bolt pattern (Toyota/Honda standard). Pressed wheel studs. Bearing inner race press-fit on hub barrel. Center bore 60.1mm for hub-centric fit.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 65.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 30.05 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 16.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Flange_Disc", "shape": "Annular Disc", "length": 130.0, "width": 130.0, "height": 16.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,16.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 32.5 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 17.5 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 60.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Hub_Barrel", "shape": "Hollow Cylinder", "length": 65.0, "width": 65.0, "height": 60.0 }
+        },
+        "part_3": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [57.15,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 7.15 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 16.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation" },
+            "description": { "name": "Stud_Hole", "shape": "Through Hole", "length": 14.3, "width": 14.3, "height": 16.0 }
+        }
+    }
+}

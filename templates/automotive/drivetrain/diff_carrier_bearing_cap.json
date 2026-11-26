@@ -1,0 +1,41 @@
+{
+    "final_name": "Diff_Carrier_Bearing_Cap",
+    "final_shape": "Differential Carrier Bearing Cap",
+    "units": "mm",
+    "_template_category": "automotive/drivetrain",
+    "_editable_parameters": { "cap_width": 80.0, "cap_height": 55.0, "cap_thickness": 28.0, "bearing_bore_diameter": 65.0, "bolt_hole_diameter": 12.0, "bolt_spacing": 55.0 },
+    "_engineering_note": "Differential carrier bearing cap. Bolts to differential housing to retain carrier bearing outer race. Precision line-bored with housing. Matched set - must not be mixed between housings.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": {
+                "loop_1": {
+                    "line_1": { "Start Point": [0.0,0.0], "End Point": [80.0,0.0] },
+                    "arc_1": { "Start Point": [80.0,0.0], "End Point": [80.0,55.0], "Center Point": [40.0,27.5] },
+                    "line_2": { "Start Point": [80.0,55.0], "End Point": [0.0,55.0] },
+                    "arc_2": { "Start Point": [0.0,55.0], "End Point": [0.0,0.0], "Center Point": [40.0,27.5] }
+                }
+            } },
+            "extrusion": { "extrude_depth_towards_normal": 28.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Cap_Body", "shape": "Arch-shaped Block", "length": 80.0, "width": 55.0, "height": 28.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [40.0,27.5,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 32.5 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 28.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation" },
+            "description": { "name": "Bearing_Bore", "shape": "Semi-circular Bore", "length": 65.0, "width": 65.0, "height": 28.0 }
+        },
+        "part_3": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [12.5,10.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 6.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 28.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation" },
+            "description": { "name": "Bolt_Hole_L", "shape": "Through Hole", "length": 12.0, "width": 12.0, "height": 28.0 }
+        },
+        "part_4": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [67.5,10.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 6.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 28.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation" },
+            "description": { "name": "Bolt_Hole_R", "shape": "Through Hole", "length": 12.0, "width": 12.0, "height": 28.0 }
+        }
+    }
+}

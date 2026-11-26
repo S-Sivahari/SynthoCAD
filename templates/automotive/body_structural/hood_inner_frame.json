@@ -1,0 +1,34 @@
+{
+  "final_name": "Hood_Inner_Frame",
+  "final_shape": "Hood inner panel brace frame with central spine and two lateral sub-spines",
+  "units": "mm",
+  "_template_category": "automotive/body_structural",
+  "_editable_parameters": {
+    "hood_length": 900.0,
+    "hood_width": 1400.0,
+    "spine_height": 30.0,
+    "spine_width": 40.0,
+    "sheet_thickness": 0.7
+  },
+  "_engineering_note": "Hood inner reinforcement panel that adds stiffness to the outer skin. Hat-section spinal bead down centre with lateral beams. Bonded and spot-welded to outer panel, forming closed cells. Critical for pedestrian impact deformation management.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 40.0, "Y": 0.7}}}},
+      "extrusion": {"extrude_depth_towards_normal": 900.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Central Spine", "shape": "Flat Strip Beam", "length": 40.0, "width": 0.7, "height": 900.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [0.0, 0.7, 200.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 40.0, "Y": 0.7}}}},
+      "extrusion": {"extrude_depth_towards_normal": 1400.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Front Cross Brace", "shape": "Flat Strip Beam", "length": 40.0, "width": 0.7, "height": 1400.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [0.0, 0.7, 700.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 40.0, "Y": 0.7}}}},
+      "extrusion": {"extrude_depth_towards_normal": 1400.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Rear Cross Brace", "shape": "Flat Strip Beam", "length": 40.0, "width": 0.7, "height": 1400.0}
+    }
+  }
+}

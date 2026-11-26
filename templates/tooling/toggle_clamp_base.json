@@ -1,0 +1,35 @@
+{
+  "final_name": "Toggle_Clamp_Base",
+  "final_shape": "Flat base plate body of a toggle clamp with pivot ear bosses and mounting bolt slots",
+  "units": "mm",
+  "_template_category": "tooling",
+  "_editable_parameters": {
+    "base_length": 90.0,
+    "base_width": 38.0,
+    "base_thickness": 8.0,
+    "ear_height": 22.0,
+    "ear_width": 8.0,
+    "pivot_bore": 8.0
+  },
+  "_engineering_note": "Toggle clamp base for horizontal hold-down or pull-action clamp. Pivot ears accept the lever arm. Slots for M6/M8 mounting bolts. Investment cast and machined CI or pressed steel. Refer to DE-STA-CO series for standard sizes.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 90.0, "Y": 38.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 8.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Base Plate", "shape": "Flat Rectangular Plate", "length": 90.0, "width": 38.0, "height": 8.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-4.0, -19.0, 8.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 8.0, "Y": 38.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 22.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Left Pivot Ear", "shape": "Rectangular Ear Boss", "length": 8.0, "width": 38.0, "height": 22.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-4.0, -19.0, 8.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 8.0, "Y": 38.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 22.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Right Pivot Ear", "shape": "Rectangular Ear Boss", "length": 8.0, "width": 38.0, "height": 22.0}
+    }
+  }
+}

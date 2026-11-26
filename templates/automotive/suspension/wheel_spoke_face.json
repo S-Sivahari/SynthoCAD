@@ -1,0 +1,22 @@
+{
+  "final_name": "Wheel_Spoke_Face",
+  "final_shape": "Circular wheel face disc with five spokes and central hub bore",
+  "units": "mm",
+  "_template_category": "automotive/suspension",
+  "_editable_parameters": {
+    "face_diameter": 432.0,
+    "face_thickness": 8.0,
+    "hub_bore": 68.0,
+    "spoke_width": 45.0,
+    "spoke_count": 5
+  },
+  "_engineering_note": "Alloy wheel spoke face (centre disc) welded or cast with barrel. Hub bore centred on wheel axis. Spoke windows reduce mass. PCD (bolt circle) accepts wheel bolts/studs.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 216.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 34.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 8.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Wheel Face Disc", "shape": "Annular Disc (spoke pattern)", "length": 432.0, "width": 432.0, "height": 8.0}
+    }
+  }
+}

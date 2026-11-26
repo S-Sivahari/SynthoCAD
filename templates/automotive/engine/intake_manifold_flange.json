@@ -1,0 +1,129 @@
+{
+    "final_name": "Intake_Manifold_Flange",
+    "final_shape": "Intake Manifold Runner Flange",
+    "units": "mm",
+    "_template_category": "automotive/engine",
+    "_editable_parameters": {
+        "flange_length": 160.0,
+        "flange_width": 50.0,
+        "flange_thickness": 14.0,
+        "port_width": 38.0,
+        "port_height": 42.0,
+        "bolt_hole_diameter": 9.0,
+        "bolt_pattern_x": 130.0,
+        "bolt_pattern_y": 10.0
+    },
+    "_engineering_note": "4-cylinder inline intake manifold head-flange face. Single port shown; full manifold would pattern for all cylinders. Cast aluminum. Port opening matches cylinder head intake port.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [0.0, 0.0, 0.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "line_1": { "Start Point": [0.0, 0.0], "End Point": [160.0, 0.0] },
+                        "line_2": { "Start Point": [160.0, 0.0], "End Point": [160.0, 50.0] },
+                        "line_3": { "Start Point": [160.0, 50.0], "End Point": [0.0, 50.0] },
+                        "line_4": { "Start Point": [0.0, 50.0], "End Point": [0.0, 0.0] }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 14.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "NewBodyFeatureOperation"
+            },
+            "description": {
+                "name": "Flange_Plate",
+                "shape": "Rectangular Flange",
+                "length": 160.0,
+                "width": 50.0,
+                "height": 14.0
+            }
+        },
+        "part_2": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [61.0, 4.0, 0.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "line_1": { "Start Point": [0.0, 0.0], "End Point": [38.0, 0.0] },
+                        "line_2": { "Start Point": [38.0, 0.0], "End Point": [38.0, 42.0] },
+                        "line_3": { "Start Point": [38.0, 42.0], "End Point": [0.0, 42.0] },
+                        "line_4": { "Start Point": [0.0, 42.0], "End Point": [0.0, 0.0] }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 14.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "CutFeatureOperation"
+            },
+            "description": {
+                "name": "Runner_Port",
+                "shape": "Rectangular Port Opening",
+                "length": 38.0,
+                "width": 42.0,
+                "height": 14.0
+            }
+        },
+        "part_3": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [15.0, 25.0, 0.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 4.5 }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 14.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "CutFeatureOperation"
+            },
+            "description": {
+                "name": "Bolt_Hole_Left",
+                "shape": "Through Hole",
+                "length": 9.0,
+                "width": 9.0,
+                "height": 14.0
+            }
+        },
+        "part_4": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [145.0, 25.0, 0.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 4.5 }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 14.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "CutFeatureOperation"
+            },
+            "description": {
+                "name": "Bolt_Hole_Right",
+                "shape": "Through Hole",
+                "length": 9.0,
+                "width": 9.0,
+                "height": 14.0
+            }
+        }
+    }
+}

@@ -1,0 +1,28 @@
+{
+  "final_name": "Star_Knob_Female",
+  "final_shape": "Five-point star knob with central female threaded through-bore",
+  "units": "mm",
+  "_template_category": "Structural/hardware",
+  "_editable_parameters": {
+    "knob_od": 50.0,
+    "knob_thickness": 22.0,
+    "thread_size": "M8",
+    "bore_od": 8.5,
+    "lobe_count": 5
+  },
+  "_engineering_note": "Ergonomic star/lobe knob for tool-free adjustment. Female threaded insert pressed into bore. Thermoplastic (PA66 or ABS) moulding. Five lobes for high torque grip. ELESA / Norelem GN 5337 equivalent.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 25.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 22.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Knob Body", "shape": "Solid Cylinder", "length": 50.0, "width": 50.0, "height": 22.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 4.25}}}},
+      "extrusion": {"extrude_depth_towards_normal": 22.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Female Thread Bore", "shape": "Cylindrical Through-bore", "length": 8.5, "width": 8.5, "height": 22.0}
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "final_name": "Slot_Tab_Connection",
+  "final_shape": "Press-fit slot and tab joint connector with rectangular tab projection and mating slot receptor",
+  "units": "mm",
+  "_template_category": "Structural/plastics",
+  "_editable_parameters": {
+    "tab_width": 12.0,
+    "tab_height": 8.0,
+    "tab_thickness": 2.0,
+    "base_width": 30.0,
+    "base_height": 20.0,
+    "base_thickness": 3.0
+  },
+  "_engineering_note": "Slot-and-tab interlocking joint for sheet metal or laser-cut panels, flat-pack assemblies, and PCB enclosures. Tab inserts into matching slot and may be peened, glued, or left press-fit. Common in cardboard and acrylic laser projects.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 30.0, "Y": 20.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 3.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Base Panel Element", "shape": "Flat Rectangular Panel", "length": 30.0, "width": 20.0, "height": 3.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [9.0, 20.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 12.0, "Y": 8.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 3.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Tab Projection", "shape": "Rectangular Tab", "length": 12.0, "width": 8.0, "height": 3.0}
+    }
+  }
+}

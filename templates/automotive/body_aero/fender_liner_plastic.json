@@ -1,0 +1,28 @@
+{
+  "final_name": "Fender_Liner_Plastic",
+  "final_shape": "Wheel arch inner liner tray with ribbed surface and clip/bolt mounting flange edge",
+  "units": "mm",
+  "_template_category": "automotive/body_aero",
+  "_editable_parameters": {
+    "liner_radius": 380.0,
+    "liner_width": 200.0,
+    "shell_thickness": 3.5,
+    "flange_width": 20.0,
+    "flange_thickness": 4.0
+  },
+  "_engineering_note": "Wheel arch mud/stone guard liner. Moulded PP or PET felt sandwich. Reduces stone impact noise and protects wiring/brake hoses in wheel arch. Clip and screw attachment to inner wing. Sacrificial — OEM part number varies by model.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 380.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 376.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 200.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Arch Liner Shell", "shape": "Annular Curved Shell", "length": 760.0, "width": 760.0, "height": 200.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 400.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 380.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 4.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Mounting Flange Ring", "shape": "Annular Flange", "length": 800.0, "width": 800.0, "height": 4.0}
+    }
+  }
+}

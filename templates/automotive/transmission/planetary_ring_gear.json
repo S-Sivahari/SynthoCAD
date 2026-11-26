@@ -1,0 +1,22 @@
+{
+    "final_name": "Planetary_Ring_Gear",
+    "final_shape": "ATX Annulus Ring Gear",
+    "units": "mm",
+    "_template_category": "automotive/transmission",
+    "_editable_parameters": { "ring_od": 180.0, "ring_id": 156.0, "ring_height": 32.0, "drum_od": 185.0, "drum_height": 60.0 },
+    "_engineering_note": "Automatic transmission planetary annulus ring gear. Internal teeth mesh with planet pinions. Integral drum accepts multi-disc clutch pack. OD splined or smooth for reaction or driven.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 92.5 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 78.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 32.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Ring_Gear_Band", "shape": "Thick Annular Cylinder", "length": 185.0, "width": 185.0, "height": 32.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,32.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 92.5 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 85.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 60.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Clutch_Drum", "shape": "Cylindrical Drum Shell", "length": 185.0, "width": 185.0, "height": 60.0 }
+        }
+    }
+}

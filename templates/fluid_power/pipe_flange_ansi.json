@@ -1,0 +1,31 @@
+{
+  "final_name": "Pipe_Flange_ANSI",
+  "final_shape": "Circular ANSI/ASME pipe flange with raised face, bolt holes and bore",
+  "units": "mm",
+  "_template_category": "fluid_power",
+  "_editable_parameters": {
+    "pipe_bore": 50.0,
+    "flange_od": 152.0,
+    "flange_thickness": 19.0,
+    "raised_face_od": 73.0,
+    "raised_face_height": 2.0,
+    "bolt_circle_dia": 120.6,
+    "bolt_hole_dia": 15.9,
+    "bolt_count": 4
+  },
+  "_engineering_note": "ANSI B16.5 Class 150 slip-on or weld-neck flange for 2-inch pipe. Raised face provides gasket seating. 4×15.9mm bolt holes on 120.6mm PCD. Carbon steel or stainless variants.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 76.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 25.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 19.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Flange Body", "shape": "Annular Disc", "length": 152.0, "width": 152.0, "height": 19.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 19.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 36.5}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 25.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 2.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Raised Face", "shape": "Annular Disc (raised)", "length": 73.0, "width": 73.0, "height": 2.0}
+    }
+  }
+}

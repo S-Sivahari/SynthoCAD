@@ -1,0 +1,44 @@
+{
+    "final_name": "Piston_Pin_22x60",
+    "final_shape": "Wrist Pin",
+    "units": "mm",
+    "_template_category": "automotive/engine",
+    "_editable_parameters": {
+        "outer_diameter": 22.0,
+        "inner_diameter": 15.0,
+        "length": 60.0,
+        "chamfer_width": 1.0
+    },
+    "_engineering_note": "Full-floating hollow piston pin (wrist pin) for 86mm piston. Hardened steel tube, press-fit or snap-ring retained. Hollow to reduce reciprocating mass.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [0.0, 0.0, 0.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 11.0 }
+                    },
+                    "loop_2": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 7.5 }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 60.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "NewBodyFeatureOperation"
+            },
+            "description": {
+                "name": "Pin_Tube",
+                "shape": "Hollow Cylinder",
+                "length": 22.0,
+                "width": 22.0,
+                "height": 60.0
+            }
+        }
+    }
+}

@@ -1,0 +1,29 @@
+{
+  "final_name": "Latch_Draw_Toggle",
+  "final_shape": "Draw toggle latch body with hook jaw, pivot pin bore, and over-centre keeper tab",
+  "units": "mm",
+  "_template_category": "Structural/hardware",
+  "_editable_parameters": {
+    "body_length": 70.0,
+    "body_width": 28.0,
+    "body_thickness": 4.0,
+    "jaw_width": 10.0,
+    "jaw_height": 18.0,
+    "pivot_bore": 6.0
+  },
+  "_engineering_note": "Draw toggle latch for case lids, instrument enclosures, and toolbox latches. Over-centre action locks lid firmly shut. zinc-plated steel or 316ss for marine use. Adjustable keeper pin sets preload tension.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 70.0, "Y": 28.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 4.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Latch Body Plate", "shape": "Flat Rectangular Plate", "length": 70.0, "width": 28.0, "height": 4.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [60.0, 9.0, 4.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 10.0, "Y": 10.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 18.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Hook Jaw", "shape": "Rectangular Hook Projection", "length": 10.0, "width": 10.0, "height": 18.0}
+    }
+  }
+}

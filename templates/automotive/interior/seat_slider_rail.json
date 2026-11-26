@@ -1,0 +1,29 @@
+{
+  "final_name": "Seat_Slider_Rail",
+  "final_shape": "Fore-aft seat adjustment slider rail pair with upper slide channel and lower floor mount track",
+  "units": "mm",
+  "_template_category": "automotive/interior",
+  "_editable_parameters": {
+    "rail_length": 280.0,
+    "upper_channel_width": 30.0,
+    "upper_channel_height": 18.0,
+    "lower_track_width": 40.0,
+    "lower_track_height": 20.0,
+    "wall_thickness": 2.5
+  },
+  "_engineering_note": "Seat fore-aft adjustment rail. Upper slider attached to seat cushion frame; lower track anchored to floor via cross-car bracket. Ball-bearing or roller slide system for smooth operation. Locking detent at 25mm pitch increments. FMVSS 207 restraint loading.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 40.0, "Y": 20.0}}, "loop_2": {"Rectangle": {"X": 35.0, "Y": 15.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 280.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Lower Floor Track", "shape": "Hollow Rectangular Rail", "length": 40.0, "width": 20.0, "height": 280.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [5.0, 20.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 30.0, "Y": 18.0}}, "loop_2": {"Rectangle": {"X": 25.0, "Y": 13.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 200.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Upper Slider Channel", "shape": "Hollow Rectangular Slider", "length": 30.0, "width": 18.0, "height": 200.0}
+    }
+  }
+}

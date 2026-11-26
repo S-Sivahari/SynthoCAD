@@ -1,0 +1,40 @@
+{
+  "final_name": "Master_Cylinder_Bore",
+  "final_shape": "Tandem master cylinder body with dual bore chambers and integral reservoir mount boss",
+  "units": "mm",
+  "_template_category": "automotive/brakes",
+  "_editable_parameters": {
+    "body_length": 160.0,
+    "body_diameter": 40.0,
+    "bore_diameter": 22.0,
+    "reservoir_boss_od": 32.0,
+    "push_rod_bore": 12.0
+  },
+  "_engineering_note": "Tandem master cylinder has primary and secondary circuits. Driver pushrod enters rear. Reservoir boss on top feeds both circuits. Aluminium or cast iron housing, honed alloy bore.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 20.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 160.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "MC Body", "shape": "Solid Cylinder", "length": 40.0, "width": 40.0, "height": 160.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 11.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 140.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Piston Bore", "shape": "Cylinder Cut", "length": 22.0, "width": 22.0, "height": 140.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 20.0, 40.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 16.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 22.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Reservoir Boss 1", "shape": "Cylinder Boss", "length": 32.0, "width": 32.0, "height": 22.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 20.0, 100.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 16.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 22.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Reservoir Boss 2", "shape": "Cylinder Boss", "length": 32.0, "width": 32.0, "height": 22.0}
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+    "final_name": "Balance_Shaft_90mm",
+    "final_shape": "Engine Balance Shaft",
+    "units": "mm",
+    "_template_category": "automotive/engine",
+    "_editable_parameters": { "total_length": 260.0, "journal_diameter": 28.0, "journal_width": 22.0, "eccentric_mass_diameter": 50.0, "eccentric_mass_width": 30.0, "eccentric_offset": 10.0, "gear_od": 40.0 },
+    "_engineering_note": "Counter-rotating balance shaft for 4-cylinder engine. Eccentric mass on shaft creates counterforce to secondary imbalance. Two journal bearings in block. Often gear- or chain-driven at 2x crank speed.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 14.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 260.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Shaft_Core", "shape": "Cylinder", "length": 28.0, "width": 28.0, "height": 260.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [10.0,0.0,100.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 25.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Eccentric_Mass", "shape": "Eccentric Cylinder", "length": 50.0, "width": 50.0, "height": 30.0 }
+        }
+    }
+}

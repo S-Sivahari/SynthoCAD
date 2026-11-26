@@ -1,0 +1,28 @@
+{
+  "final_name": "Tie_Rod_Sleeve",
+  "final_shape": "Threaded cylindrical tie rod adjustment sleeve with hex mid-section for toe adjustment",
+  "units": "mm",
+  "_template_category": "automotive/steering",
+  "_editable_parameters": {
+    "sleeve_length": 80.0,
+    "sleeve_od": 22.0,
+    "hex_width": 22.0,
+    "hex_length": 20.0,
+    "thread_od": 14.0
+  },
+  "_engineering_note": "Tie rod adjusting sleeve sets front toe angle. Rotating sleeve changes effective tie rod length. LH thread one end, RH thread other. Lock nut secures setting. Zinc-plated steel.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 11.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 80.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Sleeve Body", "shape": "Solid Cylinder (threaded)", "length": 22.0, "width": 22.0, "height": 80.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-11.0, -11.0, 30.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 22.0, "Y": 22.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 20.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Hex Middle", "shape": "Hexagonal Prism (square approx)", "length": 22.0, "width": 22.0, "height": 20.0}
+    }
+  }
+}

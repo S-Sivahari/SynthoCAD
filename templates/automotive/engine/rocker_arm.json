@@ -1,0 +1,73 @@
+{
+    "final_name": "Rocker_Arm_OHV",
+    "final_shape": "OHV Rocker Arm",
+    "units": "mm",
+    "_template_category": "automotive/engine",
+    "_editable_parameters": {
+        "rocker_ratio": 1.6,
+        "pivot_bore_diameter": 14.0,
+        "valve_contact_radius": 8.0,
+        "pushrod_socket_diameter": 8.5,
+        "arm_length": 65.0,
+        "arm_height": 16.0,
+        "arm_thickness": 12.0
+    },
+    "_engineering_note": "Stamped or forged OHV rocker arm. Pivot bore in center, valve tip contact at one end, pushrod socket at other. Rocker ratio 1.6:1 (pushrod side shorter). Simplified as a rectangular beam with end features.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [0.0, 0.0, 0.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "line_1": { "Start Point": [0.0, 0.0], "End Point": [65.0, 0.0] },
+                        "line_2": { "Start Point": [65.0, 0.0], "End Point": [65.0, 16.0] },
+                        "line_3": { "Start Point": [65.0, 16.0], "End Point": [0.0, 16.0] },
+                        "line_4": { "Start Point": [0.0, 16.0], "End Point": [0.0, 0.0] }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 12.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "NewBodyFeatureOperation"
+            },
+            "description": {
+                "name": "Rocker_Arm_Body",
+                "shape": "Rectangular Arm",
+                "length": 65.0,
+                "width": 16.0,
+                "height": 12.0
+            }
+        },
+        "part_2": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [25.0, 8.0, 0.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 7.0 }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 12.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "CutFeatureOperation"
+            },
+            "description": {
+                "name": "Pivot_Bore",
+                "shape": "Through Hole",
+                "length": 14.0,
+                "width": 14.0,
+                "height": 12.0
+            }
+        }
+    }
+}

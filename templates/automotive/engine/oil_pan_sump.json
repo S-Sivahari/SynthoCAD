@@ -1,0 +1,103 @@
+{
+    "final_name": "Oil_Pan_Sump",
+    "final_shape": "Engine Oil Pan",
+    "units": "mm",
+    "_template_category": "automotive/engine",
+    "_editable_parameters": {
+        "length": 380.0,
+        "width": 220.0,
+        "upper_flange_height": 10.0,
+        "sump_depth": 80.0,
+        "wall_thickness": 3.5,
+        "drain_plug_boss_diameter": 22.0,
+        "bolt_hole_diameter": 8.0,
+        "bolt_spacing": 60.0
+    },
+    "_engineering_note": "Pressed steel or cast aluminum engine oil pan. Two-piece construction: upper rail flanges to block, lower sump section. Drain plug boss at rear sump lowest point. Simplified as rectangular box with flanged upper rail.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [0.0, 0.0, 0.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "line_1": { "Start Point": [0.0, 0.0], "End Point": [380.0, 0.0] },
+                        "line_2": { "Start Point": [380.0, 0.0], "End Point": [380.0, 220.0] },
+                        "line_3": { "Start Point": [380.0, 220.0], "End Point": [0.0, 220.0] },
+                        "line_4": { "Start Point": [0.0, 220.0], "End Point": [0.0, 0.0] }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 10.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "NewBodyFeatureOperation"
+            },
+            "description": {
+                "name": "Flange_Rail",
+                "shape": "Rectangular Flange",
+                "length": 380.0,
+                "width": 220.0,
+                "height": 10.0
+            }
+        },
+        "part_2": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [20.0, 20.0, -80.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "line_1": { "Start Point": [0.0, 0.0], "End Point": [340.0, 0.0] },
+                        "line_2": { "Start Point": [340.0, 0.0], "End Point": [340.0, 180.0] },
+                        "line_3": { "Start Point": [340.0, 180.0], "End Point": [0.0, 180.0] },
+                        "line_4": { "Start Point": [0.0, 180.0], "End Point": [0.0, 0.0] }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 80.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "JoinFeatureOperation"
+            },
+            "description": {
+                "name": "Sump_Body",
+                "shape": "Rectangular Pan Body",
+                "length": 340.0,
+                "width": 180.0,
+                "height": 80.0
+            }
+        },
+        "part_3": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [60.0, 50.0, -80.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 11.0 }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 14.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "JoinFeatureOperation"
+            },
+            "description": {
+                "name": "Drain_Plug_Boss",
+                "shape": "Cylindrical Boss",
+                "length": 22.0,
+                "width": 22.0,
+                "height": 14.0
+            }
+        }
+    }
+}

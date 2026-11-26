@@ -1,0 +1,20 @@
+{
+  "final_name": "Butterfly_Valve_Disk",
+  "final_shape": "Thin circular butterfly valve disc with central shaft bore and rounded edge profile",
+  "units": "mm",
+  "_template_category": "fluid_power",
+  "_editable_parameters": {
+    "disc_diameter": 100.0,
+    "disc_thickness": 6.0,
+    "shaft_bore": 14.0
+  },
+  "_engineering_note": "Butterfly valve closure disc (wafer disc). When aligned with pipe axis: fully open. Rotated 90°: fully closed. Shaft passes through centre bore. Disc edge seals against resilient or metal seat ring. AISI 316 or ductile iron.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 50.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 7.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 6.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Butterfly Disc", "shape": "Annular Disc", "length": 100.0, "width": 100.0, "height": 6.0}
+    }
+  }
+}

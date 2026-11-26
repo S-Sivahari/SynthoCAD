@@ -1,0 +1,34 @@
+{
+  "final_name": "Hydraulic_End_Cap",
+  "final_shape": "Circular hydraulic cylinder end cap with central rod seal bore and port thread boss",
+  "units": "mm",
+  "_template_category": "fluid_power",
+  "_editable_parameters": {
+    "cap_od": 100.0,
+    "cap_thickness": 25.0,
+    "rod_bore": 52.0,
+    "port_boss_od": 28.0,
+    "port_boss_height": 15.0
+  },
+  "_engineering_note": "Front end cap (gland head) of hydraulic cylinder. Rod exits through seal bore. Port boss connects hydraulic line. Threads or flanged to barrel. Bronze-on-steel or integrated wiper seal.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 50.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 25.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "End Cap Disc", "shape": "Solid Cylinder", "length": 100.0, "width": 100.0, "height": 25.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 26.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 25.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Rod Seal Bore", "shape": "Cylinder Cut", "length": 52.0, "width": 52.0, "height": 25.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [0.0, 50.0, 12.5]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 14.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 15.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Port Boss", "shape": "Cylinder Boss", "length": 28.0, "width": 28.0, "height": 15.0}
+    }
+  }
+}

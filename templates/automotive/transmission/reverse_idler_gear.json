@@ -1,0 +1,22 @@
+{
+    "final_name": "Reverse_Idler_Gear",
+    "final_shape": "Transmission Reverse Idler Gear",
+    "units": "mm",
+    "_template_category": "automotive/transmission",
+    "_editable_parameters": { "gear_od": 72.0, "gear_id": 22.0, "gear_width": 22.0, "stub_shaft_od": 22.0, "stub_shaft_length": 80.0 },
+    "_engineering_note": "Reverse idler gear rotates freely on stub shaft pressed into case. Bridges input cluster and output shaft reverse gear to invert rotation direction.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 11.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 80.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Stub_Shaft", "shape": "Solid Cylinder", "length": 22.0, "width": 22.0, "height": 80.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,29.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 36.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 11.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 22.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Idler_Gear", "shape": "Spur Gear Disc", "length": 72.0, "width": 72.0, "height": 22.0 }
+        }
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "final_name": "Flywheel_130T_Ring_Gear",
+    "final_shape": "Flywheel with Ring Gear",
+    "units": "mm",
+    "_template_category": "automotive/drivetrain",
+    "_editable_parameters": { "outer_diameter": 320.0, "ring_gear_od": 325.0, "ring_gear_id": 305.0, "flywheel_thickness": 28.0, "crank_flange_diameter": 80.0, "crank_pilot_bore": 22.0, "num_crank_bolts": 6, "crank_bolt_circle": 60.0, "crank_bolt_hole_diameter": 10.0, "ring_gear_teeth": 130 },
+    "_engineering_note": "Cast iron flywheel with press-fit steel starter ring gear (130 teeth). Pressure plate mounting surface on face. Crank pilot bore accepts trans input shaft nose. Balanced to ISO 1940.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 160.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 11.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 28.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Flywheel_Body", "shape": "Annular Disc", "length": 320.0, "width": 320.0, "height": 28.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,26.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 162.5 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 152.5 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 14.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Starter_Ring_Gear", "shape": "Annular Ring Gear", "length": 325.0, "width": 325.0, "height": 14.0 }
+        },
+        "part_3": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [30.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 5.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 28.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation" },
+            "description": { "name": "Crank_Bolt_Hole", "shape": "Through Hole", "length": 10.0, "width": 10.0, "height": 28.0 }
+        }
+    }
+}

@@ -1,0 +1,35 @@
+{
+  "final_name": "Pitman_Arm_Splined",
+  "final_shape": "Short forged pitman arm with splined bore hub and drag link eye",
+  "units": "mm",
+  "_template_category": "automotive/steering",
+  "_editable_parameters": {
+    "arm_length": 150.0,
+    "arm_thickness": 20.0,
+    "arm_width": 35.0,
+    "spline_bore": 32.0,
+    "drag_link_eye_od": 30.0,
+    "drag_link_bore": 16.0
+  },
+  "_engineering_note": "Pitman arm on recirculating ball steering box. Splined hub clamps on gearbox output shaft. Drag link eye connects to steering linkage or tie rod. Acts as crank to translate shaft rotation to linear motion.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 150.0, "Y": 35.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 20.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Arm Body", "shape": "Flat Rectangular Arm", "length": 150.0, "width": 35.0, "height": 20.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-16.0, -16.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 25.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 16.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 20.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Splined Hub", "shape": "Annular Cylinder (splined)", "length": 50.0, "width": 50.0, "height": 20.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [134.0, -17.5, -5.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 15.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 8.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Drag Link Eye", "shape": "Annular Eye Boss", "length": 30.0, "width": 30.0, "height": 30.0}
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "final_name": "Gate_Valve_Wedge",
+  "final_shape": "Tapered gate valve wedge disc with stem T-slot and seating surface chamfer",
+  "units": "mm",
+  "_template_category": "fluid_power",
+  "_editable_parameters": {
+    "wedge_width": 80.0,
+    "wedge_height": 90.0,
+    "wedge_thickness": 22.0,
+    "taper_angle": 5.0,
+    "stem_slot_width": 18.0,
+    "stem_slot_depth": 14.0
+  },
+  "_engineering_note": "Gate valve wedge gate (disc) slides perpendicular to flow to open/close. Tapered seating faces minimise operating torque. T-slot at top engages stem nut. Resilient or metal seat variant. Bronze or cast iron.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 40.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 22.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Wedge Body", "shape": "Disc (wedge tapered)", "length": 80.0, "width": 80.0, "height": 22.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-9.0, 35.0, 4.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 18.0, "Y": 14.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 14.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Stem T-Slot", "shape": "Rectangular Cut", "length": 18.0, "width": 14.0, "height": 14.0}
+    }
+  }
+}

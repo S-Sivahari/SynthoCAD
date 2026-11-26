@@ -1,0 +1,106 @@
+{
+    "final_name": "Connecting_Rod_140mm",
+    "final_shape": "Engine Connecting Rod",
+    "units": "mm",
+    "_template_category": "automotive/engine",
+    "_editable_parameters": {
+        "center_to_center_length": 140.0,
+        "big_end_bore": 50.0,
+        "small_end_bore": 22.0,
+        "big_end_od": 66.0,
+        "small_end_od": 34.0,
+        "beam_width": 18.0,
+        "beam_height": 12.0,
+        "bolt_circle_radius": 28.0
+    },
+    "_engineering_note": "I-beam connecting rod, 140mm center-to-center. Big end splits at cap for assembly on crankpin. Small end uses bronze bushing for floating pin. Beam cross section simplified as rectangle; real rods are H/I profiled for weight optimization.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [0.0, 0.0, 0.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 33.0 }
+                    },
+                    "loop_2": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 25.0 }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 22.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "NewBodyFeatureOperation"
+            },
+            "description": {
+                "name": "Big_End_Ring",
+                "shape": "Annular Ring",
+                "length": 66.0,
+                "width": 66.0,
+                "height": 22.0
+            }
+        },
+        "part_2": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [-9.0, -140.0, 4.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "line_1": { "Start Point": [0.0, 0.0], "End Point": [18.0, 0.0] },
+                        "line_2": { "Start Point": [18.0, 0.0], "End Point": [18.0, 140.0] },
+                        "line_3": { "Start Point": [18.0, 140.0], "End Point": [0.0, 140.0] },
+                        "line_4": { "Start Point": [0.0, 140.0], "End Point": [0.0, 0.0] }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 14.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "JoinFeatureOperation"
+            },
+            "description": {
+                "name": "Rod_Beam",
+                "shape": "Rectangular Beam",
+                "length": 18.0,
+                "width": 140.0,
+                "height": 14.0
+            }
+        },
+        "part_3": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [0.0, -140.0, 0.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 17.0 }
+                    },
+                    "loop_2": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 11.0 }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 22.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "JoinFeatureOperation"
+            },
+            "description": {
+                "name": "Small_End_Ring",
+                "shape": "Annular Ring",
+                "length": 34.0,
+                "width": 34.0,
+                "height": 22.0
+            }
+        }
+    }
+}

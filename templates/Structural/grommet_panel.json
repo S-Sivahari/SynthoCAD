@@ -1,0 +1,34 @@
+{
+  "final_name": "Grommet_Panel",
+  "final_shape": "Rubber panel grommet with flat flange, annular barrel, and through-bore for cable or pipe pass-through",
+  "units": "mm",
+  "_template_category": "Structural/hardware",
+  "_editable_parameters": {
+    "flange_od": 28.0,
+    "flange_thickness": 3.0,
+    "barrel_od": 20.0,
+    "barrel_id": 14.0,
+    "barrel_length": 6.0
+  },
+  "_engineering_note": "Rubber or EPDM panel grommet snap-fitted into punched/drilled hole in sheet metal. Protects cable from sharp edge abrasion. Closed or open bore versions. BS 4J69 / DIN 40430 standard.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 14.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 7.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 3.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Top Flange", "shape": "Annular Flange Disc", "length": 28.0, "width": 28.0, "height": 3.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 3.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 10.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 7.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 6.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Barrel Body", "shape": "Annular Tube", "length": 20.0, "width": 20.0, "height": 6.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 9.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 14.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 7.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 3.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Bottom Retention Flange", "shape": "Annular Flange Disc", "length": 28.0, "width": 28.0, "height": 3.0}
+    }
+  }
+}

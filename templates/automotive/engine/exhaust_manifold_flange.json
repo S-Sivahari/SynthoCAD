@@ -1,0 +1,40 @@
+{
+    "final_name": "Exhaust_Manifold_Flange",
+    "final_shape": "Exhaust Manifold Header Flange",
+    "units": "mm",
+    "_template_category": "automotive/engine",
+    "_editable_parameters": { "flange_length": 170.0, "flange_width": 55.0, "flange_thickness": 12.0, "port_diameter": 36.0, "bolt_hole_diameter": 10.0 },
+    "_engineering_note": "4-cylinder exhaust manifold/header head flange. Four circular ports align with exhaust ports. Cast iron for manifold, laser-cut steel for headers.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "line_1": { "Start Point": [0.0,0.0], "End Point": [170.0,0.0] }, "line_2": { "Start Point": [170.0,0.0], "End Point": [170.0,55.0] }, "line_3": { "Start Point": [170.0,55.0], "End Point": [0.0,55.0] }, "line_4": { "Start Point": [0.0,55.0], "End Point": [0.0,0.0] } } } },
+            "extrusion": { "extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Flange_Plate", "shape": "Rectangular Flange", "length": 170.0, "width": 55.0, "height": 12.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [21.0,27.5,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 18.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation" },
+            "description": { "name": "Port_1", "shape": "Circular Port", "length": 36.0, "width": 36.0, "height": 12.0 }
+        },
+        "part_3": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [60.0,27.5,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 18.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation" },
+            "description": { "name": "Port_2", "shape": "Circular Port", "length": 36.0, "width": 36.0, "height": 12.0 }
+        },
+        "part_4": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [110.0,27.5,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 18.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation" },
+            "description": { "name": "Port_3", "shape": "Circular Port", "length": 36.0, "width": 36.0, "height": 12.0 }
+        },
+        "part_5": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [149.0,27.5,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 18.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation" },
+            "description": { "name": "Port_4", "shape": "Circular Port", "length": 36.0, "width": 36.0, "height": 12.0 }
+        }
+    }
+}

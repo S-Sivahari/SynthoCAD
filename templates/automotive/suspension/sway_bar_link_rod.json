@@ -1,0 +1,33 @@
+{
+  "final_name": "Sway_Bar_Link_Rod",
+  "final_shape": "Short cylindrical link rod with spherical rod-end eyes at both ends for sway bar attachment",
+  "units": "mm",
+  "_template_category": "automotive/suspension",
+  "_editable_parameters": {
+    "rod_length": 120.0,
+    "rod_diameter": 12.0,
+    "eye_od": 22.0,
+    "eye_bore": 10.0
+  },
+  "_engineering_note": "Drop link (end link) connects sway bar arm to strut bracket or lower arm. Articulating rod-ends accommodate suspension travel. M10 threaded ends typically.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 6.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 120.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Link Rod Body", "shape": "Cylinder", "length": 12.0, "width": 12.0, "height": 120.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [0.0, 11.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 11.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 5.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 22.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Top Eye", "shape": "Annular Cylinder Eye", "length": 22.0, "width": 22.0, "height": 22.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [0.0, 11.0, 120.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 11.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 5.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 22.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Bottom Eye", "shape": "Annular Cylinder Eye", "length": 22.0, "width": 22.0, "height": 22.0}
+    }
+  }
+}

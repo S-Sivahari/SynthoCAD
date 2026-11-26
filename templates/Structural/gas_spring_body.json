@@ -1,0 +1,41 @@
+{
+  "final_name": "Gas_Spring_Body",
+  "final_shape": "Pressurised gas spring cylinder with chrome rod, end eye clevis, and bump stop cap",
+  "units": "mm",
+  "_template_category": "Structural/actuator",
+  "_editable_parameters": {
+    "cylinder_od": 22.0,
+    "cylinder_wall": 2.5,
+    "cylinder_stroke": 200.0,
+    "rod_od": 10.0,
+    "end_eye_od": 16.0,
+    "end_eye_bore": 8.0
+  },
+  "_engineering_note": "Gas compression spring for lid props, counterbalance, and seat tilt mechanisms. Nitrogen-charged cylinder, chrome-plated rod. Standard force range 50N–3000N. Stroke 50–500mm. Stabilus / Suspa catalogue equivalents.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 11.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 8.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 250.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Cylinder Body", "shape": "Annular Tube", "length": 22.0, "width": 22.0, "height": 250.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 250.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 5.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 200.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Chrome Rod", "shape": "Cylinder", "length": 10.0, "width": 10.0, "height": 200.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 450.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 8.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 16.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Upper End Eye", "shape": "Solid Disc", "length": 16.0, "width": 16.0, "height": 16.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, -16.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 8.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 16.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Lower End Eye", "shape": "Solid Disc", "length": 16.0, "width": 16.0, "height": 16.0}
+    }
+  }
+}

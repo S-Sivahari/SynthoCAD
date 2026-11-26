@@ -1,0 +1,41 @@
+{
+  "final_name": "Filter_Housing_Canister",
+  "final_shape": "Cylindrical filter canister with flanged top cap and bottom drain boss",
+  "units": "mm",
+  "_template_category": "fluid_power",
+  "_editable_parameters": {
+    "canister_od": 90.0,
+    "canister_wall": 4.0,
+    "canister_height": 150.0,
+    "top_flange_od": 110.0,
+    "inlet_outlet_od": 25.0,
+    "drain_od": 16.0
+  },
+  "_engineering_note": "Spin-on or bowled canister housing for hydraulic, fuel, or oil filter elements. Material steel or aluminium. Pressure rating to 10 bar typical. Bottom drain plug allows servicing without full disassembly.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 45.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 41.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 150.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Canister Shell", "shape": "Annular Cylinder", "length": 90.0, "width": 90.0, "height": 150.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 148.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 55.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Top Flange", "shape": "Solid Disc", "length": 110.0, "width": 110.0, "height": 12.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 148.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 12.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 22.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Inlet/Outlet Boss", "shape": "Cylinder", "length": 25.0, "width": 25.0, "height": 22.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, -12.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 8.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Bottom Drain Boss", "shape": "Cylinder", "length": 16.0, "width": 16.0, "height": 12.0}
+    }
+  }
+}

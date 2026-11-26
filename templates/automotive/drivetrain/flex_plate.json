@@ -1,0 +1,22 @@
+{
+    "final_name": "Flex_Plate_ATX",
+    "final_shape": "Automatic Transmission Flex Plate",
+    "units": "mm",
+    "_template_category": "automotive/drivetrain",
+    "_editable_parameters": { "outer_diameter": 310.0, "ring_gear_od": 322.0, "ring_gear_teeth": 131, "crank_bolt_circle": 60.0, "tc_bolt_circle": 180.0, "num_tc_bolts": 3, "disc_thickness": 6.0 },
+    "_engineering_note": "Stamped steel flex plate for automatic transmission. Lighter than flywheel - no mass needed since torque converter acts as flywheel. Ring gear for starter. Three torque converter nose bolts.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 155.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 12.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 6.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Flex_Plate_Disc", "shape": "Annular Disc", "length": 310.0, "width": 310.0, "height": 6.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,4.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 161.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 150.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Ring_Gear", "shape": "Annular Ring Gear", "length": 322.0, "width": 322.0, "height": 12.0 }
+        }
+    }
+}

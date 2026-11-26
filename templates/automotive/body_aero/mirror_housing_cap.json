@@ -1,0 +1,28 @@
+{
+  "final_name": "Mirror_Housing_Cap",
+  "final_shape": "Exterior door mirror housing cap shell with aerodynamic teardrop profile and base pivot socket",
+  "units": "mm",
+  "_template_category": "automotive/body_aero",
+  "_editable_parameters": {
+    "housing_width": 180.0,
+    "housing_depth": 70.0,
+    "housing_height": 120.0,
+    "wall_thickness": 3.0,
+    "pivot_bore": 20.0
+  },
+  "_engineering_note": "Exterior rear-view mirror housing cap. Aerodynamically styled to reduce drag and wind noise. PP or ABS injection moulded. Paint-matched or black gloss finish. Base socket clamps to mirror arm pivot.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 180.0, "Y": 120.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 70.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 0.3, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Housing Shell", "shape": "Tapered Rectangular Block", "length": 180.0, "width": 120.0, "height": 70.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [80.0, 110.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 10.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 20.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Pivot Socket Boss", "shape": "Cylinder", "length": 20.0, "width": 20.0, "height": 20.0}
+    }
+  }
+}

@@ -75,7 +75,9 @@ def generate_from_prompt():
         api_logger.info(f"Starting generation from prompt: {prompt[:100]}...")
         
         # Process through the full pipeline
-        result = pipeline.process_from_prompt(prompt)
+        # The browser renders the STEP output itself; don't launch a separate
+        # FreeCAD window on the server during a web demo.
+        result = pipeline.process_from_prompt(prompt, open_freecad=False)
         
         if result['status'] == 'success':
             api_logger.info(f"Successfully generated: {result['step_file']}")
@@ -136,7 +138,7 @@ def generate_from_json():
         api_logger.info(f"Starting generation from JSON. Output: {output_name or 'auto'}")
         
         # Process through the pipeline
-        result = pipeline.process_from_json(scl_json, output_name=output_name)
+        result = pipeline.process_from_json(scl_json, output_name=output_name, open_freecad=False)
         
         if result['status'] == 'success':
             api_logger.info(f"Successfully generated: {result['step_file']}")

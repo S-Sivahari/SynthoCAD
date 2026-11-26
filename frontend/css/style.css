@@ -13,14 +13,17 @@
 }
 
 :root {
-    --white: #ffffff;
-    --off-white: #fafafa;
-    --light-gray: #f0f0f0;
-    --mid-gray: #e0e0e0;
-    --border-gray: #d0d0d0;
-    --text-gray: #666666;
-    --dark-gray: #333333;
-    --black: #000000;
+    --white: #f8fafd;
+    --off-white: #eef4fb;
+    --light-gray: #e4edf7;
+    --mid-gray: #d2e0f0;
+    --border-gray: #c5d6eb;
+    --text-gray: #5a6b7d;
+    --dark-gray: #2c3e50;
+    --black: #1a2a3a;
+
+    --app-blue: #e6f0fa;
+    --app-blue-deep: #dce9f7;
 
     --font-stack: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     --font-mono: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', 'Consolas', monospace;
@@ -38,7 +41,7 @@ body {
     font-size: 14px;
     line-height: 1.5;
     color: var(--dark-gray);
-    background: var(--white);
+    background: var(--app-blue);
 }
 
 button:focus-visible,
@@ -70,6 +73,7 @@ input:focus-visible {
     transform: scale(var(--ui-scale));
     transform-origin: top left;
     overflow: hidden;
+    background: linear-gradient(165deg, #edf4fc 0%, var(--app-blue) 40%, var(--app-blue-deep) 100%);
 }
 
 /* ========================================
@@ -78,7 +82,8 @@ input:focus-visible {
 .header {
     height: var(--header-height);
     padding: 12px 24px;
-    background: var(--white);
+    background: rgba(248, 251, 254, 0.88);
+    backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border-gray);
     flex-shrink: 0;
 }

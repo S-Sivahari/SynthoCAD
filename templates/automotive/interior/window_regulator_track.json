@@ -1,0 +1,40 @@
+{
+  "final_name": "Window_Regulator_Track",
+  "final_shape": "Dual vertical guide rail channels for door glass with cable drum housing boss at base",
+  "units": "mm",
+  "_template_category": "automotive/interior",
+  "_editable_parameters": {
+    "rail_height": 450.0,
+    "rail_width": 18.0,
+    "rail_depth": 12.0,
+    "track_spacing": 150.0,
+    "drum_diameter": 60.0
+  },
+  "_engineering_note": "Door window regulator guide track assembly. Steel or aluminium rails carry glass carrier sliders. Cable drum at lower bracket winds/unwinds Bowden cable. Attached to door inner via spot-weld flanges.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"line_1": {"Start": [0.0, 0.0], "End": [18.0, 0.0]}, "line_2": {"Start": [18.0, 0.0], "End": [18.0, 12.0]}, "line_3": {"Start": [18.0, 12.0], "End": [12.0, 12.0]}, "line_4": {"Start": [12.0, 12.0], "End": [12.0, 3.0]}, "line_5": {"Start": [12.0, 3.0], "End": [6.0, 3.0]}, "line_6": {"Start": [6.0, 3.0], "End": [6.0, 12.0]}, "line_7": {"Start": [6.0, 12.0], "End": [0.0, 12.0]}, "line_8": {"Start": [0.0, 12.0], "End": [0.0, 0.0]}}}},
+      "extrusion": {"extrude_depth_towards_normal": 450.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Front Guide Rail", "shape": "C-Channel Extruded Rail", "length": 18.0, "width": 12.0, "height": 450.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [150.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"line_1": {"Start": [0.0, 0.0], "End": [18.0, 0.0]}, "line_2": {"Start": [18.0, 0.0], "End": [18.0, 12.0]}, "line_3": {"Start": [18.0, 12.0], "End": [12.0, 12.0]}, "line_4": {"Start": [12.0, 12.0], "End": [12.0, 3.0]}, "line_5": {"Start": [12.0, 3.0], "End": [6.0, 3.0]}, "line_6": {"Start": [6.0, 3.0], "End": [6.0, 12.0]}, "line_7": {"Start": [6.0, 12.0], "End": [0.0, 12.0]}, "line_8": {"Start": [0.0, 12.0], "End": [0.0, 0.0]}}}},
+      "extrusion": {"extrude_depth_towards_normal": 450.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Rear Guide Rail", "shape": "C-Channel Extruded Rail", "length": 18.0, "width": 12.0, "height": 450.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [84.0, 6.0, -35.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 30.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 20.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Cable Drum Housing Boss", "shape": "Solid Cylinder Drum Boss", "length": 60.0, "width": 60.0, "height": 20.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [84.0, 6.0, -35.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 10.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 20.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Drum Shaft Bore", "shape": "Central Through Bore", "length": 20.0, "width": 20.0, "height": 20.0}
+    }
+  }
+}

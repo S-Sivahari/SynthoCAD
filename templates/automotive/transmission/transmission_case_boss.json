@@ -1,0 +1,22 @@
+{
+    "final_name": "Transmission_Case_Boss",
+    "final_shape": "Bearing Register Boss in Transmission Case",
+    "units": "mm",
+    "_template_category": "automotive/transmission",
+    "_editable_parameters": { "boss_od": 80.0, "boss_bore": 62.0, "boss_height": 22.0, "flange_od": 100.0, "flange_thickness": 8.0 },
+    "_engineering_note": "Bearing register boss cast into or pressed into transmission case. Accurately locates anti-friction bearing OD. Flange bolts to case wall.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 50.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 8.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Mounting_Flange", "shape": "Circular Flange", "length": 100.0, "width": 100.0, "height": 8.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,8.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 40.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 31.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 22.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Register_Boss", "shape": "Annular Boss", "length": 80.0, "width": 80.0, "height": 22.0 }
+        }
+    }
+}

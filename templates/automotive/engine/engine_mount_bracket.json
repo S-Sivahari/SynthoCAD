@@ -1,0 +1,102 @@
+{
+    "final_name": "Engine_Mount_Bracket",
+    "final_shape": "Engine Mount Bracket",
+    "units": "mm",
+    "_template_category": "automotive/engine",
+    "_editable_parameters": {
+        "base_length": 120.0,
+        "base_width": 60.0,
+        "base_thickness": 10.0,
+        "riser_height": 70.0,
+        "riser_thickness": 10.0,
+        "mount_hole_diameter": 12.0,
+        "base_bolt_hole_diameter": 12.0
+    },
+    "_engineering_note": "L-shaped engine mount bracket. Base plate bolts to engine block; vertical riser holds rubber mount isolator. Typically forged or cast steel/iron. Handles torque reaction and engine weight.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [0.0, 0.0, 0.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "line_1": { "Start Point": [0.0, 0.0], "End Point": [120.0, 0.0] },
+                        "line_2": { "Start Point": [120.0, 0.0], "End Point": [120.0, 60.0] },
+                        "line_3": { "Start Point": [120.0, 60.0], "End Point": [0.0, 60.0] },
+                        "line_4": { "Start Point": [0.0, 60.0], "End Point": [0.0, 0.0] }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 10.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "NewBodyFeatureOperation"
+            },
+            "description": {
+                "name": "Base_Plate",
+                "shape": "Rectangular Plate",
+                "length": 120.0,
+                "width": 60.0,
+                "height": 10.0
+            }
+        },
+        "part_2": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [55.0, 0.0, 10.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "line_1": { "Start Point": [0.0, 0.0], "End Point": [10.0, 0.0] },
+                        "line_2": { "Start Point": [10.0, 0.0], "End Point": [10.0, 70.0] },
+                        "line_3": { "Start Point": [10.0, 70.0], "End Point": [0.0, 70.0] },
+                        "line_4": { "Start Point": [0.0, 70.0], "End Point": [0.0, 0.0] }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 60.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "JoinFeatureOperation"
+            },
+            "description": {
+                "name": "Vertical_Riser",
+                "shape": "Rectangular Riser",
+                "length": 10.0,
+                "width": 60.0,
+                "height": 70.0
+            }
+        },
+        "part_3": {
+            "coordinate_system": {
+                "Euler Angles": [0.0, 0.0, 0.0],
+                "Translation Vector": [60.0, 30.0, 10.0]
+            },
+            "sketch": {
+                "face_1": {
+                    "loop_1": {
+                        "circle_1": { "Center": [0.0, 0.0], "Radius": 6.0 }
+                    }
+                }
+            },
+            "extrusion": {
+                "extrude_depth_towards_normal": 70.0,
+                "extrude_depth_opposite_normal": 0.0,
+                "sketch_scale": 1.0,
+                "operation": "CutFeatureOperation"
+            },
+            "description": {
+                "name": "Mount_Through_Hole",
+                "shape": "Through Hole",
+                "length": 12.0,
+                "width": 12.0,
+                "height": 70.0
+            }
+        }
+    }
+}

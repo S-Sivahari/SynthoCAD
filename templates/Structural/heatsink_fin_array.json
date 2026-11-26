@@ -1,0 +1,96 @@
+{
+  "final_name": "Heatsink_Fin_Array",
+  "final_shape": "Rectangular aluminium heatsink with multiple parallel cooling fins on a base plate",
+  "units": "mm",
+  "_template_category": "Structural/thermal",
+  "_editable_parameters": {
+    "base_length": 100.0,
+    "base_width": 80.0,
+    "base_thickness": 5.0,
+    "fin_height": 30.0,
+    "fin_thickness": 1.5,
+    "fin_spacing": 5.0,
+    "fin_count": 12
+  },
+  "_engineering_note": "Extruded aluminium heatsink for power electronics. Fins increase surface area for convection cooling. Thermal resistance reduced by fin quantity and height. Black anodised for improved emissivity. Typically 6063-T5 alloy.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 100.0, "Y": 80.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 5.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Base Plate", "shape": "Flat Rectangular Plate", "length": 100.0, "width": 80.0, "height": 5.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, -40.0, 5.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 1.5, "Y": 80.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Fin 1", "shape": "Thin Rectangular Fin", "length": 1.5, "width": 80.0, "height": 30.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [6.5, -40.0, 5.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 1.5, "Y": 80.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Fin 2", "shape": "Thin Rectangular Fin", "length": 1.5, "width": 80.0, "height": 30.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [13.0, -40.0, 5.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 1.5, "Y": 80.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Fin 3", "shape": "Thin Rectangular Fin", "length": 1.5, "width": 80.0, "height": 30.0}
+    },
+    "part_5": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [19.5, -40.0, 5.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 1.5, "Y": 80.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Fin 4", "shape": "Thin Rectangular Fin", "length": 1.5, "width": 80.0, "height": 30.0}
+    },
+    "part_6": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [26.0, -40.0, 5.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 1.5, "Y": 80.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Fin 5", "shape": "Thin Rectangular Fin", "length": 1.5, "width": 80.0, "height": 30.0}
+    },
+    "part_7": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [32.5, -40.0, 5.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 1.5, "Y": 80.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Fin 6", "shape": "Thin Rectangular Fin", "length": 1.5, "width": 80.0, "height": 30.0}
+    },
+    "part_8": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [39.0, -40.0, 5.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 1.5, "Y": 80.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Fin 7", "shape": "Thin Rectangular Fin", "length": 1.5, "width": 80.0, "height": 30.0}
+    },
+    "part_9": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [45.5, -40.0, 5.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 1.5, "Y": 80.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Fin 8", "shape": "Thin Rectangular Fin", "length": 1.5, "width": 80.0, "height": 30.0}
+    },
+    "part_10": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [52.0, -40.0, 5.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 1.5, "Y": 80.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Fin 9", "shape": "Thin Rectangular Fin", "length": 1.5, "width": 80.0, "height": 30.0}
+    },
+    "part_11": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [58.5, -40.0, 5.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 1.5, "Y": 80.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Fin 10", "shape": "Thin Rectangular Fin", "length": 1.5, "width": 80.0, "height": 30.0}
+    },
+    "part_12": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [65.0, -40.0, 5.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 1.5, "Y": 80.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Fin 11", "shape": "Thin Rectangular Fin", "length": 1.5, "width": 80.0, "height": 30.0}
+    },
+    "part_13": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [71.5, -40.0, 5.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 1.5, "Y": 80.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Fin 12", "shape": "Thin Rectangular Fin", "length": 1.5, "width": 80.0, "height": 30.0}
+    }
+  }
+}

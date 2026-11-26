@@ -1,0 +1,22 @@
+{
+    "final_name": "Pinion_Gear_Hypoid",
+    "final_shape": "Hypoid Drive Pinion Gear",
+    "units": "mm",
+    "_template_category": "automotive/drivetrain",
+    "_editable_parameters": { "head_diameter": 65.0, "shank_diameter": 40.0, "shank_length": 120.0, "num_teeth": 9, "face_width": 38.0, "spigot_diameter": 28.0, "spigot_length": 30.0 },
+    "_engineering_note": "Hypoid differential drive pinion. Meshes with ring gear offset below ring gear centerline. Spiral bevel tooth form for quiet operation and offset axis. Shank held by dual taper roller bearings in pinion cage.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 32.5 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 38.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Pinion_Head", "shape": "Cylinder", "length": 65.0, "width": 65.0, "height": 38.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,38.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 20.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 120.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation" },
+            "description": { "name": "Pinion_Shank", "shape": "Cylinder", "length": 40.0, "width": 40.0, "height": 120.0 }
+        }
+    }
+}

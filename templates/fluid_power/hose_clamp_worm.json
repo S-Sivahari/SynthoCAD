@@ -1,0 +1,29 @@
+{
+  "final_name": "Hose_Clamp_Worm",
+  "final_shape": "Worm-drive hose clamp band with hex-head screw housing and slotted band",
+  "units": "mm",
+  "_template_category": "fluid_power",
+  "_editable_parameters": {
+    "band_width": 12.0,
+    "min_diameter": 20.0,
+    "max_diameter": 40.0,
+    "band_thickness": 0.6,
+    "screw_housing_length": 20.0,
+    "screw_housing_height": 12.0
+  },
+  "_engineering_note": "Worm-drive (Jubilee-type) hose clamp. Hex or slotted screw drives worm gear tightening perforated band around hose OD. Size range set by min/max diameter. Stainless steel W2 or W4.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 15.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 14.4}}}},
+      "extrusion": {"extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Clamp Band", "shape": "Annular Ring (thin band)", "length": 30.0, "width": 30.0, "height": 12.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [15.0, -6.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 20.0, "Y": 12.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Screw Housing", "shape": "Rectangular Box", "length": 20.0, "width": 12.0, "height": 12.0}
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+    "final_name": "Differential_Housing",
+    "final_shape": "Rear Differential Carrier Housing",
+    "units": "mm",
+    "_template_category": "automotive/drivetrain",
+    "_editable_parameters": { "housing_diameter": 240.0, "housing_length": 220.0, "axle_bore_diameter": 42.0, "pinion_bore_diameter": 50.0, "bearing_bore_diameter": 85.0, "flange_diameter": 280.0, "ring_gear_diameter": 200.0 },
+    "_engineering_note": "Cast iron or nodular iron rear differential housing (banjo-type). Ring gear rotates inside housing. Two axle tubes pressed into housing. Pinion bore front. Carrier bearings support ring gear carrier.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 120.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 220.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Housing_Body", "shape": "Cylinder", "length": 240.0, "width": 240.0, "height": 220.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,60.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 100.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 100.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation" },
+            "description": { "name": "Main_Cavity", "shape": "Interior Bore", "length": 200.0, "width": 200.0, "height": 100.0 }
+        },
+        "part_3": {
+            "coordinate_system": { "Euler Angles": [90.0,0.0,0.0], "Translation Vector": [0.0,0.0,110.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 25.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 120.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation" },
+            "description": { "name": "Pinion_Bore", "shape": "Through Bore", "length": 50.0, "width": 50.0, "height": 120.0 }
+        }
+    }
+}

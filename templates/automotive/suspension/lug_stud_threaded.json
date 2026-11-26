@@ -1,0 +1,28 @@
+{
+  "final_name": "Lug_Stud_Threaded",
+  "final_shape": "Wheel lug stud with knurled press-fit shank and threaded end for lug nut",
+  "units": "mm",
+  "_template_category": "automotive/suspension",
+  "_editable_parameters": {
+    "stud_length": 45.0,
+    "shank_diameter": 14.0,
+    "thread_diameter": 12.0,
+    "thread_pitch": 1.5,
+    "knurl_length": 15.0
+  },
+  "_engineering_note": "M12×1.5 wheel stud pressed into hub flange. Knurled shank locks against hub bore for torque reaction. Nut end 45mm long allows wheel, spacer, and nut engagement. 10.9 grade steel.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 7.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 15.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Knurled Shank", "shape": "Cylinder (knurled)", "length": 14.0, "width": 14.0, "height": 15.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 15.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 6.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Threaded End", "shape": "Cylinder (threaded)", "length": 12.0, "width": 12.0, "height": 30.0}
+    }
+  }
+}

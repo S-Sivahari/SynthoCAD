@@ -3,7 +3,7 @@
  * Handles all communication with the backend API
  */
 
-const API_BASE_URL = 'http://localhost:5000/api/v1';
+const API_BASE_URL = `${window.location.origin}/api/v1`;
 
 class SynthoCADAPI {
     constructor(baseUrl = API_BASE_URL) {
@@ -357,6 +357,13 @@ class SynthoCADAPI {
 
     async getTemplate(name) {
         return this.request(`/templates/${name}`, {
+            method: 'GET'
+        });
+    }
+
+    async getTemplateById(templateId) {
+        const path = templateId.split('/').map(encodeURIComponent).join('/');
+        return this.request(`/templates/item/${path}`, {
             method: 'GET'
         });
     }

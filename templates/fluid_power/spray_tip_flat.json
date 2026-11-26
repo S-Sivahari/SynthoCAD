@@ -1,0 +1,35 @@
+{
+  "final_name": "Spray_Tip_Flat",
+  "final_shape": "Flat fan spray nozzle tip with orifice slot and male thread body",
+  "units": "mm",
+  "_template_category": "fluid_power",
+  "_editable_parameters": {
+    "body_od": 14.0,
+    "body_length": 22.0,
+    "thread_od": 12.0,
+    "tip_od": 10.0,
+    "orifice_width": 1.2,
+    "orifice_length": 5.0
+  },
+  "_engineering_note": "Flat fan spray tip produces flat sheet spray pattern. Slot orifice defines spray angle and flow rate. TeeJet or ISO/BSP thread. HDPE, ceramic or stainless for chemical resistance.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 7.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Thread Body", "shape": "Cylinder (threaded)", "length": 14.0, "width": 14.0, "height": 12.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 12.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 5.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 10.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Tip Body", "shape": "Cylinder", "length": 10.0, "width": 10.0, "height": 10.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-0.6, -2.5, 18.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 1.2, "Y": 5.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 4.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Orifice Slot", "shape": "Rectangular Cut", "length": 1.2, "width": 5.0, "height": 4.0}
+    }
+  }
+}

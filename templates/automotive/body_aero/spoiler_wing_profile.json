@@ -1,0 +1,47 @@
+{
+  "final_name": "Spoiler_Wing_Profile",
+  "final_shape": "Rear spoiler wing with aerofoil cross-section profile, end caps, and two mounting stanchions",
+  "units": "mm",
+  "_template_category": "automotive/body_aero",
+  "_editable_parameters": {
+    "chord_length": 200.0,
+    "wing_span": 1200.0,
+    "max_thickness": 35.0,
+    "end_cap_thickness": 8.0,
+    "stanchion_height": 80.0,
+    "stanchion_od": 20.0
+  },
+  "_engineering_note": "Rear wing spoiler generating downforce to improve high-speed stability and grip. NACA or similar aerofoil section. Carbon fibre or polyurethane injection moulded. Stanchion angle adjustable for AOA (angle of attack) tuning.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 17.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 1200.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Wing Profile Body", "shape": "Cylindrical Wing Core", "length": 35.0, "width": 35.0, "height": 1200.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-8.0, -8.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 51.0, "Y": 51.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 8.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Left End Cap", "shape": "Flat Square Cap", "length": 51.0, "width": 51.0, "height": 8.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-8.0, -8.0, 1200.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 51.0, "Y": 51.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 8.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Right End Cap", "shape": "Flat Square Cap", "length": 51.0, "width": 51.0, "height": 8.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [17.5, 0.0, 200.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 10.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 80.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Left Stanchion", "shape": "Cylinder", "length": 20.0, "width": 20.0, "height": 80.0}
+    },
+    "part_5": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [17.5, 0.0, 1000.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 10.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 80.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Right Stanchion", "shape": "Cylinder", "length": 20.0, "width": 20.0, "height": 80.0}
+    }
+  }
+}

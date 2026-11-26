@@ -1,0 +1,35 @@
+{
+  "final_name": "Reducing_Bushing_Hex",
+  "final_shape": "Hex-head reducing bushing with large male and small female pipe threads",
+  "units": "mm",
+  "_template_category": "fluid_power",
+  "_editable_parameters": {
+    "hex_width": 36.0,
+    "hex_height": 12.0,
+    "male_thread_od": 26.7,
+    "male_thread_length": 18.0,
+    "female_bore": 16.0,
+    "female_depth": 16.0
+  },
+  "_engineering_note": "Hex reducing bushing adapts larger female thread to smaller male thread. Common sizes: 1\" male × ½\" female. Used to step-down pipe sizes in fittings or manifolds. Galvanised or brass.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 36.0, "Y": 36.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Hex Head", "shape": "Square Prism (hex approx)", "length": 36.0, "width": 36.0, "height": 12.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-13.35, -13.35, -18.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 13.35}}}},
+      "extrusion": {"extrude_depth_towards_normal": 18.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Male Thread", "shape": "Cylinder (threaded)", "length": 26.7, "width": 26.7, "height": 18.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-8.0, -8.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 8.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 16.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Female Bore", "shape": "Cylinder Cut (threaded)", "length": 16.0, "width": 16.0, "height": 16.0}
+    }
+  }
+}

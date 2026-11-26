@@ -1,0 +1,33 @@
+{
+  "final_name": "Hinge_Piano_Strip",
+  "final_shape": "Continuous piano hinge strip with two equal leaves and full-length knuckle barrel",
+  "units": "mm",
+  "_template_category": "Structural/hardware",
+  "_editable_parameters": {
+    "leaf_width": 25.0,
+    "total_length": 600.0,
+    "leaf_thickness": 1.5,
+    "barrel_od": 8.0
+  },
+  "_engineering_note": "Continuous (piano) hinge sold by the metre. Both leaves same width. Mild steel zinc-plated or stainless. Used on instrument panels, lids, and long-run door applications. Countersunk holes at 50mm pitch.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 25.0, "Y": 600.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 1.5, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Fixed Leaf Strip", "shape": "Long Flat Strip Plate", "length": 25.0, "width": 600.0, "height": 1.5}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [25.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 25.0, "Y": 600.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 1.5, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Door Leaf Strip", "shape": "Long Flat Strip Plate", "length": 25.0, "width": 600.0, "height": 1.5}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [21.0, 0.0, 1.5]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 4.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 600.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Full Length Knuckle Barrel", "shape": "Cylinder", "length": 8.0, "width": 8.0, "height": 600.0}
+    }
+  }
+}

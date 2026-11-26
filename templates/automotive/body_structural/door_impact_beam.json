@@ -1,0 +1,35 @@
+{
+  "final_name": "Door_Impact_Beam",
+  "final_shape": "Horizontal tubular or blade steel door intrusion beam with pressed end brackets",
+  "units": "mm",
+  "_template_category": "automotive/body_structural",
+  "_editable_parameters": {
+    "beam_length": 980.0,
+    "beam_od": 30.0,
+    "beam_wall": 2.0,
+    "end_bracket_length": 60.0,
+    "end_bracket_width": 40.0,
+    "end_bracket_thickness": 3.0
+  },
+  "_engineering_note": "Side door intrusion anti-crush beam. Tubular or hat-section beam runs horizontally inside door panel. Press-formed end brackets weld to door inner panel at hinge and latch pillars. FMVSS 214 side impact compliance.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 15.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 13.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 980.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Intrusion Beam Tube", "shape": "Annular Cylinder", "length": 30.0, "width": 30.0, "height": 980.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-20.0, -15.0, -60.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 40.0, "Y": 60.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 3.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Left End Bracket", "shape": "Flat Bracket Plate", "length": 40.0, "width": 60.0, "height": 3.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-20.0, -15.0, 980.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 40.0, "Y": 60.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 3.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Right End Bracket", "shape": "Flat Bracket Plate", "length": 40.0, "width": 60.0, "height": 3.0}
+    }
+  }
+}

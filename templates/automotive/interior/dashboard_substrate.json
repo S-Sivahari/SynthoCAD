@@ -1,0 +1,29 @@
+{
+  "final_name": "Dashboard_Substrate",
+  "final_shape": "Instrument panel cross-car beam substrate with centre stack box and two HVAC duct apertures",
+  "units": "mm",
+  "_template_category": "automotive/interior",
+  "_editable_parameters": {
+    "beam_span": 1300.0,
+    "beam_od": 60.0,
+    "beam_wall": 3.0,
+    "stack_width": 200.0,
+    "stack_height": 180.0,
+    "stack_depth": 80.0
+  },
+  "_engineering_note": "Cross-car beam (CCB) and instrument panel substrate. Steel or magnesium die-cast beam spans A-pillar to A-pillar. Centre stack box integrates infotainment and HVAC controls. Airbag housing mountings and knee bolster attachment bosses included.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [-650.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 30.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 27.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 1300.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Cross-Car Beam", "shape": "Annular Tube", "length": 60.0, "width": 60.0, "height": 1300.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-100.0, 0.0, 30.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 200.0, "Y": 180.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 80.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Centre Stack Box", "shape": "Rectangular Block", "length": 200.0, "width": 180.0, "height": 80.0}
+    }
+  }
+}

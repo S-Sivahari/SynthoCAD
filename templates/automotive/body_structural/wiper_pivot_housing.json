@@ -1,0 +1,41 @@
+{
+  "final_name": "Wiper_Pivot_Housing",
+  "final_shape": "Cylindrical wiper pivot spindle tube with mounting flange plate and cowl seal collar",
+  "units": "mm",
+  "_template_category": "automotive/body_structural",
+  "_editable_parameters": {
+    "spindle_od": 28.0,
+    "spindle_id": 20.0,
+    "spindle_height": 55.0,
+    "flange_length": 80.0,
+    "flange_width": 50.0,
+    "flange_thickness": 4.0
+  },
+  "_engineering_note": "Wiper pivot assembly welded or bolted to cowl panel. Spindle tube carries wiper motor drive shaft. Flange plate provides rigid attachment to body structure. Rubber grommet or seal sits around spindle base at cowl aperture.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 14.0}}, "loop_2": {"circle_2": {"Center": [0.0, 0.0], "Radius": 10.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 55.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Pivot Spindle Tube", "shape": "Annular Cylinder Tube", "length": 28.0, "width": 28.0, "height": 55.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-40.0, -25.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 80.0, "Y": 50.0}}, "loop_2": {"circle_1": {"Center": [40.0, 25.0], "Radius": 14.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 4.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Mounting Flange Plate", "shape": "Flat Rectangular Mounting Plate", "length": 80.0, "width": 50.0, "height": 4.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-30.0, -25.0, -0.1]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 4.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 4.2, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Bolt Hole Left", "shape": "Circular Bolt Hole", "length": 8.0, "width": 8.0, "height": 4.2}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [30.0, -25.0, -0.1]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 4.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 4.2, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
+      "description": {"name": "Bolt Hole Right", "shape": "Circular Bolt Hole", "length": 8.0, "width": 8.0, "height": 4.2}
+    }
+  }
+}

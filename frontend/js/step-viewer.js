@@ -176,6 +176,37 @@ const stepViewer = (() => {
         _fitCameraToMeshes();
     }
 
+    // Apply a visual-only uniform scale to the currently loaded STEP model.
+    // Keeping every face around the same bounds center preserves its shape
+    // and proportions while leaving selection metadata intact.
+    function scaleCurrentModel(factor) {
+        if (!Number.isFinite(factor) || factor <= 0 || currentMeshes.length === 0) return false;
+
+        const bounds = new THREE.Box3();
+        currentMeshes.forEach(mesh => bounds.expandByObject(mesh));
+        if (bounds.isEmpty()) return false;
+        const center = bounds.getCenter(new THREE.Vector3());
+
+        currentMeshes.forEach(mesh => {
+            const positions = mesh.geometry?.getAttribute('position');
+            if (!positions) return;
+            for (let i = 0; i < positions.count; i++) {
+                positions.setXYZ(
+                    i,
+                    center.x + (positions.getX(i) - center.x) * factor,
+                    center.y + (positions.getY(i) - center.y) * factor,
+                    center.z + (positions.getZ(i) - center.z) * factor
+                );
+            }
+            positions.needsUpdate = true;
+            mesh.geometry.computeBoundingBox();
+            mesh.geometry.computeBoundingSphere();
+        });
+
+        _fitCameraToMeshes();
+        return true;
+    }
+
     function toggleWireframe() {
         isWireframe = !isWireframe;
         currentMeshes.forEach(m => {
@@ -1042,7 +1073,7 @@ const stepViewer = (() => {
 
     // ── Public surface ────────────────────────────────────────────────────────
     return {
-        init, loadStepFile, loadStepUrl, resetView, toggleWireframe, dispose, setFaceFeatures,
+        init, loadStepFile, loadStepUrl, resetView, scaleCurrentModel, toggleWireframe, dispose, setFaceFeatures,
         setPresetView,
         // Group-selection integration
         setFaceClickCallback, setFaceSelectionEnabled, setGroupFaceSelected, clearAllGroupHighlights, clearActiveFaceSelection,

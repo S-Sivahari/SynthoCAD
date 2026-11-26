@@ -1,0 +1,27 @@
+{
+  "final_name": "Inside_Corner_Bracket",
+  "final_shape": "L-shaped inside corner bracket with two bolt-hole flanges at 90 degrees for T-slot frame assembly",
+  "units": "mm",
+  "_template_category": "Structural/bracket",
+  "_editable_parameters": {
+    "flange_length": 40.0,
+    "flange_width": 20.0,
+    "bracket_thickness": 3.0,
+    "hole_od": 5.5
+  },
+  "_engineering_note": "Inside corner bracket for 20/40 series T-slot profiles. Fits inside the frame corner for clean assembly. Two M5 bolts per flange into T-nuts. Sheet aluminium or zinc die-cast.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 40.0, "Y": 3.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 20.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Horizontal Flange", "shape": "Flat Plate", "length": 40.0, "width": 20.0, "height": 3.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 20.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 3.0, "Y": 40.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 20.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Vertical Flange", "shape": "Flat Plate", "length": 3.0, "width": 40.0, "height": 20.0}
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+    "final_name": "Synchro_Hub",
+    "final_shape": "Synchronizer Hub",
+    "units": "mm",
+    "_template_category": "automotive/transmission",
+    "_editable_parameters": { "hub_od": 70.0, "hub_id": 30.0, "hub_height": 28.0, "outer_spline_od": 74.0, "inner_spline_count": 18, "outer_spline_count": 36 },
+    "_engineering_note": "Synchromesh synchronizer hub. Inner splines connect to shaft. Outer splines engage sleeve. Blocker rings seat on cone surface. Hub pressed on shaft, locked by circlip.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 37.0 } }, "loop_2": { "circle_1": { "Center": [0.0,0.0], "Radius": 15.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 28.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Hub_Body", "shape": "Annular Cylinder", "length": 74.0, "width": 74.0, "height": 28.0 }
+        }
+    }
+}

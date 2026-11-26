@@ -1,0 +1,41 @@
+{
+  "final_name": "Steering_Knuckle_Spindle",
+  "final_shape": "Cast steering knuckle with spindle stub axle, upper and lower ball joint towers, and caliper mount",
+  "units": "mm",
+  "_template_category": "automotive/steering",
+  "_editable_parameters": {
+    "spindle_od": 35.0,
+    "spindle_length": 80.0,
+    "knuckle_body_width": 80.0,
+    "knuckle_body_height": 120.0,
+    "ball_joint_bore": 22.0,
+    "caliper_boss_od": 20.0
+  },
+  "_engineering_note": "Front steering knuckle (upright). Spindle stub accepts wheel hub bearing. Upper and lower towers accept ball joints. Caliper mounting boss accepts brake bracket. Typically nodular iron or forged aluminium.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 80.0, "Y": 120.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 40.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Knuckle Body", "shape": "Rectangular Casting", "length": 80.0, "width": 120.0, "height": 40.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [40.0, 20.0, 60.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 17.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 80.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Spindle Stub", "shape": "Solid Cylinder", "length": 35.0, "width": 35.0, "height": 80.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [30.0, 110.0, 10.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 16.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 28.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Upper Ball Joint Tower", "shape": "Cylinder Boss", "length": 32.0, "width": 32.0, "height": 28.0}
+    },
+    "part_4": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [30.0, -28.0, 10.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 16.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 28.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Lower Ball Joint Tower", "shape": "Cylinder Boss", "length": 32.0, "width": 32.0, "height": 28.0}
+    }
+  }
+}

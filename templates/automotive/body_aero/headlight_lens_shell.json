@@ -1,0 +1,27 @@
+{
+  "final_name": "Headlight_Lens_Shell",
+  "final_shape": "Headlight lens outer shell with curved face and housing side walls",
+  "units": "mm",
+  "_template_category": "automotive/body_aero",
+  "_editable_parameters": {
+    "lens_width": 280.0,
+    "lens_height": 120.0,
+    "lens_depth": 80.0,
+    "wall_thickness": 3.0
+  },
+  "_engineering_note": "Injection-moulded polycarbonate headlight lens/outer shell. UV-stabilised and hard-coated for optical clarity and scratch resistance. Sealing groove around perimeter accepts silicone bead to housing. DOT/ECE R112 compliant.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 280.0, "Y": 120.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 3.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Lens Face", "shape": "Flat Rectangular Panel", "length": 280.0, "width": 120.0, "height": 3.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 3.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 280.0, "Y": 120.0}}, "loop_2": {"Rectangle": {"X": 274.0, "Y": 114.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 80.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Side Walls", "shape": "Hollow Rectangular Shell", "length": 280.0, "width": 120.0, "height": 80.0}
+    }
+  }
+}

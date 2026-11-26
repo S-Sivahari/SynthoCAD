@@ -1,0 +1,33 @@
+{
+  "final_name": "Wheel_Rim_Barrel",
+  "final_shape": "Deep-drop wheel rim barrel with curved flanges, bead seats and drop centre",
+  "units": "mm",
+  "_template_category": "automotive/suspension",
+  "_editable_parameters": {
+    "rim_diameter": 432.0,
+    "rim_width": 190.0,
+    "barrel_wall": 4.0,
+    "flange_height": 14.0
+  },
+  "_engineering_note": "Steel or alloy wheel rim outer barrel. Bead seats hold tyre beads. Drop centre allows tyre mounting. Flange height 14mm per ETRTO standard. 432mm = 17 inch rim diameter.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 216.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 212.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 190.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Rim Barrel", "shape": "Annular Cylinder", "length": 432.0, "width": 432.0, "height": 190.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 222.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 212.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 14.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Outer Flange", "shape": "Annular Disc", "length": 444.0, "width": 444.0, "height": 14.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 176.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 222.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 212.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 14.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Inner Flange", "shape": "Annular Disc", "length": 444.0, "width": 444.0, "height": 14.0}
+    }
+  }
+}

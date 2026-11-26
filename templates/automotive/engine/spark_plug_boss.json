@@ -1,0 +1,22 @@
+{
+    "final_name": "Spark_Plug_Boss_M14",
+    "final_shape": "Spark Plug Boss",
+    "units": "mm",
+    "_template_category": "automotive/engine",
+    "_editable_parameters": { "boss_od": 22.0, "boss_height": 20.0, "thread_diameter": 14.0, "hex_across_flats": 16.0, "seat_depth": 12.0 },
+    "_engineering_note": "M14x1.25 spark plug boss as cast into cylinder head. Hexagonal outer form for wrench access. Boss protrudes into combustion chamber for plug tip positioning.",
+    "parts": {
+        "part_1": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,0.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 11.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 20.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation" },
+            "description": { "name": "Boss_Body", "shape": "Cylinder", "length": 22.0, "width": 22.0, "height": 20.0 }
+        },
+        "part_2": {
+            "coordinate_system": { "Euler Angles": [0.0,0.0,0.0], "Translation Vector": [0.0,0.0,8.0] },
+            "sketch": { "face_1": { "loop_1": { "circle_1": { "Center": [0.0,0.0], "Radius": 7.0 } } } },
+            "extrusion": { "extrude_depth_towards_normal": 12.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation" },
+            "description": { "name": "Plug_Thread_Bore", "shape": "Through Hole", "length": 14.0, "width": 14.0, "height": 12.0 }
+        }
+    }
+}

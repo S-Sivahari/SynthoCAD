@@ -1,0 +1,33 @@
+{
+  "final_name": "A_Pillar_Inner",
+  "final_shape": "Inner A-pillar reinforcement stamping with angled channel section and roof rail flange",
+  "units": "mm",
+  "_template_category": "automotive/body_structural",
+  "_editable_parameters": {
+    "pillar_height": 900.0,
+    "pillar_width": 60.0,
+    "pillar_thickness": 1.5,
+    "flange_width": 18.0
+  },
+  "_engineering_note": "Inner A-pillar structural channel forming the windscreen/door hinge pillar. High-strength steel (HSS) 420–780 MPa. Spot-welded to outer skin. Contributes to roof crush resistance per FMVSS 216.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 60.0, "Y": 1.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 900.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Web Plate", "shape": "Tall Flat Plate", "length": 60.0, "width": 1.5, "height": 900.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [60.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 18.0, "Y": 1.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 900.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Rear Weld Flange", "shape": "Flat Flange Strip", "length": 18.0, "width": 1.5, "height": 900.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-18.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 18.0, "Y": 1.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 900.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Front Weld Flange", "shape": "Flat Flange Strip", "length": 18.0, "width": 1.5, "height": 900.0}
+    }
+  }
+}

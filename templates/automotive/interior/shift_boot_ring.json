@@ -1,0 +1,28 @@
+{
+  "final_name": "Shift_Boot_Ring",
+  "final_shape": "Annular bezel frame ring with collar cylinder for gear-lever boot retention",
+  "units": "mm",
+  "_template_category": "automotive/interior",
+  "_editable_parameters": {
+    "outer_diameter": 100.0,
+    "inner_diameter": 52.0,
+    "flange_thickness": 4.0,
+    "collar_height": 22.0,
+    "collar_wall": 3.0
+  },
+  "_engineering_note": "Shift boot retention ring snaps or screws into centre console aperture. Flange overlaps console skin; integral collar grips the leather or PVC boot sleeve. Chrome or piano-black ABS finish.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 50.0}}, "loop_2": {"circle_2": {"Center": [0.0, 0.0], "Radius": 26.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 4.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Bezel Flange Ring", "shape": "Annular Flat Flange", "length": 100.0, "width": 100.0, "height": 4.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 4.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 29.0}}, "loop_2": {"circle_2": {"Center": [0.0, 0.0], "Radius": 26.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 22.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Boot Collar Cylinder", "shape": "Annular Collar Tube", "length": 58.0, "width": 58.0, "height": 22.0}
+    }
+  }
+}

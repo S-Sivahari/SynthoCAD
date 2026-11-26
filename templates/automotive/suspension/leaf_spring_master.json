@@ -1,0 +1,34 @@
+{
+  "final_name": "Leaf_Spring_Master",
+  "final_shape": "Long flat master leaf spring blade with centre bolt hole and rolled eyes at both ends",
+  "units": "mm",
+  "_template_category": "automotive/suspension",
+  "_editable_parameters": {
+    "leaf_length": 1200.0,
+    "leaf_width": 65.0,
+    "leaf_thickness": 9.0,
+    "eye_inner_diameter": 25.0,
+    "eye_outer_diameter": 50.0
+  },
+  "_engineering_note": "Master (main) leaf of a multi-leaf spring pack. Carries the full load and controls spring geometry. Centre bolt locates the pack to the axle. Rolled eyes at each end pivot in hanger brackets. Spring steel.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 1200.0, "Y": 65.0}}}},
+      "extrusion": {"extrude_depth_towards_normal": 9.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Spring Blade", "shape": "Flat Rectangular Blade", "length": 1200.0, "width": 65.0, "height": 9.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [0.0, 32.5, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 25.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 12.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 65.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Front Eye", "shape": "Annular Cylinder (eye)", "length": 50.0, "width": 50.0, "height": 65.0}
+    },
+    "part_3": {
+      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [1200.0, 32.5, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 25.0}}, "loop_2": {"circle_1": {"Center": [0.0, 0.0], "Radius": 12.5}}}},
+      "extrusion": {"extrude_depth_towards_normal": 65.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Rear Eye", "shape": "Annular Cylinder (eye)", "length": 50.0, "width": 50.0, "height": 65.0}
+    }
+  }
+}

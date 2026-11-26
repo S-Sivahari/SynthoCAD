@@ -1,0 +1,28 @@
+{
+  "final_name": "B_Pillar_Reinforcement",
+  "final_shape": "B-pillar ultra-high-strength steel reinforcement insert with tapered profile and sill attachment flange",
+  "units": "mm",
+  "_template_category": "automotive/body_structural",
+  "_editable_parameters": {
+    "pillar_height": 700.0,
+    "pillar_width_base": 80.0,
+    "pillar_width_top": 60.0,
+    "sheet_thickness": 1.8,
+    "flange_width": 20.0
+  },
+  "_engineering_note": "Hot-stamped UHSS (1500 MPa) B-pillar reinforcement. Tapered thickness profile: thicker at base for side impact energy absorption, thinner at top. Press-hardened per PHS process. Critical for FMVSS 214 side impact.",
+  "parts": {
+    "part_1": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 80.0, "Y": 1.8}}}},
+      "extrusion": {"extrude_depth_towards_normal": 700.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 0.75, "operation": "NewBodyFeatureOperation"},
+      "description": {"name": "Tapered Web", "shape": "Tapered Flat Plate", "length": 80.0, "width": 1.8, "height": 700.0}
+    },
+    "part_2": {
+      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [80.0, 0.0, 0.0]},
+      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 20.0, "Y": 1.8}}}},
+      "extrusion": {"extrude_depth_towards_normal": 700.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
+      "description": {"name": "Outer Weld Flange", "shape": "Flat Flange", "length": 20.0, "width": 1.8, "height": 700.0}
+    }
+  }
+}
