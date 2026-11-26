@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "templates directory",
-  "last_sync_at": "2026-11-26T09:00:21.118879+00:00",
+  "last_sync_at": "2026-11-26T16:06:53.414994+00:00",
   "summary": {
     "total": 355,
     "ready": 321,
@@ -21,7 +21,7 @@
       "thumbnail_url": "/outputs/previews/templates/Electrical/pcb_standoff.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:48:35.606864+00:00",
-      "checksum": "fc27988a60e09dc70379cc90fd3cc4905f80810cc1994a26d8fa2f2609a13691",
+      "checksum": "228cc6c259c2e9bc70536aecacd377c762c4c7163687ce55abdf6db9997d4c0a",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -38,7 +38,7 @@
       "thumbnail_url": "/outputs/previews/templates/Electrical/terminal_block.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:48:37.209602+00:00",
-      "checksum": "b2ebb6165a8a94a56b61db084c765f24cb0201830af67bc67afe9f7778fc0f01",
+      "checksum": "aab5e5705da753420e3e10e5169c7c0f70de9b89a307fe84dbb64c2f3e73f184",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -121,7 +121,7 @@
       "thumbnail_url": "/outputs/previews/templates/Fasteners/button_head_screw.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:48:47.128260+00:00",
-      "checksum": "5a60ddd74870bd551e5791f89f4424cfe14b3dcf6412d596e6295e3da98f9227",
+      "checksum": "40b6532ff8da6a53fb7dad882edf241ea0f6f1f344d7695ac30c5ddcf2c296a5",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -253,7 +253,7 @@
       "thumbnail_url": "/outputs/previews/templates/Fasteners/dowel_pin.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:48:56.331498+00:00",
-      "checksum": "ed76bfab5792503d3a3806b37e03623f4037eb8bc8e16cf6835bd7f0c8dfd884",
+      "checksum": "58ed7d906e1f7bc236d5221813bd5e3042c11d53f7175d375442bb404b989d32",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -315,7 +315,7 @@
       "thumbnail_url": "/outputs/previews/templates/Fasteners/fender_washer.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:49:01.071220+00:00",
-      "checksum": "14c22729363270bfe66f0abe8ceabc3a009c2aa02e1c03729254fe46ed442148",
+      "checksum": "7259db322c7460de6aaf376dc1e0b3edd7ec1bade8722c119afc591fb4097b3d",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -355,7 +355,7 @@
       "thumbnail_url": "/outputs/previews/templates/Fasteners/flat_head_screw.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:49:04.158090+00:00",
-      "checksum": "5ab9f65b857c9611cb0ca0899bb7b8522ee3f16f4df646ed6620ffe0e5cfc6d8",
+      "checksum": "32262a807691b0008766138ec332aa3e17fc6ef47b3e90b5956f6b0f74a5b388",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -372,7 +372,7 @@
       "thumbnail_url": "/outputs/previews/templates/Fasteners/flat_washer.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:49:05.673971+00:00",
-      "checksum": "7afbdd0ba8977b7f78e758fc9085dea1479f758f682dfd2b35610a84e3f89c35",
+      "checksum": "eb42f812936f66e603335f9743fab3f17076e933ba31bfff320c5485ba08c9c5",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -610,7 +610,7 @@
       "thumbnail_url": "/outputs/previews/templates/Fasteners/hex_head_bolt.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:49:22.190762+00:00",
-      "checksum": "7ff1f9b609096926b9ddafa58d92ce813701e0d5b2c30419275d67dbdd9c7da7",
+      "checksum": "3b69b35b0142a9cd2d6fbe9c19f140502c66fe34d39797f50dba03bd7417e5df",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -627,7 +627,7 @@
       "thumbnail_url": "/outputs/previews/templates/Fasteners/hex_nut.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:49:23.684800+00:00",
-      "checksum": "f00266af768679b7e6498e465872c985e0aa9c5324f9da806b953182b5d321f9",
+      "checksum": "b6c080743b2586f6f15d9c1b2ba7e1bf817b1b68e37b626ed2af515b368b3e41",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -689,7 +689,7 @@
       "thumbnail_url": "/outputs/previews/templates/Fasteners/lock_washer.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:49:28.056732+00:00",
-      "checksum": "c514bdd1e505037865fc473d7e7c6c042ce25702097462b6825e6ee937191b43",
+      "checksum": "ad9fb0f7e1e49e5bf14a74761b366c194c5309b5a73d28c040b8d92c39447585",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -749,7 +749,7 @@
       "thumbnail_url": "/outputs/previews/templates/Fasteners/retaining_ring.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:49:32.411228+00:00",
-      "checksum": "59ca04d9331c3f1b4accbe573158627f733fb4b57019786f16eb18c0e2824695",
+      "checksum": "6ad851f55943de67d4f26bee84332225b451a51fe449317d6f40dbf2bfbc0f20",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -833,7 +833,7 @@
       "thumbnail_url": "/outputs/previews/templates/Fasteners/set_screw.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:49:38.281899+00:00",
-      "checksum": "fe0b4cd20d8bad5d0ce0fe169b3a58d6a43ef6c7662b42940b4491859f752730",
+      "checksum": "368b17c9835075ae4140396cf887c11c8605ab8e35095fde99ec6cfe6b2d2d00",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -850,7 +850,7 @@
       "thumbnail_url": "/outputs/previews/templates/Fasteners/shoulder_bolt.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:49:39.783277+00:00",
-      "checksum": "1492e4822a4cf5175d86ede1515e493ddc7ed18174a154687e0c4dd09fefaf19",
+      "checksum": "c911382b8e1963c4e9ccd7358fd98dbb3257c75717985374654c36440b90da4a",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -888,7 +888,7 @@
       "thumbnail_url": "/outputs/previews/templates/Fasteners/socket_head_cap_screw.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:49:42.771304+00:00",
-      "checksum": "6567001cdcd7d24b79d0d5c70563f092db2d02647153beeb53b564d7eff146d5",
+      "checksum": "b60f52a0b1ae84e9829445b666502257e67fe50d267e96d9fd9edd2e4e2a4601",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -994,7 +994,7 @@
       "thumbnail_url": "/outputs/previews/templates/Fasteners/t_nut.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:49:50.048511+00:00",
-      "checksum": "87218e922ac34c75737b8cf34d502c35a20350c0bbbde0c2c075fe827f0bddec",
+      "checksum": "afbf2239be99eed616102cb76e365324ec6c8074d44d048cd2f66c3ed6760b48",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -1098,7 +1098,7 @@
       "thumbnail_url": "/outputs/previews/templates/Fasteners/wing_nut.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:49:57.541010+00:00",
-      "checksum": "5dd15ab80aca24712e19c788e6862130e35f90c0a67df4c26b11880b7d63103c",
+      "checksum": "e5a4568644632c2858a4b5511a0b0c9fe6e93fe07fb17995c79903e1eaf98bd2",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -1136,7 +1136,7 @@
       "thumbnail_url": "/outputs/previews/templates/Piping/elbow_fitting.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:51:02.647227+00:00",
-      "checksum": "92b12ea4f55ae029ad17553c9c01b2dd4a788a0cb3ca9d0f6ec725af040a42a4",
+      "checksum": "1a43e9d830d1aa9ac7720b9bdc2f74c1976f5fee3898c8a1631eab758e2c0ae7",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -1153,7 +1153,7 @@
       "thumbnail_url": "/outputs/previews/templates/Piping/hose_clamp.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:51:04.203451+00:00",
-      "checksum": "4df9afe1ec92986e17429cbd4f52b8528bec37266754dcbd7f20faf65f711c62",
+      "checksum": "736063efa84ecd5f6b6691d06a140003235981ae4a72767f6f5c744bf424df0a",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -1170,7 +1170,7 @@
       "thumbnail_url": "/outputs/previews/templates/Piping/o_ring.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:51:05.714051+00:00",
-      "checksum": "eb4d53669b33395c2cc829c7e60d5007dfcf7b886bcd9846b9b22b5c2ee3f093",
+      "checksum": "b34b48c275d1d82fb8c5ae2003bcaa2e46e5d15e5018977665e2566ddb7d86b4",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -1187,7 +1187,7 @@
       "thumbnail_url": "/outputs/previews/templates/Structural/angle_bracket.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:51:49.907909+00:00",
-      "checksum": "2b7663ba435314ceaaf246a3acd361a4a8e9ea67b657bc7c13f53a53b92704d1",
+      "checksum": "210721fff1bd6e47bbdc8b36ec53c7c5aef163a048185b0fd2b0aba018ac0b39",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -1251,7 +1251,7 @@
       "thumbnail_url": "/outputs/previews/templates/Structural/corner_gusset.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:51:54.383072+00:00",
-      "checksum": "d530acf246ae1b34ae677d56b82c869825280f0edeb6c6a211a9925bfe88ad4c",
+      "checksum": "fa47635995b141466f7cd1693f9b64b2bea59fff8c9071c61e50a2f772de7290",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -1268,7 +1268,7 @@
       "thumbnail_url": "/outputs/previews/templates/Structural/din_rail.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:51:55.959374+00:00",
-      "checksum": "ecc8fae19808b7c967a45fcddfb9cb0d9b55dc1b9f61c7700173827000ef8608",
+      "checksum": "895c2afa3a60dfde178d03487c8b7c0e7ffea08e7a51a432761d2da51819526e",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -1329,7 +1329,7 @@
       "thumbnail_url": "/outputs/previews/templates/Structural/end_cap.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:52:00.408335+00:00",
-      "checksum": "63dd589bd794630cf15dbd62d32e1ffb7b0d5d33e5afd60ad04c101d119f997e",
+      "checksum": "3a1744f9008958f32443ad73d546a1dc694b0bb90921242e876a686d90ff65a1",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -1694,7 +1694,7 @@
       "thumbnail_url": "/outputs/previews/templates/Structural/square_tubing.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:52:24.453968+00:00",
-      "checksum": "692db437351e639830a41331072cb30f54953a0917058f64f194cd269063c23d",
+      "checksum": "a69328a6a28d6cbc73a7a4bf3f4abd96f67f4a133ab82f0a84462e2a749e5aa9",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -1758,7 +1758,7 @@
       "thumbnail_url": "/outputs/previews/templates/Structural/t_slot_extrusion.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:52:28.928119+00:00",
-      "checksum": "f2466422e73e60f4edd7c4077ce16df14ca0bfed00308c45af6e7c82f2019983",
+      "checksum": "1db5a68c9945dd1c2cc9969a9554b197486cfcaf24a5aa5a4b155e058f81ef12",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -5910,7 +5910,7 @@
       "thumbnail_url": "/outputs/previews/templates/basic/box.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:48:29.299705+00:00",
-      "checksum": "6d6688d9107a2340650c7b0e97a21562d3b25d124db29c76c7f79e8aed7a5e92",
+      "checksum": "366e5e5274a857c442ab79b8b904299afd934b69f8a015a0ceffc080e1a639b2",
       "description": "Simple rectangular box - basic shape template",
       "editable_parameters": [],
       "error": null
@@ -5927,7 +5927,7 @@
       "thumbnail_url": "/outputs/previews/templates/basic/box_50x30x10.svg",
       "build_status": "ready",
       "last_built_at": "2026-11-24T14:50:07.216499+00:00",
-      "checksum": "aa805cda4c1faf2aa0909f4d71d6635cb282e93dbc7dee1b4f542afe95d483dd",
+      "checksum": "6b73310a92df4b4693a3e8ddbfd40079e7c34153ba124d93a2d104489cd2faab",
       "description": "Box 50mm x 30mm x 10mm",
       "editable_parameters": [],
       "error": null
@@ -5944,7 +5944,7 @@
       "thumbnail_url": "/outputs/previews/templates/basic/cylinder.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:48:32.438656+00:00",
-      "checksum": "bee4d1e62f78fb1120367a579a2802b75a143831df7143ec88bdc937eea23d0a",
+      "checksum": "2c1eb7db5e3e8bdeee7c123c5c7f12ddc97edc54e8632d47ac6c0fc559c5f388",
       "description": "Simple cylindrical rod - basic shape template",
       "editable_parameters": [],
       "error": null
@@ -5961,7 +5961,7 @@
       "thumbnail_url": "/outputs/previews/templates/basic/cylinder_10x20.svg",
       "build_status": "ready",
       "last_built_at": "2026-11-24T14:50:08.763595+00:00",
-      "checksum": "1a7d259384c5efcb5e4ddbade891beb0803bf17edcb03963092fb3576aced3ef",
+      "checksum": "60bc672c3425da52b69f1436b9b34387dfd225c3eeccad33466c12db0a3209c9",
       "description": "Cylinder with 10mm radius and 20mm height",
       "editable_parameters": [],
       "error": null
@@ -5978,7 +5978,7 @@
       "thumbnail_url": "/outputs/previews/templates/basic/tube.png",
       "build_status": "failed",
       "last_built_at": null,
-      "checksum": "eac4e6c9c574429afc6d08bb18c6e0df245ab24324fa3ea6839c6f3c14905a42",
+      "checksum": "5294aaf15a946e1154d8ef474ec819eac5fbed55e87d9efb2a3bf3e3965e5e36",
       "description": "Hollow cylindrical tube with 25mm outer radius, 20mm inner radius, 100mm height",
       "editable_parameters": [
         "outer_radius",
@@ -6003,7 +6003,7 @@
       "thumbnail_url": "/outputs/previews/templates/enclosures/electronics_enclosure_ip67.png",
       "build_status": "failed",
       "last_built_at": null,
-      "checksum": "7db09d8db3b04a2830df669b60dc4de588c191b208987dfee43668789f7ba79b",
+      "checksum": "27e143e2b7db9ac823cdbcac1afcae104991c71fcd903c1b7d59c18cf1aa1247",
       "description": "",
       "editable_parameters": {
         "outer_length": 200,
@@ -6042,7 +6042,7 @@
       "thumbnail_url": "/outputs/previews/templates/enclosures/lathe_tailstock_body.png",
       "build_status": "failed",
       "last_built_at": null,
-      "checksum": "7a155e8f0be9fd3f43e55e16a0868d64ebdd714db2929960814fd817d375afdd",
+      "checksum": "69802f2c34af3c23543d2622fc31d6bf0d4e0804cfa333059bd13d3b5cf9a7e6",
       "description": "",
       "editable_parameters": {
         "body_length": 180,
@@ -6077,7 +6077,7 @@
       "thumbnail_url": "/outputs/previews/templates/enclosures/nema_motor_mount.png",
       "build_status": "failed",
       "last_built_at": null,
-      "checksum": "f71f68098b0d65da5aac97cab40f374535ed6dec09bc7f85dc592522b8e52f44",
+      "checksum": "d220d60fbdc2995b14bca945b6c71e67424a1785128c3896e43f4a67a1c25d03",
       "description": "",
       "editable_parameters": {
         "mount_width": 120,
@@ -6181,7 +6181,7 @@
       "thumbnail_url": "/outputs/previews/templates/fluid_power/centrifugal_impeller.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:50:05.318924+00:00",
-      "checksum": "45e311dfff71a33106d63d031eff3d02b42ed6238e7451f728780836825cbfb0",
+      "checksum": "8ef10d5dd49e653c5bdb58bdcbac774043bb8167f8e83401b5d50ea791ffad0b",
       "description": "",
       "editable_parameters": {
         "impeller_diameter": 150,
@@ -6353,7 +6353,7 @@
       "thumbnail_url": "/outputs/previews/templates/fluid_power/heat_exchanger_tube_sheet.png",
       "build_status": "failed",
       "last_built_at": null,
-      "checksum": "2ef5ddb7171c926e03f7c08a6e9f129d097b646bc18c6122d5a92ac4d949fd97",
+      "checksum": "0e6dbb65ff95b5b581e250aec150ba7f494ec7ee3f00562dbd18dd66a9156671",
       "description": "",
       "editable_parameters": {
         "plate_diameter": 200,
@@ -6483,7 +6483,7 @@
       "thumbnail_url": "/outputs/previews/templates/fluid_power/hydraulic_manifold_block.png",
       "build_status": "failed",
       "last_built_at": null,
-      "checksum": "927090a7d4c465c06db0133e8211f9703a56b2e769429b56b5568e108793eafc",
+      "checksum": "31a2b438912952f5a703d9b96a090d572683ff230fcbc1a6b4c0f23c85172bb3",
       "description": "",
       "editable_parameters": {
         "block_length": 120,
@@ -6863,7 +6863,7 @@
       "thumbnail_url": "/outputs/previews/templates/fluid_power/venturi_nozzle.png",
       "build_status": "failed",
       "last_built_at": null,
-      "checksum": "1bb82a85f1df801f12ae293ecfdd7747904b3cda6d177b54a23b8638452d562f",
+      "checksum": "a155f1580942e5449ace0f0a238f7c6eb1ba49f2d9756ab31a431cebf2fcf961",
       "description": "",
       "editable_parameters": {
         "inlet_diameter": 50,
@@ -6899,7 +6899,7 @@
       "thumbnail_url": "/outputs/previews/templates/linkages/knuckle_joint.png",
       "build_status": "failed",
       "last_built_at": null,
-      "checksum": "a5d342fbf137617aff23c796d4aff41b63220bfdddf0af407ecf6e581e69fa01",
+      "checksum": "bcf700b09367e6803602cc1ce0d64c51f62003595766c01513dbea7d52247db5",
       "description": "",
       "editable_parameters": {
         "rod_diameter": 25,
@@ -6934,7 +6934,7 @@
       "thumbnail_url": "/outputs/previews/templates/linkages/rod_end_bearing_housing.png",
       "build_status": "failed",
       "last_built_at": null,
-      "checksum": "c88fc0314910e80a5ba3dbe3c144e3132b39a7a922e7a49365730d74f89ba7cd",
+      "checksum": "00b0e9ac51c3a71b32923ac6286903d20eb64294871674c7fe58a9d1c3706b97",
       "description": "",
       "editable_parameters": {
         "housing_outer_diameter": 35,
@@ -6967,7 +6967,7 @@
       "thumbnail_url": "/outputs/previews/templates/linkages/universal_coupling_yoke.png",
       "build_status": "failed",
       "last_built_at": null,
-      "checksum": "d4e3ba9a610fb76c1bf7ab6cde18ca4ac03d8ed9f5cd0efc709bf50c31874cda",
+      "checksum": "6ec5b13a92482f5a44fa462d52f05d1ef41e56f76a8142d8220b660e629e0ece",
       "description": "",
       "editable_parameters": {
         "yoke_width": 60,
@@ -7001,7 +7001,7 @@
       "thumbnail_url": "/outputs/previews/templates/mechanical/ball_bearing.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:50:41.814732+00:00",
-      "checksum": "3871c087adb1d3902e492ece04b06f5d949327b2bd789d1bcac32cd6a4d796b0",
+      "checksum": "bf42bd2754308183793b4c3a97d9fa32dfae8789706141bc2b83e8c3dad2fa8d",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -7018,7 +7018,7 @@
       "thumbnail_url": "/outputs/previews/templates/mechanical/flange.png",
       "build_status": "failed",
       "last_built_at": null,
-      "checksum": "e8f50c2b1015a14726c82f201d7255d44450dc3a4b126a53652beb558bd92aed",
+      "checksum": "7c4e14688bbbd3b039ab59b671a79a03a9e66675fb9a6816dcdf9e582bb790e1",
       "description": "Circular flange 100mm diameter with 25mm center hole and 6\u00d7 M5 bolt holes on 70mm PCD",
       "editable_parameters": [
         "outer_diameter",
@@ -7046,7 +7046,7 @@
       "thumbnail_url": "/outputs/previews/templates/mechanical/flanged_bushing.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:50:43.299278+00:00",
-      "checksum": "18dd353415f529a8617da4cfc3c78ffa1a6b94a27c02202939b9dcc991263946",
+      "checksum": "f8600b8f26c7db131dd18272455c8cabd3b285f8a459744086f819e5f9c7f47d",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -7063,7 +7063,7 @@
       "thumbnail_url": "/outputs/previews/templates/mechanical/l_bracket.png",
       "build_status": "failed",
       "last_built_at": null,
-      "checksum": "b58da9f5f564790fc6c33c29128f62c82bfc2e25b55010cf4899806ebfe22c1c",
+      "checksum": "ed70e911296b6dddc31d42ddcc91e7900a91da499850beeb0531b502e7aa6678",
       "description": "L-shaped mounting bracket 80\u00d760\u00d710mm with 20mm thickness and 3mm fillet",
       "editable_parameters": [
         "base_length",
@@ -7090,7 +7090,7 @@
       "thumbnail_url": "/outputs/previews/templates/mechanical/lead_screw.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:50:44.736958+00:00",
-      "checksum": "ae38722ac4d4056e98898de7f7dccd322fcfa1cafc9fae6b477c00d2aefd46d4",
+      "checksum": "e432d6e721f18a4af78a588a0b3f850fb0c7af2259a55542d409518f298a1762",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -7107,7 +7107,7 @@
       "thumbnail_url": "/outputs/previews/templates/mechanical/leveling_foot.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:50:46.225057+00:00",
-      "checksum": "d463ec1cd5785c273c48aad28b1e7629639e3bec2cf45d87e1cc5cc54126854c",
+      "checksum": "b9c3ec3383efc38c28f4dba00e0240c4d21d6016433646b342378b2b6848499c",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -7124,7 +7124,7 @@
       "thumbnail_url": "/outputs/previews/templates/mechanical/rigid_caster.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:50:47.859845+00:00",
-      "checksum": "27513e38f89063b7091c06a500c53490a748c8b0d133fe69ca3d7aa2e1c19305",
+      "checksum": "fd1dfb484a8be6d135be47610fe6c4d42bd7f1525f82457d2534c983ffa8ee05",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -7141,7 +7141,7 @@
       "thumbnail_url": "/outputs/previews/templates/mechanical/rigid_coupling.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:50:49.357748+00:00",
-      "checksum": "d6354b802b931fb1fd2f013fddfe9689a4c34e564b0fd1c03616bba4c9e20296",
+      "checksum": "c00c4c05b226b4752da82f03e9aded2d9e291c860d8719b715b026f5a0b3da8d",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -7158,7 +7158,7 @@
       "thumbnail_url": "/outputs/previews/templates/mechanical/shaft_collar_split.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:50:50.861845+00:00",
-      "checksum": "26f1c778fad181a427620b35823599c6e206c701363a07dc248d07aa8e438772",
+      "checksum": "d749335e6c51bbc2b57b7b89023ce39a510bed5e8696d60737f9dff86dec43b4",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -7175,7 +7175,7 @@
       "thumbnail_url": "/outputs/previews/templates/mechanical/sleeve_bushing.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:50:52.319106+00:00",
-      "checksum": "ceeddc1e0380f0e2ba11d39a888d2a90f3f53b1c1dd7549debd9c7346d129dca",
+      "checksum": "355489596bf019a13c6b4994617045dbf5797920bad733c8d15744b568a3b326",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -7192,7 +7192,7 @@
       "thumbnail_url": "/outputs/previews/templates/mechanical/spur_gear.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:50:54.328395+00:00",
-      "checksum": "25ff4975c23d2facf535544417bbbb02a2ccd7d00f642c7531f13aeea2a313d6",
+      "checksum": "6949fbac2b022bff01ba6a5167e0dd774a6f6724095408fb9a7f0e4aea09749c",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -7209,7 +7209,7 @@
       "thumbnail_url": "/outputs/previews/templates/mechanical/swivel_caster.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:50:56.159011+00:00",
-      "checksum": "c83afcf226677640cdb78fce74213bbea331abb5fd45cf86cdbf2972b2fd3193",
+      "checksum": "765991827d45f46590a3e2d3bdb080bab3c461d9452e5f33f55bf1de20ada589",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -7226,7 +7226,7 @@
       "thumbnail_url": "/outputs/previews/templates/mechanical/threaded_rod.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:50:57.627528+00:00",
-      "checksum": "5c4795c034f3bb79ca783a96e2f43d1c3423ee7a12acf013f07f0464b20de8de",
+      "checksum": "7cfb5afe28f0236b107430a4dcaed3c119cfb9580b11e456533d76055e63da29",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -7243,7 +7243,7 @@
       "thumbnail_url": "/outputs/previews/templates/mechanical/timing_belt_pulley.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:50:59.140211+00:00",
-      "checksum": "90665ace2243d71e95f5ffe360e48f5009ee7da2111f6489d89ae33394e5084d",
+      "checksum": "fd3810d84f0605e4769a9afb913d6d58bc5f5f7c35cc8104855eb42963f17123",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -7260,7 +7260,7 @@
       "thumbnail_url": "/outputs/previews/templates/mechanical/timing_pulley.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:51:01.093431+00:00",
-      "checksum": "f39af16131ac57274ef14938fe371eae97804f1b2fa3762eda74ac1ba2f615d8",
+      "checksum": "e2e939852ea2d71f0f7dbe1413a5bc588e238275de412cf539863eac8478483f",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -7277,7 +7277,7 @@
       "thumbnail_url": "/outputs/previews/templates/patterns/bolt_circle.png",
       "build_status": "failed",
       "last_built_at": null,
-      "checksum": "9ca7a18f0b4983786f412413b2e8f39ff479edbbd0c4f21077c07911898410d0",
+      "checksum": "7ef8d6cc22f1ce077c6ab5f3138b0393f1f7687eec54f64a425d192c2141beeb",
       "description": "Polar pattern template - 6 holes equally spaced on a 60mm diameter circle",
       "editable_parameters": [
         "hole_diameter",
@@ -7303,7 +7303,7 @@
       "thumbnail_url": "/outputs/previews/templates/patterns/linear_array.png",
       "build_status": "failed",
       "last_built_at": null,
-      "checksum": "fe24067577ffb25cb97d508a0420a9729c13d75b85a48d9f77c3b2a44c70c5cc",
+      "checksum": "3e6734deb025fce27bb2ac510a740dfa023bb57db37bd8f4efe03219ae3e1027",
       "description": "Linear pattern template - 8 square slots spaced 20mm apart",
       "editable_parameters": [
         "slot_size",
@@ -7420,7 +7420,7 @@
       "thumbnail_url": "/outputs/previews/templates/power_transmission/ball_screw_nut.png",
       "build_status": "failed",
       "last_built_at": null,
-      "checksum": "b79f29e2bc9029411e514fd3c46303df168b0f57742f1b77ca869caf255a9ecf",
+      "checksum": "9eee274bcd58abb0cb5be9c31760e506b2e3d8e5b1334b185a70aca292d67d0e",
       "description": "",
       "editable_parameters": {
         "nut_outer_diameter": 36,
@@ -7497,7 +7497,7 @@
       "thumbnail_url": "/outputs/previews/templates/power_transmission/cv_joint_housing.png",
       "build_status": "failed",
       "last_built_at": null,
-      "checksum": "5f43a921b581aed1a612b6d6544f63e9693c35c229c1df2e334d5356bfbf56fc",
+      "checksum": "b75434d3935d780ba8b67bb017770368f3b7f2168db6b780a18623825da99778",
       "description": "",
       "editable_parameters": {
         "outer_diameter": 80,
@@ -7528,7 +7528,7 @@
       "thumbnail_url": "/outputs/previews/templates/power_transmission/geneva_drive.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:51:16.133500+00:00",
-      "checksum": "a259f75eb80465d49b38b89a631eee747ce4808513e3db349b52ca5881a43f57",
+      "checksum": "11924ac5f486fa039272c968f22ef1c82a90e8e99ff8d75e1bfd4abb5411cd9d",
       "description": "",
       "editable_parameters": {
         "driver_diameter": 60,
@@ -7578,7 +7578,7 @@
       "thumbnail_url": "/outputs/previews/templates/power_transmission/helical_gear.png",
       "build_status": "failed",
       "last_built_at": null,
-      "checksum": "7f919c254a8daa6f5a568b9030d1de8b090313e1b4fce681d74a38dac2721fc8",
+      "checksum": "285e099445e5e786ae4433b67fbd216d07e3c4b3efe1e44ad063112648f049f6",
       "description": "",
       "editable_parameters": {
         "num_teeth": 20,
@@ -7859,7 +7859,7 @@
       "thumbnail_url": "/outputs/previews/templates/power_transmission/spline_shaft.png",
       "build_status": "failed",
       "last_built_at": null,
-      "checksum": "f78a914351984aa1a00bfd3f5f65deac064476d54ae1cd9272a41dd70e796b88",
+      "checksum": "b43cbb3723a2ee4253796b50df7dbace3a37f7c5a9bcf44026e5d26435678c90",
       "description": "",
       "editable_parameters": {
         "shaft_diameter": 25,
@@ -8080,7 +8080,7 @@
       "thumbnail_url": "/outputs/previews/templates/power_transmission/worm_gear_set.svg",
       "build_status": "ready",
       "last_built_at": "2026-03-20T06:51:46.955888+00:00",
-      "checksum": "7c255245e2679e27db8532e329e6093e5ad907e9d86204871e11f87ecfdd3c75",
+      "checksum": "17e838ca94f2cacf2430472453f8364255ea64dff86b90e87a632e27919d3bc2",
       "description": "",
       "editable_parameters": {
         "worm_diameter": 30,
@@ -8174,7 +8174,7 @@
       "thumbnail_url": "/outputs/previews/templates/tooling/drill_jig_bushing_carrier.png",
       "build_status": "failed",
       "last_built_at": null,
-      "checksum": "c8e8050ac1d249dfa50d17b33d0a97e679bb618559e2064108cd22b28955bafa",
+      "checksum": "7bb5f9e1be8510805c746c8bc18ef8dba93d2506428423611eb7f5605c75b4ed",
       "description": "",
       "editable_parameters": {
         "plate_length": 150,
@@ -8233,7 +8233,7 @@
       "thumbnail_url": "/outputs/previews/templates/tooling/indexing_plate.png",
       "build_status": "failed",
       "last_built_at": null,
-      "checksum": "c80d15e23ab52b955270ffb3746b7cd49d729b1bfa72cc07f61e172cf67beb26",
+      "checksum": "d58093f39cfe52681264ecc4ee36f4390921038829a8002e27221c212eaa787a",
       "description": "",
       "editable_parameters": {
         "plate_diameter": 200,
@@ -8296,7 +8296,7 @@
       "thumbnail_url": "/outputs/previews/templates/tooling/plummer_block_housing.png",
       "build_status": "failed",
       "last_built_at": null,
-      "checksum": "cc31e6b4bc58bd6f69f5db42a34d4fb947c438398543329d82916461e07cf9b5",
+      "checksum": "a52f2295ca66e059839798f8b1f94f4031f6fb08ce8f46395a9eb6f77ae3d812",
       "description": "",
       "editable_parameters": {
         "bearing_bore": 50,
@@ -8401,7 +8401,7 @@
       "thumbnail_url": "/outputs/previews/templates/tooling/vise_jaw.png",
       "build_status": "failed",
       "last_built_at": null,
-      "checksum": "0da379079fa2443bafa70f27c217704b37b13c9b345c8f2f5193694dc7c30963",
+      "checksum": "e87fcc305ccecd198398d2483a69d92d44dcb28febdf1ff5fd0b61c40dc70bff",
       "description": "",
       "editable_parameters": {
         "jaw_length": 100,
