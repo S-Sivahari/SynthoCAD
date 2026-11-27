@@ -2195,6 +2195,15 @@ input:focus-visible {
     border-color: rgba(100, 160, 240, 0.3);
 }
 
+.step3d-btn.hidden {
+    display: none;
+}
+
+.step3d-btn-danger:hover {
+    background: rgba(140, 45, 45, 0.92);
+    color: #ffd6d6;
+}
+
 .step3d-viewbar {
     position: absolute;
     left: 50%;
@@ -3080,4 +3089,28 @@ input:focus-visible {
     color: #4ade80;
     margin-top: 4px;
     line-height: 1.4;
+}
+
+/* Move-mode label – bottom-left of the 3D viewer */
+.step3d-move-label {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    z-index: 20;
+    max-width: calc(100% - 24px);
+    padding: 5px 10px;
+    background: rgba(30, 35, 42, 0.88);
+    border: 1px solid rgba(100, 160, 240, 0.3);
+    border-radius: 4px;
+    color: #a8c8f0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.step3d-move-label.hidden {
+    display: none;
 }

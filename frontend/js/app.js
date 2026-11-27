@@ -48,6 +48,7 @@ const state = {
     // ── Named Points ──────────────────────────────────────────────────
     namedPoints: {},            // { name: [x, y, z] } — user-saved surface coordinates
     pointPickMode: false,       // whether point-pick mode is active
+    moveMode: false,            // whether the 3D move gizmo is active
     pendingPoint: null,         // [x, y, z] of the last clicked-but-not-yet-named point
     editDockExpanded: false,    // compact bottom drawer expanded/collapsed
 };
@@ -163,7 +164,17 @@ async function initApp() {
         ensurePreviewRendered({ switchToPreviewTab: false });
     });
     window.addEventListener('stepviewer:model-cleared', () => {
-        setViewerPresetBarVisible(false);
+        setViewerPresetBarVisible(stepViewer.hasModel());
+    });
+    window.addEventListener('stepviewer:model-added', () => {
+        setViewerPresetBarVisible(true);
+    });
+    // Show "Remove" only while an added (non-base) model is attached to the move gizmo
+    window.addEventListener('stepviewer:model-selected', (e) => {
+        const sel = e.detail;
+        const btn = document.getElementById('step3d-btn-remove');
+        if (btn) btn.classList.toggle('hidden', !(state.moveMode && sel && !sel.isBase));
+        _updateMoveLabel(sel);
     });
 
     // Make 3D viewer a drop zone for template cards
@@ -268,6 +279,28 @@ function setupEventListeners() {
         if (e.key === 'Escape' && state.groupMode) {
             e.preventDefault();
             exitGroupMode({ clearSelection: true, notify: true });
+            return;
+        }
+
+        // 3D viewer move-mode shortcuts (ignored while typing)
+        const t = e.target;
+        const typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+        if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+        const viewerVisible = document.getElementById('panel-viewer3d')?.classList.contains('active');
+        if (!viewerVisible) return;
+
+        if ((e.key === 'm' || e.key === 'M') && stepViewer.hasModel()) {
+            e.preventDefault();
+            toggleMoveMode();
+        } else if (state.moveMode && e.key === 'Escape') {
+            e.preventDefault();
+            toggleMoveMode(false);
+        } else if (state.moveMode && (e.key === 'Delete' || e.key === 'Backspace')) {
+            e.preventDefault();
+            removeSelectedViewerModel();
+        } else if (state.moveMode && (e.key === 'r' || e.key === 'R')) {
+            e.preventDefault();
+            if (stepViewer.resetSelectedPosition()) showToast('Position reset', 'info');
         }
     });
 
@@ -398,19 +431,22 @@ function setupEventListeners() {
 
     const view3dBtn = DOM.view3dBtn();
     if (view3dBtn) {
-        view3dBtn.addEventListener('click', async () => {
-            if (!state.previewFile) return;
-            switchTab('viewer3d');
-            await stepViewer.loadStepFile(state.previewFile);
-            addToHistory(state.previewFile);
-            await loadParameters();
-            if (state.ocpFeatures) stepViewer.setFaceFeatures(state.ocpFeatures);
-            await ensurePreviewRendered({ switchToPreviewTab: false });
-        });
+        view3dBtn.addEventListener('click', _renderSelectedFileIn3D);
     }
 
     // Edit STEP button
     if (DOM.editBtn()) DOM.editBtn().addEventListener('click', handleEditStep);
+}
+
+/** Load state.previewFile as the base model in the 3D viewer. */
+async function _renderSelectedFileIn3D() {
+    if (!state.previewFile) return;
+    switchTab('viewer3d');
+    await stepViewer.loadStepFile(state.previewFile);
+    addToHistory(state.previewFile);
+    await loadParameters();
+    if (state.ocpFeatures) stepViewer.setFaceFeatures(state.ocpFeatures);
+    await ensurePreviewRendered({ switchToPreviewTab: false });
 }
 
 function _setSelectedFileUI(file) {
@@ -1112,6 +1148,7 @@ function setLLMProvider(provider) {
 
 /** Toggle point-pick mode on/off. */
 function togglePointPickMode() {
+    if (!state.pointPickMode && state.moveMode) toggleMoveMode(false);
     state.pointPickMode = !state.pointPickMode;
     stepViewer.enablePointPick(state.pointPickMode);
     const btn = document.getElementById('step3d-btn-pick');
@@ -1124,6 +1161,61 @@ function togglePointPickMode() {
         state.pendingPoint = null;
         _hidePointNameBar();
     }
+}
+
+/** Toggle the 3D move gizmo. Pass true/false to force a state. */
+function toggleMoveMode(force) {
+    const next = typeof force === 'boolean' ? force : !state.moveMode;
+    if (next && !stepViewer.hasModel()) {
+        showToast('Load a model first', 'warning');
+        return;
+    }
+    if (next && state.pointPickMode) togglePointPickMode();
+    if (next && state.groupMode) exitGroupMode({ clearSelection: false, notify: false });
+
+    const applied = stepViewer.setMoveMode(next);
+    if (next && !applied) {
+        showToast('Move tool failed to load (check your network connection)', 'error');
+        return;
+    }
+    state.moveMode = next;
+    const btn = document.getElementById('step3d-btn-move');
+    if (btn) btn.classList.toggle('active', state.moveMode);
+    if (!state.moveMode) {
+        const removeBtn = document.getElementById('step3d-btn-remove');
+        if (removeBtn) removeBtn.classList.add('hidden');
+        _updateMoveLabel(null);
+    } else {
+        showToast('Move ON — click a part, then drag the arrows. Shift+click moves the whole model, R resets, Esc exits.', 'info');
+    }
+}
+
+/** Small overlay telling the user what the move gizmo is attached to. */
+function _updateMoveLabel(sel) {
+    const el = document.getElementById('step3d-move-label');
+    if (!el) return;
+    if (!state.moveMode || !sel) {
+        el.classList.add('hidden');
+        return;
+    }
+    const parts = sel.components ? sel.components.length : 1;
+    let text = `Moving: ${sel.name}`;
+    if (sel.component) {
+        text += ` › ${sel.component.name}  (part ${sel.components.findIndex(c => c.id === sel.component.id) + 1}/${parts}, Shift+click for whole model)`;
+    } else if (parts > 1) {
+        text += `  (whole model — click a part to move it alone)`;
+    }
+    el.textContent = text;
+    el.classList.remove('hidden');
+}
+
+/** Remove the added model currently attached to the move gizmo. */
+function removeSelectedViewerModel() {
+    if (!stepViewer.removeSelectedModel()) {
+        showToast('Select an added model to remove (the base model cannot be removed)', 'warning');
+        return;
+    }
+    showToast('Model removed', 'info');
 }
 
 /** Called by the stepViewer point-pick callback with the clicked surface coords. */
@@ -2018,16 +2110,17 @@ function handleTemplateDragEnd(event) {
     card.classList.remove('dragging');
 }
 
-function handleViewerDragOver(event) {
+function _dragHasType(event, type) {
     const types = event.dataTransfer?.types;
-    const hasTemplateType = !!types && (
-        (typeof types.includes === 'function' && types.includes('application/x-synthocad-template')) ||
-        (typeof types.contains === 'function' && types.contains('application/x-synthocad-template')) ||
-        Array.from(types).includes('application/x-synthocad-template')
-    );
+    if (!types) return false;
+    if (typeof types.includes === 'function') return types.includes(type);
+    if (typeof types.contains === 'function') return types.contains(type);
+    return Array.from(types).includes(type);
+}
 
-    // Only handle template drops (not file drops from OS)
-    if (!hasTemplateType) {
+function handleViewerDragOver(event) {
+    // Accept template cards and STEP files dragged in from the OS
+    if (!_dragHasType(event, 'application/x-synthocad-template') && !_dragHasType(event, 'Files')) {
         return;
     }
 
@@ -2047,18 +2140,16 @@ function handleViewerDragLeave(event) {
     }
 }
 
+/**
+ * Drop onto the 3D viewer:
+ *  - empty viewer       → the dropped model becomes the base model (editable)
+ *  - model already open → the dropped model is ADDED next to it (movable)
+ *  - Shift + drop       → replace the base model instead of adding
+ */
 async function handleViewerDrop(event) {
-    const types = event.dataTransfer?.types;
-    const hasTemplateType = !!types && (
-        (typeof types.includes === 'function' && types.includes('application/x-synthocad-template')) ||
-        (typeof types.contains === 'function' && types.contains('application/x-synthocad-template')) ||
-        Array.from(types).includes('application/x-synthocad-template')
-    );
-
-    // Only handle template drops
-    if (!hasTemplateType) {
-        return;
-    }
+    const isTemplate = _dragHasType(event, 'application/x-synthocad-template');
+    const file = !isTemplate ? event.dataTransfer?.files?.[0] : null;
+    if (!isTemplate && !file) return;
 
     event.preventDefault();
 
@@ -2071,16 +2162,56 @@ async function handleViewerDrop(event) {
         return;
     }
 
-    try {
-        const templateData = JSON.parse(
-            event.dataTransfer.getData('application/x-synthocad-template')
-        );
+    const addAsExtra = stepViewer.hasModel() && !event.shiftKey;
 
-        await loadTemplateIntoViewer(templateData);
+    try {
+        if (isTemplate) {
+            const templateData = JSON.parse(
+                event.dataTransfer.getData('application/x-synthocad-template')
+            );
+            if (addAsExtra) {
+                await addTemplateToViewer(templateData);
+            } else {
+                await loadTemplateIntoViewer(templateData);
+            }
+            return;
+        }
+
+        if (!/\.(step|stp)$/i.test(file.name)) {
+            showToast('Only .step / .stp files can be dropped here', 'warning');
+            return;
+        }
+        if (addAsExtra) {
+            await _addModelWithSpinner(file.name, () => stepViewer.addStepFile(file));
+        } else {
+            selectStepFile(file);
+            await _renderSelectedFileIn3D();
+        }
     } catch (error) {
-        console.error('[drag-drop] Failed to load dropped template:', error);
-        showToast(`Failed to load template: ${error.message}`, 'error');
+        console.error('[drag-drop] Failed to load dropped model:', error);
+        showToast(`Failed to load model: ${error.message}`, 'error');
     }
+}
+
+/** Add a template as an extra, movable model alongside the current one. */
+async function addTemplateToViewer(templateData) {
+    const { stepUrl, name, templateId } = templateData;
+    if (!stepUrl) throw new Error('Template has no STEP file');
+    const fullStepUrl = stepUrl.startsWith('http') ? stepUrl : `${APP_ORIGIN}${stepUrl}`;
+    const label = name || (templateId || '').split('/').pop() || 'model';
+    await _addModelWithSpinner(label, () => stepViewer.addStepUrl(fullStepUrl, label));
+}
+
+async function _addModelWithSpinner(label, addFn) {
+    switchTab('viewer3d');
+    showLoading(`Adding "${label}"...`);
+    try {
+        await addFn();
+    } finally {
+        hideLoading();
+    }
+    const count = stepViewer.getModels().length;
+    showToast(`Added "${label}" (${count} models). Press M or click Move to reposition. Shift+drop replaces.`, 'success');
 }
 
 async function loadTemplateIntoViewer(templateData) {

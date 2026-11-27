@@ -22,6 +22,24 @@ const stepViewer = (() => {
     let occtInstance = null;
 
     const GRID_STEP = 5;
+    let _viewHeight = 300;          // world units visible vertically at zoom 1 (orthographic)
+    let _aspect = 1;
+
+    // ── Multi-model / Move State ─────────────────────────────────────────────
+    // Every model lives in   pivot (Group, at bbox centre)  →  inner (Group, offset by -centre)  →  face meshes.
+    // Moving a model changes only pivot.position, so mesh geometry stays in the
+    // original STEP coordinates (which the backend face analysis relies on).
+    // The "base" model is the one the edit pipeline / face selection work on;
+    // "extra" models are additional parts dropped into the scene.
+    let _baseModel = null;          // { id, name, pivot, inner, meshes }
+    let _extraModels = [];          // [{ id, name, pivot, inner, meshes }]
+    let _modelSeq = 0;
+    let transformControls = null;
+    let _moveMode = false;
+    let _selectedModel = null;      // model that owns what the move gizmo is attached to
+    let _selectedComponent = null;  // the single part being moved (null = whole model)
+    let _pointerDownOnGizmo = false;
+    const EXTRA_COLORS = [0x9a8a5a, 0x6a9a7a, 0x9a6a8a, 0x7a7aaa, 0xa07a5a];
 
     // ── Face Selection State ─────────────────────────────────────────────────
     let raycaster = null;
@@ -43,6 +61,7 @@ const stepViewer = (() => {
     let _pointPickMode = false;
     let _pointPickCb = null;        // fn([x,y,z]) called when surface is clicked
     let _pendingPointMarker = null; // dot group for the just-clicked-not-yet-named point
+    let _pendingMarkerFrame = null; // component group the pending point was picked on
     let _namedPointMarkers = new Map(); // name → THREE.Group (permanent dot + label)
 
     // ── OCP Feature Index ────────────────────────────────────────────────────
@@ -93,16 +112,37 @@ const stepViewer = (() => {
         dirB.position.set(-60, -40, -80);
         scene.add(dirB);
 
-        // Camera
-        camera = new THREE.PerspectiveCamera(45, 1, 0.01, 50000);
+        // Camera — orthographic (CAD-style): a part keeps the same on-screen size no
+        // matter how near or far it is, so moving parts never looks like resizing them.
+        // Zooming changes camera.zoom (handled by OrbitControls) instead of distance.
+        camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -50000, 50000);
         camera.position.set(200, 150, 200);
+        _applyFrustum();
 
         // OrbitControls — loaded via CDN addons
         controls = new THREE.OrbitControls(camera, canvas);
         controls.enableDamping = true;
         controls.dampingFactor = 0.07;
-        controls.minDistance = 0.1;
-        controls.maxDistance = 10000;
+        controls.minZoom = 0.01;
+        controls.maxZoom = 1000;
+
+        // Move gizmo (TransformControls — loaded via CDN addons)
+        if (THREE.TransformControls) {
+            transformControls = new THREE.TransformControls(camera, canvas);
+            transformControls.setMode('translate');
+            transformControls.setSize(0.9);
+            transformControls.addEventListener('dragging-changed', (e) => {
+                controls.enabled = !e.value;
+                if (!e.value && _selectedModel) {
+                    window.dispatchEvent(new CustomEvent('stepviewer:model-moved', {
+                        detail: _selectionInfo(),
+                    }));
+                }
+            });
+            scene.add(transformControls);
+        } else {
+            console.warn('[step-viewer] TransformControls not loaded — move mode unavailable');
+        }
 
         // Resize handling
         const container = document.getElementById('step3d-container');
@@ -138,15 +178,17 @@ const stepViewer = (() => {
         _loadOcct();
     }
 
+    // Load (or replace) the BASE model. Extra models already in the scene are kept,
+    // and the base model keeps any offset the user gave it with the move gizmo.
     async function loadStepFile(file) {
         if (!file) return;
         _setStatus(STATUS.loading);
-        _clearMeshes();
+        const offset = _clearMeshes();
 
         try {
             await _ensureOcct();
             const buffer = await file.arrayBuffer();
-            await _importAndRender(new Uint8Array(buffer), file.name);
+            await _importAndRender(new Uint8Array(buffer), file.name, offset);
         } catch (err) {
             console.error('[step-viewer] loadStepFile failed:', err);
             _setStatus(STATUS.error(err.message || 'Failed to load STEP file'));
@@ -156,7 +198,7 @@ const stepViewer = (() => {
     async function loadStepUrl(url) {
         if (!url) return;
         _setStatus(STATUS.loading);
-        _clearMeshes();
+        const offset = _clearMeshes();
 
         try {
             await _ensureOcct();
@@ -164,15 +206,232 @@ const stepViewer = (() => {
             if (!resp.ok) throw new Error(`HTTP ${resp.status} fetching STEP`);
             const buffer = await resp.arrayBuffer();
             const name = url.split('/').pop() || 'model.step';
-            await _importAndRender(new Uint8Array(buffer), name);
+            await _importAndRender(new Uint8Array(buffer), name, offset);
         } catch (err) {
             console.error('[step-viewer] loadStepUrl failed:', err);
             _setStatus(STATUS.error(err.message || 'Failed to fetch STEP file'));
         }
     }
 
+    // ── Extra models (added alongside the base model) ─────────────────────────
+
+    /** Add an extra model from a URL next to the existing ones. Throws on failure. */
+    async function addStepUrl(url, displayName) {
+        if (!url) throw new Error('No STEP URL given');
+        await _ensureOcct();
+        const resp = await fetch(url);
+        if (resp.status === 404) throw new Error('STEP file not found — the template may not be built yet');
+        if (!resp.ok) throw new Error(`HTTP ${resp.status} fetching STEP`);
+        const buffer = await resp.arrayBuffer();
+        const name = displayName || url.split('/').pop() || 'model.step';
+        return _addExtraModel(new Uint8Array(buffer), name);
+    }
+
+    /** Add an extra model from a local File next to the existing ones. Throws on failure. */
+    async function addStepFile(file, displayName) {
+        if (!file) throw new Error('No file given');
+        await _ensureOcct();
+        const buffer = await file.arrayBuffer();
+        return _addExtraModel(new Uint8Array(buffer), displayName || file.name);
+    }
+
+    function _addExtraModel(uint8Array, name) {
+        const result = _readStep(uint8Array);
+        const id = `m${++_modelSeq}`;
+        const tint = new THREE.Color(EXTRA_COLORS[(_modelSeq - 1) % EXTRA_COLORS.length]);
+        const model = _buildModel(result, { id, name, isBase: false, defaultColor: tint });
+        if (model.meshes.length === 0) throw new Error('STEP file contains no geometry');
+
+        // Place it to the right of everything already in the scene, resting on the same
+        // floor, with front faces lined up so a deep part never hides a small one
+        // from the default (front-facing) camera.
+        const existing = _sceneBounds();
+        const size = _localBounds(model.meshes).getSize(new THREE.Vector3());
+        if (!existing.isEmpty()) {
+            const exSize = existing.getSize(new THREE.Vector3());
+            const gap = Math.max(exSize.x, size.x, 1) * 0.15;
+            model.pivot.position.set(
+                existing.max.x + gap + size.x / 2,
+                existing.min.y + size.y / 2,
+                existing.max.z - size.z / 2
+            );
+        }
+
+        model.home = model.pivot.position.clone();
+        scene.add(model.pivot);
+        _extraModels.push(model);
+        isWireframe && _setWireframe(model.meshes, true);
+        _setStatus('');
+        if (gridHelper) gridHelper.visible = false;
+        _fitCameraToMeshes();
+        window.dispatchEvent(new CustomEvent('stepviewer:model-added', { detail: _modelInfo(model) }));
+        return _modelInfo(model);
+    }
+
+    /** Remove the model attached to the move gizmo. Only extra models can be removed. */
+    function removeSelectedModel() {
+        if (!_selectedModel || _selectedModel === _baseModel) return false;
+        const model = _selectedModel;
+        _selectModel(null);
+        _disposeModel(model);
+        _extraModels = _extraModels.filter(m => m !== model);
+        window.dispatchEvent(new CustomEvent('stepviewer:model-removed', { detail: { id: model.id, name: model.name } }));
+        return true;
+    }
+
+    /** Remove every extra model, keeping the base model. */
+    function clearExtraModels() {
+        if (_selectedModel && _selectedModel !== _baseModel) _selectModel(null);
+        _extraModels.forEach(_disposeModel);
+        _extraModels = [];
+    }
+
+    function hasModel() {
+        return !!_baseModel || _extraModels.length > 0;
+    }
+
+    function getModels() {
+        return [_baseModel, ..._extraModels].filter(Boolean).map(_modelInfo);
+    }
+
+    // ── Move mode ─────────────────────────────────────────────────────────────
+
+    /** In move mode, clicking a model attaches a drag gizmo to it instead of selecting faces. */
+    function setMoveMode(active) {
+        if (active && !transformControls) return false;
+        _moveMode = !!active;
+        if (_moveMode) {
+            _deselectFace();
+            _hideFaceTooltip();
+            // Start with the most recently added model so a fresh drop is immediately movable.
+            const m = _extraModels[_extraModels.length - 1] || _baseModel;
+            _selectModel(m, m && m.components.length > 1 ? m.components[0] : null);
+        } else {
+            _selectModel(null);
+        }
+        return _moveMode;
+    }
+
+    function isMoveMode() {
+        return _moveMode;
+    }
+
+    /**
+     * Attach the move gizmo to a whole model, or to one component of it.
+     * A model with a single solid is always moved as a whole.
+     */
+    function _selectModel(model, component = null) {
+        _selectedModel = model || null;
+        _selectedComponent = (model && component && model.components.length > 1) ? component : null;
+        if (transformControls) {
+            const target = _selectedComponent ? _selectedComponent.pivot
+                : _selectedModel ? _selectedModel.pivot : null;
+            if (target) transformControls.attach(target);
+            else transformControls.detach();
+        }
+        window.dispatchEvent(new CustomEvent('stepviewer:model-selected', {
+            detail: _selectionInfo(),
+        }));
+    }
+
+    function _selectionInfo() {
+        if (!_selectedModel) return null;
+        const info = _modelInfo(_selectedModel);
+        if (_selectedComponent) {
+            const p = _selectedComponent.pivot.position;
+            info.component = { id: _selectedComponent.id, name: _selectedComponent.name, position: [p.x, p.y, p.z] };
+        }
+        return info;
+    }
+
+    /** Put the selected part (or whole model) back where it was first placed. */
+    function resetSelectedPosition() {
+        if (_selectedComponent && _selectedComponent.home) {
+            _selectedComponent.pivot.position.copy(_selectedComponent.home);
+        } else if (_selectedModel && _selectedModel.home) {
+            _selectedModel.pivot.position.copy(_selectedModel.home);
+        } else {
+            return false;
+        }
+        window.dispatchEvent(new CustomEvent('stepviewer:model-moved', { detail: _selectionInfo() }));
+        return true;
+    }
+
+    function _modelInfo(model) {
+        const p = model.pivot.position;
+        return {
+            id: model.id,
+            name: model.name,
+            isBase: model === _baseModel,
+            position: [p.x, p.y, p.z],
+            components: model.components.map(c => ({ id: c.id, name: c.name })),
+        };
+    }
+
+    function _findModelById(id) {
+        if (_baseModel && _baseModel.id === id) return _baseModel;
+        return _extraModels.find(m => m.id === id) || null;
+    }
+
+    function _allModelMeshes() {
+        const meshes = _baseModel ? [..._baseModel.meshes] : [];
+        _extraModels.forEach(m => meshes.push(...m.meshes));
+        return meshes;
+    }
+
+    /** World-space bounds of every model in the scene. */
+    function _sceneBounds() {
+        const box = new THREE.Box3();
+        if (scene) scene.updateMatrixWorld(true);
+        _allModelMeshes().forEach(m => box.expandByObject(m));
+        return box;
+    }
+
+    /** Bounds of mesh geometry in its own (STEP) coordinates, ignoring any move offset. */
+    function _localBounds(meshes) {
+        const box = new THREE.Box3();
+        meshes.forEach(m => {
+            if (!m.geometry) return;
+            m.geometry.computeBoundingBox();
+            box.union(m.geometry.boundingBox);
+        });
+        return box;
+    }
+
+    /** Re-centre a model's pivot on its geometry while keeping it where it is on screen. */
+    function _recentrePivot(model) {
+        const box = _localBounds(model.meshes);
+        if (box.isEmpty()) return;
+        const c = box.getCenter(new THREE.Vector3());
+        const offset = model.pivot.position.clone().add(model.inner.position); // current translation
+        model.inner.position.set(-c.x, -c.y, -c.z);
+        model.pivot.position.copy(offset).add(c);
+    }
+
+    function _disposeModel(model) {
+        if (!model) return;
+        model.pivot.traverse(child => {
+            if (child.isMesh) {
+                if (child.geometry) child.geometry.dispose();
+                const mats = Array.isArray(child.material) ? child.material : [child.material];
+                mats.forEach(mt => {
+                    if (mt && mt !== _selMat && mt !== _groupSelMat) mt.dispose();
+                });
+            }
+        });
+        if (model.pivot.parent) model.pivot.parent.remove(model.pivot);
+    }
+
+    function _setWireframe(meshes, on) {
+        meshes.forEach(m => {
+            if (!m.material) return;
+            if (Array.isArray(m.material)) m.material.forEach(mat => { mat.wireframe = on; });
+            else m.material.wireframe = on;
+        });
+    }
+
     function resetView() {
-        if (!scene || currentMeshes.length === 0) return;
+        if (!scene || !hasModel()) return;
         _fitCameraToMeshes();
     }
 
@@ -182,8 +441,8 @@ const stepViewer = (() => {
     function scaleCurrentModel(factor) {
         if (!Number.isFinite(factor) || factor <= 0 || currentMeshes.length === 0) return false;
 
-        const bounds = new THREE.Box3();
-        currentMeshes.forEach(mesh => bounds.expandByObject(mesh));
+        // Work in the model's own coordinates so a moved model scales in place.
+        const bounds = _localBounds(currentMeshes);
         if (bounds.isEmpty()) return false;
         const center = bounds.getCenter(new THREE.Vector3());
 
@@ -209,15 +468,7 @@ const stepViewer = (() => {
 
     function toggleWireframe() {
         isWireframe = !isWireframe;
-        currentMeshes.forEach(m => {
-            if (m.material) {
-                if (Array.isArray(m.material)) {
-                    m.material.forEach(mat => { mat.wireframe = isWireframe; });
-                } else {
-                    m.material.wireframe = isWireframe;
-                }
-            }
-        });
+        _setWireframe(_allModelMeshes(), isWireframe);
         // Keep the selection highlight material in sync
         if (_selMat) _selMat.wireframe = isWireframe;
         // Keep stored original material in sync so deselect doesn't revert wireframe state
@@ -235,6 +486,12 @@ const stepViewer = (() => {
     function dispose() {
         if (animFrameId) cancelAnimationFrame(animFrameId);
         _clearMeshes();
+        clearExtraModels();
+        if (transformControls) {
+            transformControls.detach();
+            transformControls.dispose();
+            transformControls = null;
+        }
         if (renderer) {
             const canvas = renderer.domElement;
             canvas.removeEventListener('pointerdown', _onPointerDown);
@@ -271,39 +528,49 @@ const stepViewer = (() => {
         const w = container.clientWidth;
         const h = container.clientHeight;
         renderer.setSize(w, h);
-        camera.aspect = w / h;
+        _aspect = h > 0 ? w / h : 1;
+        _applyFrustum();
+    }
+
+    /** Size the orthographic frustum to show _viewHeight world units vertically (at zoom 1). */
+    function _applyFrustum() {
+        if (!camera) return;
+        const halfH = _viewHeight / 2;
+        const halfW = halfH * _aspect;
+        camera.left = -halfW;
+        camera.right = halfW;
+        camera.top = halfH;
+        camera.bottom = -halfH;
         camera.updateProjectionMatrix();
     }
 
+    /**
+     * Remove the BASE model (extra models stay). Returns the translation the user
+     * had applied to it with the move gizmo, so a reload can keep it in place.
+     */
     function _clearMeshes() {
         clearAllGroupHighlights();
         clearAllPointMarkers();
         _deselectFace();    // restore material before disposing
-        if (scene) {
-            const toRemove = [];
-            scene.traverse(child => {
-                if (child.isMesh && child.userData && child.userData.featureId !== undefined) {
-                    toRemove.push(child);
-                }
-            });
-            toRemove.forEach(m => {
-                if (m.geometry) m.geometry.dispose();
-                if (m.material) {
-                    if (Array.isArray(m.material)) m.material.forEach(mt => mt.dispose());
-                    else m.material.dispose();
-                }
-                scene.remove(m);
-            });
+        let offset = null;
+        if (_baseModel) {
+            offset = _baseModel.pivot.position.clone().add(_baseModel.inner.position);
+            if (_selectedModel === _baseModel) _selectModel(null);
+            _disposeModel(_baseModel);
+            _baseModel = null;
         }
         currentMeshes = [];
-        isWireframe = false;
-        const btn = document.getElementById('step3d-btn-wire');
-        if (btn) btn.classList.remove('active');
         _hideFaceTooltip();
 
-        // Empty scene: show grid as a visual guide before any model is loaded.
-        if (gridHelper) gridHelper.visible = true;
+        if (_extraModels.length === 0) {
+            isWireframe = false;
+            const btn = document.getElementById('step3d-btn-wire');
+            if (btn) btn.classList.remove('active');
+            // Empty scene: show grid as a visual guide before any model is loaded.
+            if (gridHelper) gridHelper.visible = true;
+        }
         window.dispatchEvent(new CustomEvent('stepviewer:model-cleared'));
+        return offset;
     }
 
     function _setStatus(msg) {
@@ -340,23 +607,75 @@ const stepViewer = (() => {
         if (!occtReady) throw new Error('Geometry engine timed out');
     }
 
-    async function _importAndRender(uint8Array, filename) {
+    function _readStep(uint8Array) {
         // v0.0.14+: ReadStepFile accepts a Uint8Array directly — no virtual FS needed.
         const result = occtInstance.ReadStepFile(uint8Array, {
             linearDeflection: 0.1,
             angularDeflection: 0.5,
         });
-
-
         if (!result || !result.success) {
             throw new Error('OCCT could not parse the STEP file');
         }
+        return result;
+    }
 
-        // Build Three.js meshes — ONE per brep_face so each face is individually clickable.
-        // occt-import-js gives one mesh per solid; brep_faces[].first/last are triangle-index ranges.
-        let globalFaceIdx = 0;   // matches step_analyzer.py's face enumeration order
+    /**
+     * Build a model (pivot → inner → one mesh per B-rep face) from an OCCT result.
+     * Face ids (f0, f1, …) follow step_analyzer.py's face enumeration order.
+     */
+    function _buildModel(result, { id, name, isBase, defaultColor }) {
+        const pivot = new THREE.Group();
+        const inner = new THREE.Group();
+        pivot.add(inner);
+        pivot.userData = { modelId: id, modelName: name, isModel: true };
+        const meshes = [];
+        const fallbackColor = defaultColor || new THREE.Color(0x7090b0);
+        let globalFaceIdx = 0;
 
-        result.meshes.forEach((occtMesh) => {
+        const toColor = (arr) => arr ? new THREE.Color(arr[0] / 255, arr[1] / 255, arr[2] / 255) : null;
+
+        // One component (sub-group) per solid in the STEP file, so each part of an
+        // assembly can be moved on its own:  inner → compPivot → compInner → meshes.
+        const components = [];
+        let comp = null;
+
+        const addMesh = (geom, color, meshName, faceId) => {
+            const mat = new THREE.MeshPhongMaterial({
+                color,
+                specular: 0x666666,
+                shininess: 60,
+                side: THREE.FrontSide,
+            });
+            const mesh = new THREE.Mesh(geom, mat);
+            mesh.castShadow = true;
+            mesh.receiveShadow = true;
+            mesh.userData = {
+                // Only base-model faces carry a featureId: face selection, group
+                // selection and the edit pipeline all refer to the base model.
+                featureId: isBase ? faceId : undefined,
+                faceId,
+                modelId: id,
+                componentId: comp.id,
+                meshName,
+                origColor: color.clone(),
+            };
+            comp.inner.add(mesh);
+            comp.meshes.push(mesh);
+            meshes.push(mesh);
+        };
+
+        result.meshes.forEach((occtMesh, solidIdx) => {
+            comp = {
+                id: `${id}:c${solidIdx}`,
+                name: occtMesh.name || `Part ${solidIdx + 1}`,
+                pivot: new THREE.Group(),
+                inner: new THREE.Group(),
+                meshes: [],
+            };
+            comp.pivot.add(comp.inner);
+            inner.add(comp.pivot);
+            components.push(comp);
+
             const srcPos = occtMesh.attributes.position
                 ? new Float32Array(occtMesh.attributes.position.array) : null;
             const srcNorm = occtMesh.attributes.normal
@@ -364,7 +683,7 @@ const stepViewer = (() => {
             const srcIdx = occtMesh.index
                 ? new Uint32Array(occtMesh.index.array) : null;
             const solidName = occtMesh.name || '';
-            const solidColor = occtMesh.color || null;
+            const solidColor = toColor(occtMesh.color);
 
             const brepFaces = occtMesh.brep_faces && occtMesh.brep_faces.length > 0
                 ? occtMesh.brep_faces
@@ -372,15 +691,22 @@ const stepViewer = (() => {
 
             if (!brepFaces) {
                 // ── Fallback: no face table — add as one solid mesh ──────────
-                _addRawMesh(srcPos, srcNorm, srcIdx,
-                    solidColor, solidName, `f${globalFaceIdx++}`);
+                if (srcPos) {
+                    const geom = new THREE.BufferGeometry();
+                    geom.setAttribute('position', new THREE.BufferAttribute(srcPos, 3));
+                    if (srcNorm) geom.setAttribute('normal', new THREE.BufferAttribute(srcNorm, 3));
+                    if (srcIdx) geom.setIndex(new THREE.BufferAttribute(srcIdx, 1));
+                    if (!srcNorm) geom.computeVertexNormals();
+                    addMesh(geom, solidColor || fallbackColor.clone(), solidName, `f${globalFaceIdx}`);
+                }
+                globalFaceIdx++;
                 return;
             }
 
             // ── One Three.js mesh per brep_face ──────────────────────────────
             brepFaces.forEach((brepFace) => {
                 const first = brepFace.first;   // inclusive triangle index
-                const last = brepFace.last;    // inclusive triangle index
+                const last = brepFace.last;     // inclusive triangle index
 
                 // Collect triangle vertex indices for this face only
                 const rawIdxBuf = [];
@@ -425,61 +751,42 @@ const stepViewer = (() => {
                 geom.setIndex(new THREE.BufferAttribute(localIdx, 1));
                 if (!norm) geom.computeVertexNormals();
 
-                // Colour priority: per-face → solid → default steel-blue
-                let color = new THREE.Color(0x7090b0);
-                if (brepFace.color) {
-                    color = new THREE.Color(
-                        brepFace.color[0] / 255,
-                        brepFace.color[1] / 255,
-                        brepFace.color[2] / 255
-                    );
-                } else if (solidColor) {
-                    color = new THREE.Color(
-                        solidColor[0] / 255,
-                        solidColor[1] / 255,
-                        solidColor[2] / 255
-                    );
-                }
-
-                const mat = new THREE.MeshPhongMaterial({
-                    color,
-                    specular: 0x666666,
-                    shininess: 60,
-                    side: THREE.FrontSide,
-                });
-
-                const mesh = new THREE.Mesh(geom, mat);
-                mesh.castShadow = true;
-                mesh.receiveShadow = true;
-                mesh.userData = {
-                    featureId: `f${globalFaceIdx}`,
-                    meshName: solidName,
-                    origColor: color.clone(),
-                };
-
+                // Colour priority: per-face → solid → default
+                const color = toColor(brepFace.color) || (solidColor ? solidColor.clone() : fallbackColor.clone());
+                addMesh(geom, color, solidName, `f${globalFaceIdx}`);
                 globalFaceIdx++;
-                scene.add(mesh);
-                currentMeshes.push(mesh);
             });
         });
 
-        // ── Helper: add a whole-solid mesh (brep_face fallback) ──────────────────
-        function _addRawMesh(srcPos, srcNorm, srcIdx, colorArr, name, featureId) {
-            if (!srcPos) return;
-            const geom = new THREE.BufferGeometry();
-            geom.setAttribute('position', new THREE.BufferAttribute(srcPos, 3));
-            if (srcNorm) geom.setAttribute('normal', new THREE.BufferAttribute(srcNorm, 3));
-            if (srcIdx) geom.setIndex(new THREE.BufferAttribute(srcIdx, 1));
-            if (!srcNorm) geom.computeVertexNormals();
-            const color = colorArr
-                ? new THREE.Color(colorArr[0] / 255, colorArr[1] / 255, colorArr[2] / 255)
-                : new THREE.Color(0x7090b0);
-            const mat = new THREE.MeshPhongMaterial({ color, specular: 0x666666, shininess: 60, side: THREE.FrontSide });
-            const mesh = new THREE.Mesh(geom, mat);
-            mesh.userData = { featureId, meshName: name, origColor: color.clone() };
-            scene.add(mesh);
-            currentMeshes.push(mesh);
+        // Centre each component's pivot on its own geometry so the gizmo sits on the part.
+        components.forEach(c => {
+            const box = _localBounds(c.meshes);
+            if (box.isEmpty()) return;
+            const cc = box.getCenter(new THREE.Vector3());
+            c.inner.position.set(-cc.x, -cc.y, -cc.z);
+            c.pivot.position.copy(cc);
+            c.home = cc.clone();
+        });
+        const model = { id, name, pivot, inner, meshes, components: components.filter(c => c.meshes.length) };
+        // Put the pivot at the geometry centre so the move gizmo sits on the model.
+        _recentrePivot(model);
+        return model;
+    }
+
+    async function _importAndRender(uint8Array, filename, keepOffset) {
+        const result = _readStep(uint8Array);
+        const model = _buildModel(result, { id: 'base', name: filename, isBase: true });
+        model.home = model.pivot.position.clone();   // its original STEP position
+
+        if (keepOffset) {
+            // Re-apply the translation the previous base model had been moved by.
+            model.pivot.position.add(keepOffset);
         }
+
+        scene.add(model.pivot);
+        _baseModel = model;
+        currentMeshes = model.meshes;
+        if (isWireframe) _setWireframe(currentMeshes, true);
 
         _setStatus('');   // hide status overlay
 
@@ -488,6 +795,7 @@ const stepViewer = (() => {
 
         // Model loaded: keep viewer void by hiding the construction grid.
         if (gridHelper) gridHelper.visible = false;
+        if (_moveMode && !_selectedModel) _selectModel(_baseModel);
         window.dispatchEvent(new CustomEvent('stepviewer:model-loaded', {
             detail: {
                 filename,
@@ -497,10 +805,9 @@ const stepViewer = (() => {
     }
 
     function _fitCameraToMeshes() {
-        if (currentMeshes.length === 0 || !camera || !controls) return;
+        if (!hasModel() || !camera || !controls) return;
 
-        const box = new THREE.Box3();
-        currentMeshes.forEach(m => box.expandByObject(m));
+        const box = _sceneBounds();   // all models, including moved / extra ones
 
         if (box.isEmpty()) return;
 
@@ -512,9 +819,10 @@ const stepViewer = (() => {
         // Place the infinite grid just below the model to avoid visual overlap.
         gridBaseY = box.min.y - 0.1;
 
-        const maxDim = Math.max(size.x, size.y, size.z);
-        const fov = camera.fov * (Math.PI / 180);
-        let camDist = Math.abs(maxDim / 2 / Math.tan(fov / 2)) * 1.8;
+        const maxDim = Math.max(size.x, size.y, size.z, 1e-3);
+        // Same framing the old 45° perspective view gave: ~1.8× the largest dimension.
+        _viewHeight = maxDim * 1.8;
+        const camDist = maxDim * 2.2;
         _fitDistance = camDist;
         _fitUp = camDist * 0.4;
         _fitCenter = center.clone();
@@ -523,16 +831,19 @@ const stepViewer = (() => {
         camera.position.z += camDist;
         camera.position.y += camDist * 0.4;
         camera.position.x += camDist * 0.3;
-        camera.near = camDist / 1000;
-        camera.far = camDist * 100;
-        camera.updateProjectionMatrix();
+        // Generous clip range (negative near is valid for orthographic) so a part
+        // dragged toward the viewer is never cut off.
+        camera.near = -camDist * 50;
+        camera.far = camDist * 50;
+        camera.zoom = 1;
+        _applyFrustum();
 
         controls.target.copy(center);
         controls.update();
     }
 
     function setPresetView(viewName) {
-        if (!camera || !controls || currentMeshes.length === 0) return;
+        if (!camera || !controls || !hasModel()) return;
 
         const center = _fitCenter ? _fitCenter.clone() : controls.target.clone();
         const d = Math.max(_fitDistance, 1);
@@ -575,6 +886,9 @@ const stepViewer = (() => {
 
     function _onPointerDown(event) {
         _pointerDownPos = { x: event.clientX, y: event.clientY };
+        // A press on a gizmo handle is a move, never a pick.
+        _pointerDownOnGizmo = !!(transformControls && _moveMode &&
+            (transformControls.dragging || transformControls.axis));
     }
 
     function _onPointerUp(event) {
@@ -584,6 +898,8 @@ const stepViewer = (() => {
         const dist = Math.sqrt(dx * dx + dy * dy);
         _pointerDownPos = null;
 
+        if (_pointerDownOnGizmo) { _pointerDownOnGizmo = false; return; }
+
         // Only treat as a "click" if the pointer barely moved (not an orbit drag)
         if (dist > CLICK_THRESHOLD) return;
 
@@ -591,7 +907,7 @@ const stepViewer = (() => {
     }
 
     function _doFacePick(event) {
-        if (!renderer || !camera || currentMeshes.length === 0) return;
+        if (!renderer || !camera || !hasModel()) return;
 
         const canvas = renderer.domElement;
         const rect = canvas.getBoundingClientRect();
@@ -601,16 +917,36 @@ const stepViewer = (() => {
         );
 
         raycaster.setFromCamera(mouse, camera);
+
+        // ── Move mode: click picks which model the gizmo is attached to ───────
+        if (_moveMode) {
+            const modelHits = raycaster.intersectObjects(_allModelMeshes(), false);
+            if (modelHits.length === 0) { _selectModel(null); return; }
+            const hitMesh = modelHits[0].object;
+            const model = _findModelById(hitMesh.userData.modelId);
+            if (!model) return;
+            // Click = move just this part; Shift+click = move the whole model.
+            const component = event.shiftKey ? null
+                : model.components.find(c => c.id === hitMesh.userData.componentId) || null;
+            _selectModel(model, component);
+            return;
+        }
+
+        if (currentMeshes.length === 0) return;
         const hits = raycaster.intersectObjects(currentMeshes, false);
 
         // ── Point-pick mode: capture surface intersection coords ──────────────
         if (_pointPickMode) {
             if (hits.length === 0) return;
-            const hit = hits[0];
-            const pt = hit.point;
+            // Report the point in the base model's own (STEP) coordinates so it
+            // stays correct for the backend even after the model has been moved.
+            // mesh.parent is the component's inner group, whose frame is the STEP frame.
+            const frame = hits[0].object.parent || _baseModel.inner;
+            const pt = frame.worldToLocal(hits[0].point.clone());
             _removePendingMarker();
             _pendingPointMarker = _makePointMarkerGroup([pt.x, pt.y, pt.z], null);
-            scene.add(_pendingPointMarker);
+            frame.add(_pendingPointMarker);
+            _pendingMarkerFrame = frame;
             if (_pointPickCb) _pointPickCb([
                 parseFloat(pt.x.toFixed(4)),
                 parseFloat(pt.y.toFixed(4)),
@@ -744,8 +1080,12 @@ const stepViewer = (() => {
     /** Place a permanent dot + label marker at xyz. */
     function addNamedPointMarker(name, xyz) {
         removeNamedPointMarker(name);   // replace if already exists
+        if (!_baseModel) return;
         const group = _makePointMarkerGroup(xyz, name);
-        scene.add(group);
+        // Attach to the part that was clicked so the marker moves with it.
+        const frame = (_pendingMarkerFrame && _pendingMarkerFrame.parent) ? _pendingMarkerFrame
+            : (_baseModel.components[0] ? _baseModel.components[0].inner : _baseModel.inner);
+        frame.add(group);
         _namedPointMarkers.set(name, group);
     }
 
@@ -753,7 +1093,7 @@ const stepViewer = (() => {
     function removeNamedPointMarker(name) {
         const g = _namedPointMarkers.get(name);
         if (!g) return;
-        scene.remove(g);
+        if (g.parent) g.parent.remove(g);
         _disposeMarkerGroup(g);
         _namedPointMarkers.delete(name);
     }
@@ -761,7 +1101,7 @@ const stepViewer = (() => {
     /** Remove all point markers (named + pending). */
     function clearAllPointMarkers() {
         _namedPointMarkers.forEach(g => {
-            scene.remove(g);
+            if (g.parent) g.parent.remove(g);
             _disposeMarkerGroup(g);
         });
         _namedPointMarkers.clear();
@@ -854,10 +1194,11 @@ const stepViewer = (() => {
 
     function _removePendingMarker() {
         if (_pendingPointMarker) {
-            scene.remove(_pendingPointMarker);
+            if (_pendingPointMarker.parent) _pendingPointMarker.parent.remove(_pendingPointMarker);
             _disposeMarkerGroup(_pendingPointMarker);
             _pendingPointMarker = null;
         }
+        _pendingMarkerFrame = null;
     }
 
     function _showFaceTooltip(clientX, clientY, mesh) {
@@ -1075,6 +1416,9 @@ const stepViewer = (() => {
     return {
         init, loadStepFile, loadStepUrl, resetView, scaleCurrentModel, toggleWireframe, dispose, setFaceFeatures,
         setPresetView,
+        // Multi-model + move
+        addStepUrl, addStepFile, removeSelectedModel, clearExtraModels, hasModel, getModels,
+        setMoveMode, isMoveMode, resetSelectedPosition,
         // Group-selection integration
         setFaceClickCallback, setFaceSelectionEnabled, setGroupFaceSelected, clearAllGroupHighlights, clearActiveFaceSelection,
         // Point-pick integration

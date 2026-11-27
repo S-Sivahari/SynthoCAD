@@ -10,6 +10,7 @@
     <!-- Three.js r128 + OrbitControls via CDN (r128 is the last version with stable global THREE.OrbitControls) -->
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/TransformControls.js"></script>
     <!-- occt-import-js: OpenCASCADE WASM for STEP parsing (0.0.23 = latest; global: occtimportjs) -->
     <script src="https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/occt-import-js.js"></script>
 </head>
@@ -159,6 +160,10 @@
                                             title="Toggle wireframe">⬡ Wire</button>
                                         <button class="step3d-btn" id="step3d-btn-pick" onclick="togglePointPickMode()"
                                             title="Pick a point on the model surface">⊕ Point</button>
+                                        <button class="step3d-btn" id="step3d-btn-move" onclick="toggleMoveMode()"
+                                            title="Move parts: click a part, then drag the arrows. Shift+click = whole model (M)">✥ Move</button>
+                                        <button class="step3d-btn step3d-btn-danger hidden" id="step3d-btn-remove" onclick="removeSelectedViewerModel()"
+                                            title="Remove the selected added model (Delete)">✕ Remove</button>
                                     </div>
                                     <div id="step3d-viewbar" class="step3d-viewbar hidden" aria-label="3D preset views">
                                         <button class="step3d-view-btn" data-view="top" type="button">Top</button>
@@ -169,6 +174,7 @@
                                         <button class="step3d-view-btn" data-view="right" type="button">Right</button>
                                         <button class="step3d-view-btn" data-view="isometric" type="button">Isometric</button>
                                     </div>
+                                    <div id="step3d-move-label" class="step3d-move-label hidden"></div>
                                     <!-- Face-click tooltip -->
                                     <div id="step3d-face-tip" class="step3d-face-tip" style="display:none;"></div>
                                     <div id="toast-container" class="toast-container"></div>
@@ -360,9 +366,9 @@
 
     </div><!-- /.app -->
 
-    <script src="js/api.js?v=39"></script>
-    <script src="js/step-viewer.js?v=39"></script>
-    <script src="js/app.js?v=39"></script>
+    <script src="js/api.js?v=41"></script>
+    <script src="js/step-viewer.js?v=41"></script>
+    <script src="js/app.js?v=41"></script>
 </body>
 
 </html>
