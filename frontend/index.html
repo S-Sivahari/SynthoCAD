@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SynthoCAD</title>
-    <link rel="stylesheet" href="css/style.css?v=38">
+    <link rel="stylesheet" href="css/style.css?v=39">
 
     <!-- Three.js r128 + OrbitControls via CDN (r128 is the last version with stable global THREE.OrbitControls) -->
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
@@ -307,7 +307,7 @@
                         </div>
 
                         <textarea id="edit-prompt-input" class="prompt-textarea compact"
-                            placeholder="Describe the edit, e.g. change radius of f0 to 8mm" rows="2"></textarea>
+                            placeholder="Describe the edit, e.g. make the hole 8 mm diameter, or make the plate 5 mm thicker" rows="2"></textarea>
 
                         <div class="edit-dock-bottom-row">
                             <div class="llm-toggle-row compact">
@@ -324,6 +324,7 @@
                         </div>
 
                         <div id="edit-error" class="error-message"></div>
+                        <div id="edit-result" class="edit-result" aria-live="polite"></div>
                     </div>
                 </div>
             </section>
@@ -359,9 +360,9 @@
 
     </div><!-- /.app -->
 
-    <script src="js/api.js?v=38"></script>
-    <script src="js/step-viewer.js?v=38"></script>
-    <script src="js/app.js?v=38"></script>
+    <script src="js/api.js?v=39"></script>
+    <script src="js/step-viewer.js?v=39"></script>
+    <script src="js/app.js?v=39"></script>
 </body>
 
 </html>

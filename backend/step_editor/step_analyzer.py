@@ -7,6 +7,8 @@ Also runs topology-aware block classification via ShapeRecognizer.
 Returns a structured dictionary of features with exact dimensions,
 which is then passed to the LLM for high-accuracy editing.
 """
+import math
+
 import cadquery as cq
 from OCP.BRepAdaptor import BRepAdaptor_Surface
 from OCP.GeomAbs import (
@@ -77,12 +79,17 @@ def analyze(step_path: str) -> Dict[str, Any]:
                 # Axial length, read from the surface parameters.
                 height = _round(abs(adaptor.LastVParameter() - adaptor.FirstVParameter()))
 
+                centre = face.Center()
                 cyl_entry = {
                     "id": f"f{i}",
                     "radius_mm": radius,
+                    "diameter_mm": _round(radius * 2),
                     "height_mm": height,
+                    # How much of a full circle this face covers (360 = whole cylinder).
+                    "arc_deg": _round(math.degrees(abs(adaptor.LastUParameter() - adaptor.FirstUParameter())), 1),
                     "is_hole": is_hole,
                     "location": [_round(loc.X()), _round(loc.Y()), _round(loc.Z())],
+                    "center": [_round(centre.x), _round(centre.y), _round(centre.z)],
                     "axis": [_round(ax.Direction().X()), _round(ax.Direction().Y()), _round(ax.Direction().Z())],
                 }
                 cylinders.append(cyl_entry)
@@ -108,10 +115,15 @@ def analyze(step_path: str) -> Dict[str, Any]:
                 face_dims = [all_dims[0], all_dims[1]]  # two largest
                 area = _round(face_dims[0] * face_dims[1])
 
+                # Outward normal (respects face orientation, unlike the plane axis)
+                try:
+                    outward = face.normalAt().toTuple()
+                except Exception:
+                    outward = (ax.Direction().X(), ax.Direction().Y(), ax.Direction().Z())
+                normal = [_round(v) + 0.0 for v in outward]
+
                 # Classify the face orientation by its normal
-                nx = abs(_round(ax.Direction().X()))
-                ny = abs(_round(ax.Direction().Y()))
-                nz = abs(_round(ax.Direction().Z()))
+                nx, ny, nz = (abs(v) for v in normal)
                 if nz > 0.9:
                     face_type = "horizontal"      # top / bottom
                 elif nx > 0.9:
@@ -130,7 +142,7 @@ def analyze(step_path: str) -> Dict[str, Any]:
                 planes.append({
                     "id": f"f{i}",
                     "location": center,
-                    "normal": [_round(ax.Direction().X()), _round(ax.Direction().Y()), _round(ax.Direction().Z())],
+                    "normal": normal,
                     "dims": face_dims,
                     "area_mm2": area,
                     "face_type": face_type,
@@ -180,15 +192,34 @@ def analyze(step_path: str) -> Dict[str, Any]:
             "x_mm": _round(bb.xmax - bb.xmin),
             "y_mm": _round(bb.ymax - bb.ymin),
             "z_mm": _round(bb.zmax - bb.zmin),
+            "min": [_round(bb.xmin), _round(bb.ymin), _round(bb.zmin)],
+            "max": [_round(bb.xmax), _round(bb.ymax), _round(bb.zmax)],
+            "center": [_round((bb.xmin + bb.xmax) / 2), _round((bb.ymin + bb.ymax) / 2),
+                       _round((bb.zmin + bb.zmax) / 2)],
         }
     except Exception:
         bounding_box = {}
+
+    # Label flat faces that lie on the outside of the bounding box
+    # (top = +Z, bottom = -Z, right = +X, left = -X, back = +Y, front = -Y).
+    if bounding_box:
+        sides = {(2, 1): "top", (2, -1): "bottom", (0, 1): "right",
+                 (0, -1): "left", (1, 1): "back", (1, -1): "front"}
+        for plane in planes:
+            axis = max(range(3), key=lambda k: abs(plane["normal"][k]))
+            if abs(plane["normal"][axis]) < 0.999:
+                continue
+            sign = 1 if plane["normal"][axis] > 0 else -1
+            limit = bounding_box["max" if sign > 0 else "min"][axis]
+            if abs(plane["location"][axis] - limit) < 1e-3:
+                plane["side"] = sides[(axis, sign)]
 
     # Build a human-readable summary for the LLM
     summary_parts = []
     if bounding_box:
         summary_parts.append(
-            f"Overall bounding box: {bounding_box['x_mm']}mm x {bounding_box['y_mm']}mm x {bounding_box['z_mm']}mm."
+            f"Overall bounding box: {bounding_box['x_mm']}mm x {bounding_box['y_mm']}mm x {bounding_box['z_mm']}mm, "
+            f"from {bounding_box['min']} to {bounding_box['max']}, centre {bounding_box['center']}."
         )
     if cylinders:
         radii = sorted(set(c["radius_mm"] for c in cylinders))

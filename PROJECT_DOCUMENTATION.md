@@ -36,7 +36,7 @@ SynthoCAD turns **plain English into 3D CAD models** and lets you **edit existin
 | **3D viewer** | Rotate, zoom, wireframe, preset views | No |
 | **7-view preview** | Isometric, top, bottom, front, back, left, right images | No |
 | **Parameters panel** | Change hole or boss radius and position; move or resize flat faces | No |
-| **Text editing** | "Change the hole diameter to 16mm" | Yes |
+| **Text editing** | "Make the hole 8 mm diameter", "make the plate 5 mm thicker" | Only for complex requests (simple ones are handled by built-in rules) |
 | **Face groups and named points** | Name faces or points and refer to them in edit prompts | Used with text editing |
 | **Prebuilt models** | A library of 355 part definitions, 321 marked ready | No |
 | **File tabs** | View the JSON, Python code and STEP file | No |
@@ -161,20 +161,36 @@ Example for a flange: *create cylinder → cut centre bore → repeat a bolt hol
 ```
  STEP file + "change the hole diameter to 16mm"
       │
- 1. Analyse      Find every cylinder, flat face, cone, and assign face IDs
-      │
- 2. Gemini       Gets the face list and your sentence,
-      │          returns an action such as {resize_hole, f6, radius 8}
- 3. Safety check Correct common mistakes (diameter vs radius, wrong sign)
+ 1. Analyse      Find every cylinder and flat face, assign face IDs,
+      │          group split faces into whole holes and bosses, label top/bottom/sides
+ 2. Interpret    a) Built-in rules: clear, simple prompts → exact action, no AI call
+      │          b) Otherwise Gemini (or Qwen) picks the action from the face list
+ 3. Safety check Correct common AI mistakes (diameter vs radius, "by" vs "to", wrong sign)
       │
  4. Apply        Change the geometry directly with OpenCASCADE
       │
- 5. Verify       Valid solid → new STEP file
+ 5. Verify       Valid solid, something actually changed, no loose pieces → new STEP file
+      │
+ 6. Report       "Hole f6: diameter 10 → 16 mm" shown in the app; the edited file is
+                 loaded so the next edit continues from it
 ```
 
-Actions: resize a hole or boss, move it, delete a feature, push or pull a flat face, add a cylinder or cone.
+Actions: resize a hole or boss, move it, delete a feature, push or pull a flat face, add a hole, boss, cylinder or cone.
 
 The AI only **chooses the action**. The original file is modified directly, not redrawn.
+
+**Prompts that work without AI** (exact, instant, no quota used). Coordinates are in mm in the model's own frame; the plate demo runs from (0, 0) to (60, 40).
+
+| Change | Example prompts |
+|---|---|
+| Hole size | `make the hole 8 mm diameter`, `make the hole 8mm`, `set hole radius to 3`, `increase the hole diameter by 2 mm`, `make the hole 20% bigger`, `double the hole size` |
+| Remove | `remove the hole`, `fill the hole`, `remove all holes`, `delete hole f6` |
+| Move | `move the hole to (15, 20)`, `move the hole to the centre`, `move the hole by 10 mm along x` |
+| Thickness / size | `make the plate 5 mm thicker`, `make it 4 mm thinner`, `make the plate 20mm thick`, `make it 10 mm longer`, `make the plate 5 mm wider` |
+| Add | `add a 6 mm hole at (10, 10)`, `add a 4 mm hole 3 mm deep at (10, 30)`, `add an 8 mm pin 12 mm tall at (45, 20)` |
+| By face ID | `make hole f211 9 mm diameter`, `extrude f2 by 5 mm`, `push f5 in by 3 mm` |
+
+When a part has several holes, say which one: by face ID (`f3`), or with `largest`, `smallest`, or `all`. Requests that combine two changes ("make it thinner and remove the hole") or need reasoning ("move the hole 10 mm closer to the left edge") go to the AI.
 
 ### 5.5 Editing with the Parameters panel (no AI)
 
@@ -229,7 +245,8 @@ SynthoCAD/
 │   ├── step_editor/           Analysis, editing, preview
 │   │   ├── step_analyzer.py   Finds faces and features
 │   │   ├── shape_recognizer.py    Guesses the overall shape
-│   │   ├── step_executor.py   Applies AI edit actions
+│   │   ├── edit_rules.py      Understands simple edit prompts without AI
+│   │   ├── step_executor.py   Checks and applies edit actions
 │   │   ├── direct_edit.py     Applies panel edits
 │   │   └── step_renderer.py   Preview images
 │   ├── services/              Gemini, templates, parameters, cleanup
@@ -312,7 +329,7 @@ uv pip install --python .venv-demo/bin/python -r backend/requirements-dev.txt
 
 1. **Prebuilt models:** open a category and click a part.
 2. **Clock model:** upload `demo/clock_movement_demo.step` and click **Render 3D**. In the panel, change a mounting hole radius from 2 to 3 and regenerate. It is a display model; the gears do not turn.
-3. **Text editing:** upload `demo/plate_with_hole.step`, open **Edit Controls** and type `change the hole diameter to 16mm`.
+3. **Text editing:** upload `demo/plate_with_hole.step`, open **Edit Controls** and run these one after another (each continues from the last result, no AI needed): `make the hole 16 mm diameter`, `make the plate 5 mm thicker`, `add a 6 mm hole at (10, 10)`, `add an 8 mm pin 12 mm tall at (45, 30)`. On the clock: `make hole f211 9 mm diameter` or `remove all holes`.
 4. **Generation:** type `Create a flange 80mm outer diameter, 10mm thick, 30mm center bore, with six 8mm bolt holes on a 60mm bolt circle`.
 
 ---
@@ -324,8 +341,8 @@ Be upfront about these if asked.
 - **AI results are not guaranteed.** In the latest small live test, 4 of 6 tasks were exactly right. An L bracket had a wrong dimension, and a stepped shaft failed.
 - The geometry check confirms a model is valid, **not that its size matches your request**.
 - The free Gemini tier allows a limited number of requests per day.
-- Some interface features are unfinished: air scoop and axle resizing, and "add … at [x,y,z]".
-- The Qwen (local AI) option needs Ollama and applies only to editing.
+- Text editing changes one kind of feature at a time well; it cannot add fillets, chamfers, slots or text, and holes are always drilled straight down (along -Z) from the top.
+- The Qwen (local AI) option needs Ollama and applies only to editing. Simple edit prompts work with either option, because the built-in rules handle them first.
 - Some templates are broken: 34 fail validation.
 - Parameter editing does not cover cones, spheres or fillets.
 - Large or multi-part STEP assemblies have not been properly tested.

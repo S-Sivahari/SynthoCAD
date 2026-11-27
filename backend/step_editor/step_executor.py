@@ -6,6 +6,7 @@ import json
 import logging
 import subprocess
 import tempfile
+import uuid
 from pathlib import Path
 from typing import Dict, Any, List, Set
 
@@ -18,7 +19,7 @@ from OCP.GeomAbs import GeomAbs_Cylinder
 from OCP.gp import gp_Vec
 from OCP.TopAbs import TopAbs_REVERSED
 
-from step_editor import step_analyzer
+from step_editor import edit_rules, step_analyzer
 from core import config
 from core.geometry_check import GeometryError, check_step
 from utils.logger import setup_logger
@@ -55,7 +56,9 @@ def cut_checked(target, tool):
 
 # Tools span exactly the length of the existing cylinder, so nothing can
 # protrude beyond the part.
-if cq.Vector(*p['delta']).Length < 1e-9:
+if p.get('fill'):
+    result = model.union(ring(base, old_r + tol))
+elif cq.Vector(*p['delta']).Length < 1e-9:
     grow = new_r > old_r
     outer, inner = (new_r, old_r - tol) if grow else (old_r + tol, new_r)
     if is_hole != grow:
@@ -155,7 +158,7 @@ def _cylinder_span(faces: list, index: int) -> Dict[str, Any]:
     origin, axis = target["origin"], target["axis"]
 
     coaxial = []
-    for face in faces:
+    for face_index, face in enumerate(faces):
         other = describe(face)
         if other is None:
             continue
@@ -165,7 +168,7 @@ def _cylinder_span(faces: list, index: int) -> Dict[str, Any]:
             continue
         sign = 1 if other["axis"].dot(axis) > 0 else -1
         ends = sorted(offset.dot(axis) + sign * v for v in other["v"])
-        coaxial.append({**other, "start": ends[0], "end": ends[1]})
+        coaxial.append({**other, "start": ends[0], "end": ends[1], "index": face_index})
 
     same = [c for c in coaxial
             if c["is_hole"] == target["is_hole"] and abs(c["radius"] - target["radius"]) < 1e-3]
@@ -201,6 +204,7 @@ def _cylinder_span(faces: list, index: int) -> Dict[str, Any]:
         "origin": origin,
         "is_hole": target["is_hole"],
         "hollow_boss": hollow and not target["is_hole"],
+        "indices": sorted(c["index"] for c in group),
     }
 
 
@@ -210,6 +214,7 @@ def _isolated_modify_cylinder(
     new_radius: float,
     delta: "cq.Vector",
     timeout: int = 120,
+    fill: bool = False,
 ) -> "cq.Workplane":
     """Resize and/or move a hole or boss in an isolated subprocess, so that a
     C-level OCC abort() cannot kill the Flask process."""
@@ -223,7 +228,7 @@ def _isolated_modify_cylinder(
             'base': span['base'].toTuple(), 'axis': span['axis'].toTuple(),
             'height': span['height'], 'old_radius': span['radius'],
             'new_radius': new_radius, 'delta': delta.toTuple(),
-            'is_hole': span['is_hole'], 'tol': 0.01,
+            'is_hole': span['is_hole'], 'tol': 0.01, 'fill': fill,
         }
         return _run_isolated_worker(_CYLINDER_WORKER, params, 'Cylinder edit', timeout)
     finally:
@@ -294,9 +299,21 @@ CRITICAL DIMENSIONAL RULES:
    - If the prompt names a specific face (e.g. 'f0', 'f3'), your action MUST use that exact "face_id".
    - If the prompt does NOT name a face, examine the provided features (e.g. looking for is_hole: true, radius, coordinates) to select the closest matching face_id.
 4. PLANAR EXTRUSIONS:
-   - "extrude_face" takes "distance" in mm.
+   - "extrude_face" takes "distance" in mm and moves the face along its outward "normal".
    - Positive distance pushes outward (adds material / makes block longer/taller).
    - Negative distance pushes inward (cuts material / makes block shorter/thinner).
+   - Flat faces on the outside of the part carry a "side" label: top (+Z), bottom (-Z),
+     right (+X), left (-X), back (+Y), front (-Y). "Thicker"/"taller" usually means the top face.
+   - For an absolute size ("make it 15 mm thick"), distance = target size - current size.
+5. HOLES AND BOSSES:
+   - "holes_and_bosses" lists each complete hole or boss once. Use its "face_id".
+   - "axis_point" is the centre of the hole on its axis. "reposition" moves that axis point to
+     "new_location"; movement along the hole's own axis is ignored.
+   - Coordinates are in mm in the model's frame; use bounding_box min/max/center for
+     "centre", "corner", "edge" and similar positions.
+   - New through-holes: start the tool just outside the part and make it long enough to pass
+     through (e.g. location z = bounding_box max z + 1, axis [0, 0, -1], height = part height + 2).
+6. If the request cannot be done with the supported actions, output [] (an empty array).
 
 Existing features in the model:
 {context_str}
@@ -392,163 +409,176 @@ def _enrich_features(features: dict) -> dict:
     return enriched
 
 
+
+
+_DIA_WORD = r"(?:\bdiameter\b|\bdia\b|\bbore\b|ø)"
+_SHRINK_WORDS = r"\b(?:shorten|shorter|thinner|reduce|shrink|decrease|trim|lower)\b"
+_GROW_WORDS = r"\b(?:lengthen|longer|extend|thicker|taller|increase|grow|expand|higher)\b"
+
+
 def _validate_and_guard_actions(commands: List[dict], prompt: str, features: dict) -> List[dict]:
+    """Correct the most common LLM slips before anything is executed.
+
+    1. Diameter given as radius: the prompt states "diameter X" and the LLM
+       returned new_radius = X.
+    2. Relative changes ("increase the diameter by 2 mm"): the LLM returned the
+       delta itself, or changed the size in the wrong direction.
+    3. Extrusion direction: "thinner"/"shorter" must cut, "thicker"/"longer" must add.
     """
-    Deterministic post-processing guard against LLM hallucination in CAD edits:
-    1. Diameter vs. Radius correction:
-       If the prompt explicitly mentions 'diameter', 'dia', or 'bore' with a value X,
-       and the LLM set new_radius = X (forgetting that radius = diameter / 2),
-       auto-correct new_radius to X / 2.0.
-    2. Relative delta correction:
-       If the prompt specifies a delta like 'increase by 2mm' or 'enlarge by 1.5mm',
-       and the LLM set new_radius equal to the delta value rather than current + delta,
-       auto-correct new_radius to current_radius + delta.
-    3. Planar Extrusion sign enforcement:
-       If the prompt specifies reduction/shortening/cutting and distance > 0, negate it.
-       If the prompt specifies lengthening/extension/adding and distance < 0, make it positive.
-    """
-    guarded = []
+    text = edit_rules.strip_context(prompt).lower()
     cyls_map = {c["id"]: c for c in features.get("cylinders", [])}
+    size = edit_rules._size(text)
+    change = edit_rules._relative(text)
+    guarded = []
 
     for cmd in commands:
         if not isinstance(cmd, dict):
             continue
-        cmd_copy = dict(cmd)
-        action = cmd_copy.get("action")
-        face_id = cmd_copy.get("face_id")
+        cmd = dict(cmd)
+        action = cmd.get("action")
 
-        if action == "resize_hole" and face_id in cyls_map:
-            cyl = cyls_map[face_id]
-            curr_r = float(cyl.get("radius_mm", 0.0))
-            new_r = float(cmd_copy.get("new_radius", curr_r))
+        if action == "resize_hole" and cmd.get("face_id") in cyls_map:
+            curr_r = float(cyls_map[cmd["face_id"]].get("radius_mm", 0.0))
+            new_r = float(cmd.get("new_radius", curr_r))
 
-            # Guard 1: Stated Diameter Mixup (e.g., prompt says "10mm diameter" and LLM set new_radius=10.0)
-            dia_match = re.search(r'(?:diameter|dia|bore)\s*(?:is|of|=|:|\s)?\s*([0-9]+(?:\.[0-9]+)?)', prompt, re.I)
-            if dia_match:
-                stated_dia = float(dia_match.group(1))
-                if abs(new_r - stated_dia) < 1e-3 and stated_dia > 0:
-                    corrected_r = round(stated_dia / 2.0, 4)
-                    logger.info(
-                        f"[Guard] Corrected diameter->radius for {face_id}: prompt specified dia {stated_dia}mm, "
-                        f"adjusting new_radius from {new_r}mm to {corrected_r}mm"
-                    )
-                    cmd_copy["new_radius"] = corrected_r
-                    new_r = corrected_r
+            if size and size[0] == "diameter" and change is None and abs(new_r - size[1]) < 1e-3:
+                logger.info(f"[Guard] {cmd['face_id']}: diameter {size[1]} was given as radius; halving")
+                new_r = size[1] / 2
 
-            # Guard 2: Relative Delta (Increase / Decrease by X)
-            inc_match = re.search(r'\b(?:increase|enlarge|expand|grow|widen|bigger)\b.*?\b(?:by\s+)?([0-9]+(?:\.[0-9]+)?)\s*(?:mm)?\b', prompt, re.I)
-            dec_match = re.search(r'\b(?:decrease|shrink|narrow|reduce|smaller)\b.*?\b(?:by\s+)?([0-9]+(?:\.[0-9]+)?)\s*(?:mm)?\b', prompt, re.I)
-            is_dia_delta = bool(re.search(r'\b(?:diameter|dia|bore)\b', prompt, re.I))
+            if change is not None:
+                if re.search(_DIA_WORD, text):
+                    delta_r = change / 2
+                else:
+                    delta_r = change
+                expected = curr_r + delta_r
+                wrong_direction = (change > 0) != (new_r > curr_r)
+                used_delta = min(abs(new_r - abs(change)), abs(new_r - abs(delta_r))) < 1e-3
+                if abs(new_r - expected) > 1e-3 and (wrong_direction or used_delta):
+                    logger.info(f"[Guard] {cmd['face_id']}: relative change, new_radius {new_r} -> {expected}")
+                    new_r = expected
 
-            if inc_match:
-                delta_val = float(inc_match.group(1))
-                delta_r = delta_val / 2.0 if is_dia_delta else delta_val
-                # If LLM returned the delta as the absolute radius, or failed to increase:
-                if abs(new_r - delta_val) < 1e-3 or abs(new_r - delta_r) < 1e-3 or new_r <= curr_r:
-                    corrected_r = round(curr_r + delta_r, 4)
-                    logger.info(
-                        f"[Guard] Corrected relative increase for {face_id}: current_r={curr_r}mm, delta={delta_r}mm, "
-                        f"updating new_radius from {new_r}mm to {corrected_r}mm"
-                    )
-                    cmd_copy["new_radius"] = corrected_r
-
-            elif dec_match:
-                delta_val = float(dec_match.group(1))
-                delta_r = delta_val / 2.0 if is_dia_delta else delta_val
-                if abs(new_r - delta_val) < 1e-3 or abs(new_r - delta_r) < 1e-3 or new_r >= curr_r:
-                    corrected_r = max(0.1, round(curr_r - delta_r, 4))
-                    logger.info(
-                        f"[Guard] Corrected relative decrease for {face_id}: current_r={curr_r}mm, delta={delta_r}mm, "
-                        f"updating new_radius from {new_r}mm to {corrected_r}mm"
-                    )
-                    cmd_copy["new_radius"] = corrected_r
+            cmd["new_radius"] = round(new_r, 6)
 
         elif action == "extrude_face":
-            dist = float(cmd_copy.get("distance", 0.0))
-            is_shrink = bool(re.search(r'\b(?:shorten|reduce|shrink|cut|decrease|remove|trim)\b', prompt, re.I))
-            is_expand = bool(re.search(r'\b(?:lengthen|extend|grow|increase|add|expand|longer|taller)\b', prompt, re.I))
-            if is_shrink and dist > 0:
-                logger.info(f"[Guard] Corrected extrude_face distance to negative for shrinkage: {dist} -> {-dist}")
-                cmd_copy["distance"] = -dist
-            elif is_expand and dist < 0:
-                logger.info(f"[Guard] Corrected extrude_face distance to positive for expansion: {dist} -> {abs(dist)}")
-                cmd_copy["distance"] = abs(dist)
+            dist = float(cmd.get("distance", 0.0))
+            shrink = bool(re.search(_SHRINK_WORDS, text))
+            grow = bool(re.search(_GROW_WORDS, text))
+            if shrink and not grow and dist > 0:
+                logger.info(f"[Guard] extrude distance {dist} -> {-dist} (shrink request)")
+                cmd["distance"] = -dist
+            elif grow and not shrink and dist < 0:
+                logger.info(f"[Guard] extrude distance {dist} -> {-dist} (grow request)")
+                cmd["distance"] = -dist
 
-        guarded.append(cmd_copy)
+        guarded.append(cmd)
 
     return guarded
+
+
+_PROVIDER_LABELS = {"gemini": "Gemini", "ollama": "Qwen (Ollama)"}
+_SIMPLE_EXAMPLES = (
+    "Simple edits work without AI, for example: \"make the hole 8 mm diameter\", "
+    "\"remove the hole\", \"make the plate 5 mm thicker\", "
+    "\"move the hole to the centre\", \"add a 6 mm hole at (15, 10)\"."
+)
 
 
 def execute_edit_from_prompt(step_path: str, prompt: str, pre_analyzed_features: dict = None, provider: str = 'gemini') -> Dict[str, Any]:
     logger.info(f"[Pipeline] execute_edit_from_prompt: prompt={prompt!r}, step={step_path}")
 
-    if pre_analyzed_features:
-        logger.info("[Pipeline] Using pre-analyzed features (skipping re-analysis)")
-        features = pre_analyzed_features
-    else:
-        logger.info("[Pipeline] No pre-analyzed features -- running step_analyzer.analyze()")
-        features = step_analyzer.analyze(step_path)
-
+    features = pre_analyzed_features or step_analyzer.analyze(step_path)
     features = _enrich_features(features)
     all_cyls   = features.get("cylinders", [])
     all_planes = features.get("planes", [])
     face_count = features.get("face_count", 0)
-    logger.info(
-        f"[Pipeline] Features: {face_count} total faces, "
-        f"{len(all_cyls)} cylinders, {len(all_planes)} planes"
-    )
+    logger.info(f"[Pipeline] Features: {face_count} faces, {len(all_cyls)} cylinders, {len(all_planes)} planes")
 
-    named_ids = _face_ids_in_prompt(prompt)
-    logger.info(f"[Pipeline] Face IDs in prompt: {named_ids or '(none - natural language)'}")
-
-    if named_ids:
-        cyls_ctx   = [c for c in all_cyls   if c["id"] in named_ids]
-        planes_ctx = [p for p in all_planes if p["id"] in named_ids]
-        logger.info(
-            f"[Pipeline] Named-ID mode: found {len(cyls_ctx)} cyl(s) and "
-            f"{len(planes_ctx)} plane(s) matching {named_ids}"
-        )
-        if not cyls_ctx and not planes_ctx:
-            logger.warning(
-                f"[Pipeline] WARNING: face ID(s) {named_ids} were not found in "
-                f"cylinders or planes. The face may be a cone/torus/other type. "
-                f"Available cylinder IDs: {[c['id'] for c in all_cyls[:20]]} ..."
-            )
-        simplified_features = {
-            "bounding_box": features.get("bounding_box", {}),
-            "cylinders":    cyls_ctx,
-            "planes":       planes_ctx,
-            "summary":      features.get("summary", ""),
-            "_note":        f"Showing only the {len(named_ids)} face(s) named in the prompt out of {face_count} total.",
-        }
+    # 1. Clear, simple prompts are interpreted exactly, without an LLM call.
+    commands = edit_rules.interpret(prompt, features)
+    if commands:
+        interpreted_by = "rules"
+        logger.info(f"[Pipeline] Interpreted without LLM: {commands}")
     else:
-        truncated = len(all_cyls) > _MAX_LLM_CYLINDERS or len(all_planes) > _MAX_LLM_PLANES
-        simplified_features = {
-            "bounding_box": features.get("bounding_box", {}),
-            "cylinders":    all_cyls[:_MAX_LLM_CYLINDERS],
-            "planes":       all_planes[:_MAX_LLM_PLANES],
-            "summary":      features.get("summary", ""),
-        }
-        if truncated:
-            simplified_features["_note"] = (
-                f"Model has {face_count} total faces. "
-                f"Showing first {_MAX_LLM_CYLINDERS} cylinders and "
-                f"{_MAX_LLM_PLANES} planes only."
+        interpreted_by = _PROVIDER_LABELS.get(provider, provider)
+        groups = edit_rules.describe_groups(edit_rules.feature_groups(features))
+        named_ids = _face_ids_in_prompt(prompt)
+        if named_ids:
+            simplified_features = {
+                "bounding_box": features.get("bounding_box", {}),
+                "holes_and_bosses": [g for g in groups if named_ids & set(g["all_face_ids"])],
+                "cylinders": [c for c in all_cyls if c["id"] in named_ids],
+                "planes": [p for p in all_planes if p["id"] in named_ids],
+                "summary": features.get("summary", ""),
+                "_note": f"Showing only the face(s) named in the prompt out of {face_count} total.",
+            }
+        else:
+            simplified_features = {
+                "bounding_box": features.get("bounding_box", {}),
+                "holes_and_bosses": groups[:_MAX_LLM_CYLINDERS],
+                "cylinders": all_cyls[:_MAX_LLM_CYLINDERS],
+                "planes": all_planes[:_MAX_LLM_PLANES],
+                "summary": features.get("summary", ""),
+            }
+            if len(all_cyls) > _MAX_LLM_CYLINDERS or len(all_planes) > _MAX_LLM_PLANES:
+                simplified_features["_note"] = (
+                    f"Model has {face_count} faces; only the first {_MAX_LLM_CYLINDERS} cylinders "
+                    f"and {_MAX_LLM_PLANES} planes are listed."
+                )
+        try:
+            commands = _get_action_from_llm(prompt, simplified_features, provider=provider)
+        except ValueError as e:
+            raise ValueError(f"{e} {_SIMPLE_EXAMPLES}") from None
+        logger.info(f"[Pipeline] LLM actions: {commands}")
+        commands = [c for c in commands if isinstance(c, dict) and c.get("action")]
+        if not commands:
+            raise ValueError(
+                "This request could not be turned into a supported edit (resize, move or remove "
+                "a hole or boss, push or pull a flat face, add a cylinder, cone or hole). "
+                + _SIMPLE_EXAMPLES
             )
-        logger.info(
-            f"[Pipeline] Natural-language mode: sending "
-            f"{len(simplified_features['cylinders'])} cyls / "
-            f"{len(simplified_features['planes'])} planes to LLM"
-        )
+        commands = _validate_and_guard_actions(commands, prompt, features)
 
-    commands = _get_action_from_llm(prompt, simplified_features, provider=provider)
-    logger.info(f"[Pipeline] LLM determined raw actions: {commands}")
+    logger.info(f"[Pipeline] Actions to execute: {commands}")
+    result = execute_action(step_path, commands, features)
+    result["interpreted_by"] = interpreted_by
+    result["actions"] = commands
+    return result
 
-    # Guard and validate actions against dimensional hallucinations
-    guarded_commands = _validate_and_guard_actions(commands, prompt, features)
-    logger.info(f"[Pipeline] Guarded actions to execute: {guarded_commands}")
 
-    return execute_action(step_path, guarded_commands, features)
+def _fmt(value: float) -> str:
+    return f"{value:.3f}".rstrip("0").rstrip(".")
+
+
+def _fmt_point(point) -> str:
+    return "(" + ", ".join(_fmt(float(v)) for v in point) + ")"
+
+
+def _signature(workplane: "cq.Workplane") -> tuple:
+    """Volume, bounding box and centre of mass, for detecting edits that changed nothing."""
+    solids = workplane.solids().vals()
+    if not solids:
+        return (len(solids),)
+    shape = cq.Compound.makeCompound(solids)
+    bb = shape.BoundingBox()
+    centre = cq.Shape.centerOfMass(shape)
+    return (len(solids), round(sum(s.Volume() for s in solids), 3),
+            round(bb.xmin, 3), round(bb.ymin, 3), round(bb.zmin, 3),
+            round(bb.xmax, 3), round(bb.ymax, 3), round(bb.zmax, 3),
+            round(centre.x, 3), round(centre.y, 3), round(centre.z, 3))
+
+
+def _face_index(face_id: Any, face_total: int) -> int:
+    try:
+        idx = int(str(face_id).lower().replace("f", ""))
+    except ValueError:
+        raise ValueError(f"Invalid face_id format: {face_id!r}")
+    if idx < 0 or idx >= face_total:
+        raise ValueError(f"Face {face_id} does not exist (the model has faces f0-f{face_total - 1}).")
+    return idx
+
+
+def _feature_name(span: Dict[str, Any]) -> str:
+    return "hole" if span["is_hole"] else "boss"
 
 
 def execute_action(step_path: str, commands: List[dict], original_features: dict) -> Dict[str, Any]:
@@ -559,188 +589,184 @@ def execute_action(step_path: str, commands: List[dict], original_features: dict
         logger.error(f"[Execute] STEP import failed: {e}", exc_info=True)
         raise ValueError(f"Failed to load STEP for editing: {e}")
 
-    # We must fetch the original faces before modifying the topology!
+    # Face IDs refer to the original model, so keep its faces for lookups.
     faces = model.faces().vals()
     logger.info(f"[Execute] STEP loaded. Total faces in model: {len(faces)}")
 
-    # Handle both single-Solid and Compound (multi-body assembly) STEP files.
     raw_shape = model.val().wrapped
     try:
         current_model = cq.Workplane(cq.Solid(raw_shape))
-        logger.info("[Execute] Model wrapped as single Solid")
     except Exception as e:
         logger.warning(f"[Execute] cq.Solid() failed ({e}) - treating as Compound/assembly")
         current_model = model
+    before = _signature(current_model)
 
-    # Actions that reference an existing face by ID
-    _FACE_TARGETED = {"resize_hole", "defeature", "extrude_face", "reposition"}
+    summary: List[str] = []
+    planes = {p["id"]: p for p in original_features.get("planes", [])}
 
-    for cmd_idx, command in enumerate(commands):
+    # Removals all refer to the untouched original faces, so do them together, first.
+    removals = [c for c in commands if c.get("action") == "defeature"]
+    others = [c for c in commands if c.get("action") != "defeature"]
+
+    if removals:
+        if len(faces) > 300:
+            raise ValueError(
+                f"Removing features is not supported on models with {len(faces)} faces (limit 300)."
+            )
+        indices, fillable, names, only_cylinders = set(), [], [], True
+        for command in removals:
+            ids = command.get("face_ids") or [command.get("face_id")]
+            for fid in ids:
+                idx = _face_index(fid, len(faces))
+                indices.add(idx)
+                try:
+                    span = _cylinder_span(faces, idx)
+                    indices.update(span["indices"])
+                    if span not in fillable:
+                        fillable.append(span)
+                    names.append(f"{_feature_name(span)} {command.get('face_id')} "
+                                 f"(Ø{_fmt(span['radius'] * 2)} mm)")
+                except ValueError:
+                    only_cylinders = False
+                    names.append(f"face {fid}")
+        names = list(dict.fromkeys(names))
+
+        remove_list = TopTools_ListOfShape()
+        for idx in sorted(indices):
+            remove_list.Append(faces[idx].wrapped)
+        healed = None
+        try:
+            api = BRepAlgoAPI_Defeaturing()
+            api.SetShape(current_model.val().wrapped)
+            api.AddFacesToRemove(remove_list)
+            api.SetRunParallel(True)
+            api.Build()
+            if api.IsDone():
+                healed = api.Shape()
+        except Exception as e:
+            logger.warning(f"[Execute] Defeaturing raised: {e}")
+
+        if healed is not None:
+            try:
+                current_model = cq.Workplane(cq.Solid(healed))
+            except Exception:
+                current_model = cq.Workplane().newObject([cq.Shape.cast(healed)])
+        elif only_cylinders and fillable and all(s["is_hole"] for s in fillable):
+            # Plain holes can still be removed by filling them with material.
+            for span in fillable:
+                current_model = _isolated_modify_cylinder(
+                    current_model, span, span["radius"], cq.Vector(0, 0, 0), fill=True)
+        else:
+            raise ValueError(
+                f"Could not remove {', '.join(names)}. The surrounding geometry is too complex "
+                "for automatic removal."
+            )
+        summary.append("Removed " + ", ".join(names))
+
+    for cmd_idx, command in enumerate(others):
         action = command.get("action")
         face_id = command.get("face_id", "")
-        logger.info(f"[Execute] Command {cmd_idx+1}/{len(commands)}: action={action!r}, face_id={face_id!r}, params={command}")
+        logger.info(f"[Execute] Command {cmd_idx + 1}/{len(others)}: {command}")
 
-        target_face = None
-        idx = -1
-        if action in _FACE_TARGETED:
-            if not face_id:
-                raise ValueError(f"Action '{action}' requires a face_id.")
-            try:
-                idx = int(face_id.replace("f", ""))
-            except ValueError:
-                raise ValueError(f"Invalid face_id format: {face_id!r}")
-            if idx < 0 or idx >= len(faces):
-                raise ValueError(
-                    f"Face ID {idx} out of bounds (model has {len(faces)} faces, "
-                    f"valid range: f0-f{len(faces)-1})."
-                )
-            logger.info(f"[Execute] face_id={face_id!r} -> index {idx} of {len(faces)}")
-            target_face = faces[idx]
-        
-        # Handle Extrude directly (no defeaturing needed)
         if action == "extrude_face":
+            idx = _face_index(face_id, len(faces))
             distance = float(command.get("distance", 0))
             if distance == 0:
                 continue
-                
+            target_face = faces[idx]
+            if target_face.geomType() != "PLANE":
+                raise ValueError(f"Face {face_id} is not flat, so it cannot be pushed or pulled.")
             try:
                 cq_face = cq.Face(target_face.wrapped)
                 norm = cq_face.normalAt()
-                vec = gp_Vec(norm.x * distance, norm.y * distance, norm.z * distance)
-                
-                prism_api = BRepPrimAPI_MakePrism(cq_face.wrapped, vec)
+                prism_api = BRepPrimAPI_MakePrism(
+                    cq_face.wrapped, gp_Vec(norm.x * distance, norm.y * distance, norm.z * distance))
                 if not prism_api.IsDone():
                     raise ValueError("Failed to construct prism from face.")
-                    
-                extruded_solid = cq.Solid(prism_api.Shape())
-                wp_tool = cq.Workplane(extruded_solid)
-                
-                if distance > 0:
-                    current_model = current_model.union(wp_tool)
-                else:
-                    current_model = current_model.cut(wp_tool)
-                    
+                tool = cq.Workplane(cq.Solid(prism_api.Shape()))
+                current_model = current_model.union(tool) if distance > 0 else current_model.cut(tool)
             except Exception as e:
                 logger.error(f"Face extrude failed: {e}")
-                raise ValueError(f"Failed to extrude face {face_id}. Overlapping topology issues?")
-                
-        elif action in ("resize_hole", "reposition"):
-            span = _cylinder_span(faces, idx)
+                raise ValueError(f"Failed to push/pull face {face_id}: {e}")
+            side = planes.get(face_id, {}).get("side")
+            label = f"{side} face {face_id}" if side else f"face {face_id}"
+            summary.append(f"{'Pulled' if distance > 0 else 'Pushed'} {label} "
+                           f"{'out' if distance > 0 else 'in'} by {_fmt(abs(distance))} mm")
 
+        elif action in ("resize_hole", "reposition"):
+            idx = _face_index(face_id, len(faces))
+            span = _cylinder_span(faces, idx)
             new_radius = float(command.get("new_radius", span["radius"]))
             if new_radius <= 0:
-                raise ValueError("new_radius must be greater than 0.")
+                raise ValueError("The new radius must be greater than 0.")
 
             delta = cq.Vector(0, 0, 0)
             new_loc = command.get("new_location")
             if action == "reposition" and not new_loc:
-                raise ValueError("reposition requires 'new_location': [x, y, z]")
+                raise ValueError("Moving a feature needs a target location [x, y, z].")
             if new_loc:
                 if len(new_loc) != 3:
-                    raise ValueError("'new_location' must be [x, y, z]")
+                    raise ValueError("The target location must be [x, y, z].")
                 delta = cq.Vector(*[float(v) for v in new_loc]) - span["origin"]
+                # Sliding a hole along its own axis changes nothing useful; keep it sideways only.
+                delta = delta - span["axis"] * delta.dot(span["axis"])
                 if delta.Length > 1e-6 and span["hollow_boss"]:
                     raise ValueError("Moving a hollow boss or tube is not supported.")
 
             if delta.Length <= 1e-6 and abs(new_radius - span["radius"]) <= 1e-6:
-                logger.info(f"[Execute] {face_id}: nothing to change")
+                summary.append(f"{_feature_name(span).capitalize()} {face_id} is already "
+                               f"Ø{_fmt(new_radius * 2)} mm at that position")
                 continue
 
-            logger.info(
-                f"[Execute] Cylinder {face_id}: r {span['radius']} -> {new_radius}, "
-                f"move {delta.toTuple()}, length {span['height']:.3f}, is_hole={span['is_hole']}"
-            )
             current_model = _isolated_modify_cylinder(current_model, span, new_radius, delta)
+            parts = []
+            if abs(new_radius - span["radius"]) > 1e-6:
+                parts.append(f"diameter {_fmt(span['radius'] * 2)} → {_fmt(new_radius * 2)} mm")
+            if delta.Length > 1e-6:
+                start = span["base"] + span["axis"] * (span["height"] / 2)
+                parts.append(f"moved from {_fmt_point(start.toTuple())} to "
+                             f"{_fmt_point((start + delta).toTuple())}")
+            summary.append(f"{_feature_name(span).capitalize()} {face_id}: " + ", ".join(parts))
 
-        elif action == "create_cylinder":
-            loc     = command.get("location", [0.0, 0.0, 0.0])
-            axis    = command.get("axis", [0.0, 0.0, 1.0])
-            radius  = float(command.get("radius", 5.0))
-            height  = float(command.get("height", 10.0))
+        elif action in ("create_cylinder", "create_cone"):
+            loc = [float(v) for v in command.get("location", [0.0, 0.0, 0.0])]
+            axis = [float(v) for v in command.get("axis", [0.0, 0.0, 1.0])]
+            height = float(command.get("height", 10.0))
             is_hole = bool(command.get("is_hole", False))
-
+            if len(loc) != 3 or len(axis) != 3 or not any(axis):
+                raise ValueError(f"{action}: location and axis must be [x, y, z].")
+            if action == "create_cylinder":
+                radius, top_r, feat = float(command.get("radius", 5.0)), 0.0, "cylinder"
+            else:
+                radius = float(command.get("base_radius", 5.0))
+                top_r, feat = float(command.get("top_radius", 0.0)), "cone"
             if radius <= 0 or height <= 0:
-                raise ValueError("create_cylinder: radius and height must be > 0")
-
-            logger.info(
-                f"[Execute] Creating cylinder: r={radius}, h={height}, "
-                f"loc={loc}, axis={axis}, is_hole={is_hole}"
-            )
+                raise ValueError(f"{action}: radius and height must be greater than 0.")
             current_model = _isolated_create(
-                current_model,
-                loc=loc, axis=axis, radius=radius, height=height,
-                is_hole=is_hole, feat_type='cylinder',
-            )
-            logger.info("[Execute] create_cylinder completed")
-
-        elif action == "create_cone":
-            loc        = command.get("location", [0.0, 0.0, 0.0])
-            axis       = command.get("axis", [0.0, 0.0, 1.0])
-            base_r     = float(command.get("base_radius", 5.0))
-            top_r      = float(command.get("top_radius", 0.0))
-            height     = float(command.get("height", 10.0))
-            is_hole    = bool(command.get("is_hole", False))
-
-            if base_r <= 0 or height <= 0:
-                raise ValueError("create_cone: base_radius and height must be > 0")
-
-            logger.info(
-                f"[Execute] Creating cone: base_r={base_r}, top_r={top_r}, h={height}, "
-                f"loc={loc}, axis={axis}, is_hole={is_hole}"
-            )
-            current_model = _isolated_create(
-                current_model,
-                loc=loc, axis=axis, radius=base_r, height=height,
-                is_hole=is_hole, feat_type='cone', top_radius=top_r,
-            )
-            logger.info("[Execute] create_cone completed")
-
-        elif action == "defeature":
-            # Pure remove — still uses BRepAlgoAPI_Defeaturing but only when
-            # the user explicitly requests a complete feature removal.
-            face_count_total = len(faces)
-            if face_count_total > 300:
-                raise ValueError(
-                    f"Pure defeature is not supported on models with "
-                    f"{face_count_total} faces (limit 300) -- the OCC "
-                    "defeaturing kernel is unreliable at that complexity."
-                )
-            try:
-                shape_to_remove = target_face.wrapped
-                remove_list = TopTools_ListOfShape()
-                remove_list.Append(shape_to_remove)
-                solid = current_model.val().wrapped
-                api = BRepAlgoAPI_Defeaturing()
-                api.SetShape(solid)
-                api.AddFacesToRemove(remove_list)
-                api.SetRunParallel(True)
-                api.Build()
-                if not api.IsDone():
-                    raise ValueError(
-                        "OpenCASCADE Defeaturing API failed. "
-                        "Geometry may be too complex."
-                    )
-                healed_solid = api.Shape()
-            except Exception as e:
-                logger.error(f"Defeaturing failed on face {face_id}: {e}")
-                raise ValueError(
-                    f"Could not remove face {face_id}. "
-                    "It may be modified, intersecting, or the solid is too complex."
-                )
-            try:
-                current_model = cq.Workplane(cq.Solid(healed_solid))
-            except Exception:
-                current_model = cq.Workplane().newObject(
-                    [cq.Shape.cast(healed_solid)]
-                )
+                current_model, loc=loc, axis=axis, radius=radius, height=height,
+                is_hole=is_hole, feat_type=feat, top_radius=top_r)
+            what = ("hole" if is_hole else "boss") if feat == "cylinder" else ("conical hole" if is_hole else "cone")
+            summary.append(f"Added Ø{_fmt(radius * 2)} mm {what} at {_fmt_point(loc[:2])}"
+                           + ("" if is_hole else f", {_fmt(float(command.get('display_height', height)))} mm tall"))
 
         else:
             raise ValueError(f"Unsupported action: {action}")
-    
-    import uuid
+
+    after = _signature(current_model)
+    if after == before:
+        raise ValueError(
+            "The edit did not change the model. " + (" ".join(summary) if summary else
+            "Check the face, size or position in the prompt.")
+        )
+    if len(after) > 1 and after[0] > before[0]:
+        raise ValueError(
+            "The edit would leave separate, unconnected pieces (for example a boss placed "
+            "off the part, or a cut that splits it). Check the position and size."
+        )
+
     out_filename = f"edited_{uuid.uuid4().hex[:8]}.step"
-    out_path = config.STEP_OUTPUT_DIR / out_filename
     config.STEP_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    out_path = config.STEP_OUTPUT_DIR / out_filename
     logger.info(f"[Execute] All commands done. Exporting to {out_path}")
     try:
         cq.exporters.export(current_model, str(out_path))
@@ -748,20 +774,22 @@ def execute_action(step_path: str, commands: List[dict], original_features: dict
         logger.error(f"[Execute] STEP export failed: {e}", exc_info=True)
         raise ValueError(f"Failed to export edited STEP file: {e}")
     try:
-        check_step(out_path)
+        geometry = check_step(out_path)
     except GeometryError as e:
         out_path.unlink(missing_ok=True)
         raise ValueError(f"The edit produced unusable geometry: {e}")
-    logger.info(f"[Execute] Export complete: {out_path}")
-    
+    logger.info(f"[Execute] Export complete: {out_path}; {summary}")
+
     return {
         "status": "success",
-        "step_file": str(out_path)
+        "step_file": str(out_path),
+        "summary": summary,
+        "geometry": geometry,
     }
+
 
 if __name__ == "__main__":
     if len(sys.argv) < 3:
         print("Usage: python step_executor.py <file.step> <prompt>")
         sys.exit(1)
-    res = execute_edit_from_prompt(sys.argv[1], sys.argv[2])
-    print(res)
+    print(execute_edit_from_prompt(sys.argv[1], sys.argv[2]))

@@ -70,10 +70,15 @@ def edit_step(step_path: str, user_prompt: str, open_freecad: bool = False, prov
         )
     except Exception as e:
         logger.error(f"[EditPipeline] BREP edit failed: {e}")
-        return {"status": "error", "error": {"code": "BREP_EDIT_FAILED", "message": str(e)}}
+        code = "QUOTA_EXHAUSTED" if "quota" in str(e).lower() or "rate limit" in str(e).lower() else "BREP_EDIT_FAILED"
+        return {"status": "error", "error": {"code": code, "message": str(e)}}
 
-    # 3. Attach geometry features to result so the frontend can update the panel
-    result["features"] = features
+    # 3. Describe the *edited* model, so the panel shows its new faces and sizes.
+    try:
+        result["features"] = step_analyzer.analyze(result["step_file"])
+    except Exception as e:
+        logger.warning(f"[EditPipeline] Could not analyse edited STEP: {e}")
+        result["features"] = {}
 
     logger.info(f"[EditPipeline] Done. Status: {result.get('status')}")
     return result

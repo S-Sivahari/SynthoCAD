@@ -2818,26 +2818,8 @@ async function handleEditStep() {
         const formData = new FormData();
         formData.append('file', state.previewFile);
         formData.append('provider', state.llmProvider);
-        if (state.ratioTemplateId) {
-            formData.append('ratio_template_id', state.ratioTemplateId);
-            formData.append('template_scale_factor', String(state.templateScaleFactor || 1.0));
-        }
-
-        const isTemplateCmd = isTemplatePlacementCommand(prompt);
-        const shouldDoubleAirScoop =
-            state.selectedEditTemplateId === 'automotive/body_aero/air_scoop_intake';
-        if (shouldDoubleAirScoop) {
-            formData.append('demo_scale_template_id', state.selectedEditTemplateId);
-        }
-        let result;
-        if (isTemplateCmd && !shouldDoubleAirScoop) {
-            formData.append('command', prompt);
-            updateLoading('Applying template placement command…');
-            result = await api.templateCommand(formData);
-        } else {
-            formData.append('prompt', enrichedPrompt);
-            result = await api.editStep(formData);
-        }
+        formData.append('prompt', enrichedPrompt);
+        const result = await api.editStep(formData);
 
         // ── Lossless BREP path: result has step_file but no py_file / json_file ──
         // Only load what actually exists; skip JSON/Python tabs for BREP edits.
@@ -2850,10 +2832,6 @@ async function handleEditStep() {
                 baseName,
                 step_file: result.step_file,
             };
-            if (result.template_ratio_preserved) {
-                state.ratioTemplateId = result.ratio_template_id || state.ratioTemplateId;
-                state.templateScaleFactor = Number(result.template_scale_factor) || 1.0;
-            }
 
             // Reload available output tabs
             updateLoading('Loading edited model…');
@@ -2877,12 +2855,12 @@ async function handleEditStep() {
 
             state.workflowPhase = 'editing';
             updateSmartActionButton();
-            const editToast = shouldDoubleAirScoop
-                ? 'Air scoop shown at 2× size with its proportions preserved'
-                : (result.template_ratio_preserved
-                    ? `Axle resized proportionally to ${Number(result.template_scale_factor).toFixed(2)}×`
-                    : (isTemplateCmd ? 'Template placement applied — model updated' : 'STEP edited — model updated'));
-            showToast(editToast, 'success');
+            const changes = (result.summary || []).join('; ');
+            const via = result.interpreted_by === 'rules' ? '' : (result.interpreted_by ? ` (via ${result.interpreted_by})` : '');
+            showToast(changes ? `Edited${via}: ${changes}` : 'STEP edited — model updated', 'success', 7000);
+            DOM.editError().textContent = '';
+            const resultEl = document.getElementById('edit-result');
+            if (resultEl) resultEl.textContent = changes ? `Last edit${via}: ${changes}` : '';
         } else {
             showToast('Edit complete (no step_url returned)', 'warning');
         }
@@ -2939,7 +2917,7 @@ function showLoading(message) {
 function updateLoading(message) { DOM.loadingMessage().textContent = message; }
 function hideLoading() { DOM.loadingOverlay().classList.add('hidden'); }
 
-function showToast(message, type = 'info') {
+function showToast(message, type = 'info', duration = 4000) {
     const viewer = document.getElementById('step3d-container');
     let container = DOM.toastContainer();
     if (!container) {
@@ -2956,7 +2934,7 @@ function showToast(message, type = 'info') {
     toast.className = `toast ${type}`;
     toast.textContent = message;
     container.appendChild(toast);
-    setTimeout(() => toast.remove(), 4000);
+    setTimeout(() => toast.remove(), duration);
 }
 
 // ========================================

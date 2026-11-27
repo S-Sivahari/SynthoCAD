@@ -3074,3 +3074,10 @@ input:focus-visible {
     transition: color 0.12s;
 }
 .named-point-del:hover { color: #f87171; }
+
+.edit-result {
+    font-size: 12px;
+    color: #4ade80;
+    margin-top: 4px;
+    line-height: 1.4;
+}

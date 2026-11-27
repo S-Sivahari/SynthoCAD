@@ -81,7 +81,8 @@ def edit_from_step():
         pass
 
     if result.get("status") == "error":
-        return jsonify({"error": True, **result["error"]}), 500
+        status = 429 if result["error"].get("code") == "QUOTA_EXHAUSTED" else 422
+        return jsonify({"error": True, **result["error"]}), status
 
     # --- Build response ---
     step_file = result.get("step_file", "")
@@ -98,6 +99,10 @@ def edit_from_step():
         "json_file": result.get("json_file"),
         "parameters": result.get("parameters", {}),
         "features": result.get("features", {}),
+        "summary": result.get("summary", []),
+        "actions": result.get("actions", []),
+        "interpreted_by": result.get("interpreted_by"),
+        "geometry": result.get("geometry"),
     }), 200
 
 
@@ -133,7 +138,8 @@ def edit_brep():
         logger.error(f"B-Rep execution failed: {e}")
         try: os.remove(step_path)
         except: pass
-        return jsonify({"error": True, "message": str(e)}), 500
+        status = 429 if "quota" in str(e).lower() else 422
+        return jsonify({"error": True, "message": str(e)}), status
 
     # Cleanup input
     try: os.remove(step_path)
@@ -152,6 +158,10 @@ def edit_brep():
         "status": "success",
         "step_url": step_url,
         "step_file": step_file,
+        "summary": result.get("summary", []),
+        "actions": result.get("actions", []),
+        "interpreted_by": result.get("interpreted_by"),
+        "geometry": result.get("geometry"),
     }), 200
 
 
