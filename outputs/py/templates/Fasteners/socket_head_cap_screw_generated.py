@@ -14,7 +14,7 @@ result = wp
 wp = cq.Workplane('XY').transformed(
     offset=(0.0, 0.0, 2.0),
     rotate=(0.0, 0.0, 0.0)
-)
+).transformed(offset=(0, 0, -6.0))
 wp = wp.moveTo(3.0, 0.0)
 wp = wp.lineTo(3.0, 1.732)
 wp = wp.lineTo(1.5, 2.598)
@@ -27,7 +27,6 @@ wp = wp.lineTo(3.0, -1.732)
 wp = wp.lineTo(3.0, 0.0)
 wp = wp.close()
 wp = wp.extrude(6.0)
-wp = wp.translate((0, 0, -6.0))
 result = result.cut(wp)
 
 # --- part_3: Screw_Shaft ---

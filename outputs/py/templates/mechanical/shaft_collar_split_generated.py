@@ -29,10 +29,9 @@ result = result.cut(wp)
 wp = cq.Workplane('XY').transformed(
     offset=(12.0, 0.0, 6.0),
     rotate=(0.0, 0.0, 0.0)
-)
+).transformed(offset=(0, 0, -12.0))
 wp = wp.moveTo(0.0, 0.0).circle(2.5)
 wp = wp.extrude(12.0)
-wp = wp.translate((0, 0, -12.0))
 result = result.cut(wp)
 
 cq.exporters.export(result, 'shaft_collar_split.step')

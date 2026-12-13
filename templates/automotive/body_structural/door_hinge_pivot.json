@@ -14,22 +14,190 @@
   "_engineering_note": "Door hinge for passenger car. Two knuckle barrels sandwich a centre leaf knuckle on a common pin (removed-able or pressed). Body-side and door-side plates have oblong holes for vertical/fore-aft adjustment. Zinc-plated or stainless.",
   "parts": {
     "part_1": {
-      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
-      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 50.0, "Y": 80.0}}}},
-      "extrusion": {"extrude_depth_towards_normal": 4.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
-      "description": {"name": "Body-Side Mounting Plate", "shape": "Flat Bracket Plate", "length": 50.0, "width": 80.0, "height": 4.0}
+      "coordinate_system": {
+        "Euler Angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Translation Vector": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "sketch": {
+        "face_1": {
+          "loop_1": {
+            "line_1": {
+              "Start Point": [
+                0,
+                0
+              ],
+              "End Point": [
+                50.0,
+                0
+              ]
+            },
+            "line_2": {
+              "Start Point": [
+                50.0,
+                0
+              ],
+              "End Point": [
+                50.0,
+                80.0
+              ]
+            },
+            "line_3": {
+              "Start Point": [
+                50.0,
+                80.0
+              ],
+              "End Point": [
+                0,
+                80.0
+              ]
+            },
+            "line_4": {
+              "Start Point": [
+                0,
+                80.0
+              ],
+              "End Point": [
+                0,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "extrusion": {
+        "extrude_depth_towards_normal": 4.0,
+        "extrude_depth_opposite_normal": 0.0,
+        "sketch_scale": 1.0,
+        "operation": "NewBodyFeatureOperation"
+      },
+      "description": {
+        "name": "Body-Side Mounting Plate",
+        "shape": "Flat Bracket Plate",
+        "length": 50.0,
+        "width": 80.0,
+        "height": 4.0
+      }
     },
     "part_2": {
-      "coordinate_system": {"Euler Angles": [90.0, 0.0, 0.0], "Translation Vector": [50.0, 80.0, 0.0]},
-      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 50.0, "Y": 80.0}}}},
-      "extrusion": {"extrude_depth_towards_normal": 4.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
-      "description": {"name": "Door-Side Mounting Plate", "shape": "Flat Bracket Plate", "length": 50.0, "width": 80.0, "height": 4.0}
+      "coordinate_system": {
+        "Euler Angles": [
+          90.0,
+          0.0,
+          0.0
+        ],
+        "Translation Vector": [
+          50.0,
+          80.0,
+          0.0
+        ]
+      },
+      "sketch": {
+        "face_1": {
+          "loop_1": {
+            "line_1": {
+              "Start Point": [
+                0,
+                0
+              ],
+              "End Point": [
+                50.0,
+                0
+              ]
+            },
+            "line_2": {
+              "Start Point": [
+                50.0,
+                0
+              ],
+              "End Point": [
+                50.0,
+                80.0
+              ]
+            },
+            "line_3": {
+              "Start Point": [
+                50.0,
+                80.0
+              ],
+              "End Point": [
+                0,
+                80.0
+              ]
+            },
+            "line_4": {
+              "Start Point": [
+                0,
+                80.0
+              ],
+              "End Point": [
+                0,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "extrusion": {
+        "extrude_depth_towards_normal": 4.0,
+        "extrude_depth_opposite_normal": 0.0,
+        "sketch_scale": 1.0,
+        "operation": "JoinFeatureOperation"
+      },
+      "description": {
+        "name": "Door-Side Mounting Plate",
+        "shape": "Flat Bracket Plate",
+        "length": 50.0,
+        "width": 80.0,
+        "height": 4.0
+      }
     },
     "part_3": {
-      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [46.0, 25.0, 4.0]},
-      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 8.0}}}},
-      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
-      "description": {"name": "Knuckle Barrel", "shape": "Cylinder", "length": 16.0, "width": 16.0, "height": 30.0}
+      "coordinate_system": {
+        "Euler Angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Translation Vector": [
+          46.0,
+          25.0,
+          4.0
+        ]
+      },
+      "sketch": {
+        "face_1": {
+          "loop_1": {
+            "circle_1": {
+              "Center": [
+                0.0,
+                0.0
+              ],
+              "Radius": 8.0
+            }
+          }
+        }
+      },
+      "extrusion": {
+        "extrude_depth_towards_normal": 30.0,
+        "extrude_depth_opposite_normal": 0.0,
+        "sketch_scale": 1.0,
+        "operation": "JoinFeatureOperation"
+      },
+      "description": {
+        "name": "Knuckle Barrel",
+        "shape": "Cylinder",
+        "length": 16.0,
+        "width": 16.0,
+        "height": 30.0
+      }
     }
   }
 }

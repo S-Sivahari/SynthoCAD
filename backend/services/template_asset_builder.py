@@ -7,6 +7,7 @@ from typing import Any, Dict, List, Optional
 
 from core import config
 from core.cadquery_generator import CadQueryGenerator
+from core.geometry_check import check_step
 from services.template_catalog_service import (
     load_catalog,
     save_catalog,
@@ -179,6 +180,11 @@ def _build_one_template(template: Dict[str, Any]) -> Dict[str, Any]:
         if produced.resolve() != step_path.resolve():
             step_path.parent.mkdir(parents=True, exist_ok=True)
             produced.replace(step_path)
+
+        try:
+            check_step(step_path)
+        except Exception as e:
+            return _status_entry('failed', 'geometry', str(e))
 
         rendered_thumb = Path(step_renderer.render(str(step_path), str(thumb_path))).resolve()
         if not rendered_thumb.exists():

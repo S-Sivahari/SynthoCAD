@@ -25,16 +25,38 @@ from utils.security import safe_name
 from core import config
 from core.schema_loader import build_generation_prompt
 from core.geometry_check import GeometryError, check_step, geometry_warnings
+from core.request_check import find_problems
 
 
-class NullRAGProvider:
-    """No-op retrieval provider used when the optional RAG package is absent."""
+_COMBINE_RE = re.compile(r"^result = result\.(union|cut|intersect)\(wp\)$")
+_VOLUME_HELPER = """
+def _volume(model):
+    return sum(solid.Volume() for solid in model.solids().vals())
+"""
 
-    def is_ready(self) -> bool:
-        return False
 
-    def query(self, prompt: str, n_results: int = 3) -> list:
-        return []
+def _with_effect_checks(code: str) -> str:
+    """Copy of a generated script that also reports features that change nothing.
+
+    A hole placed in empty space is valid geometry, so nothing else notices it.
+    """
+    lines, label = [], "a feature"
+    for line in code.splitlines():
+        if line.startswith("# --- part_"):
+            label = line.strip("# -")
+        match = _COMBINE_RE.match(line)
+        if not match:
+            lines.append(line)
+            continue
+        effect = {"cut": "removes no material", "union": "adds no material",
+                  "intersect": "changes nothing"}[match.group(1)]
+        lines += [
+            "_before = _volume(result)",
+            line,
+            "if abs(_volume(result) - _before) <= 1e-6 * max(_before, 1.0):",
+            f"    print({f'NO EFFECT: {label} {effect}; it is probably in the wrong place.'!r})",
+        ]
+    return "\n".join(lines).replace("import math\n", "import math\n" + _VOLUME_HELPER, 1)
 
 
 # Words that ask for more than a plain box, cylinder or tube. The built-in
@@ -193,7 +215,7 @@ def _basic_shape_from_prompt(prompt: str) -> Optional[Dict[str, Any]]:
 
 class SynthoCadPipeline:
 
-    def __init__(self, rag_provider: Optional[Any] = None):
+    def __init__(self):
         self.prompt_validator = PromptValidator()
         self.generator = CadQueryGenerator
         self.param_extractor = ParameterExtractor()
@@ -201,7 +223,6 @@ class SynthoCadPipeline:
         self.freecad = FreeCADInstanceGenerator()
         self.logger = pipeline_logger
         self.template_index = TemplateIndex(config.TEMPLATES_DIR)
-        self.rag_provider = rag_provider or NullRAGProvider()
 
         self.error_recovery = ErrorRecoveryService(logger=pipeline_logger)
         self.retry_config = RetryConfig(
@@ -248,46 +269,16 @@ class SynthoCadPipeline:
 
         system_prompt = build_generation_prompt()
 
-        # ── Gather examples: keyword templates + RAG results ──────────
-        templates = self.template_index.find_relevant_templates(prompt, max_results=3)
-
-        rag_results: list = []
-        if self.rag_provider.is_ready():
-            try:
-                rag_results = self.rag_provider.query(prompt, n_results=3)
-                self.logger.info(f"RAG returned {len(rag_results)} results")
-            except Exception as exc:
-                self.logger.warning(f"RAG query failed (non-fatal): {exc}")
-
-        # Merge & deduplicate (prefer RAG results when names overlap)
-        seen_names: set = set()
-        merged_examples: list = []
-
-        for rr in rag_results:
-            name = rr.json_data.get("final_name", "")
-            if name and name in seen_names:
-                continue
-            seen_names.add(name)
-            merged_examples.append(rr.json_data)
-
-        for t in templates:
-            name = t.get("final_name", "")
-            if name and name in seen_names:
-                continue
-            seen_names.add(name)
-            merged_examples.append(t)
-
-        # Only show examples that follow the millimetre convention, and cap
-        # them at 5 to avoid token bloat
-        merged_examples = [
-            ex for ex in merged_examples
+        # Similar library parts serve as examples, if they follow the millimetre convention.
+        examples = [
+            ex for ex in self.template_index.find_relevant_templates(prompt, max_results=3)
             if not self._scaled_parts(ex) and validate_json_detailed(ex)["valid"]
-        ][:5]
+        ]
 
         examples_text = ""
-        if merged_examples:
+        if examples:
             examples_text = "\n\nREFERENCE EXAMPLES (use these as guides for correct structure and scaling):\n"
-            for i, ex in enumerate(merged_examples, 1):
+            for i, ex in enumerate(examples, 1):
                 clean = {k: v for k, v in ex.items() if not k.startswith("_")}
                 examples_text += f"\nExample {i}:\n{json.dumps(clean, indent=2)}\n"
 
@@ -307,7 +298,8 @@ class SynthoCadPipeline:
             response_text = call_gemini(
                 full_prompt,
                 max_tokens=config.GEMINI_MAX_OUTPUT_TOKENS,
-                temperature=0.15,
+                # Vary retries, so a failed answer is not simply repeated.
+                temperature=0.5 if feedback else 0.15,
                 json_mode=True,
             )
         except GeminiQuotaError as e:
@@ -462,8 +454,10 @@ class SynthoCadPipeline:
             step_file = config.STEP_OUTPUT_DIR / f"{output_name}.step"
 
             with tempfile.TemporaryDirectory(dir=config.STEP_OUTPUT_DIR) as work_dir:
+                script = Path(work_dir) / "build_model.py"
+                script.write_text(_with_effect_checks(py_path.read_text()))
                 result = subprocess.run(
-                    [sys.executable, str(py_path)],
+                    [sys.executable, str(script)],
                     capture_output=True,
                     text=True,
                     timeout=config.EXECUTION_TIMEOUT,
@@ -492,7 +486,11 @@ class SynthoCadPipeline:
                     if line.startswith("WARNING: ")
                 ]
                 report["geometry"] = geometry
-                report["warnings"] = skipped + geometry_warnings(geometry)
+                report["ineffective"] = [
+                    line[len("NO EFFECT: "):] for line in result.stdout.splitlines()
+                    if line.startswith("NO EFFECT: ")
+                ]
+                report["warnings"] = skipped
 
             self.logger.info(f"STEP file generated: {step_file} {geometry}")
             return str(step_file)
@@ -592,8 +590,9 @@ class SynthoCadPipeline:
 
         return step_file
 
-    def process_from_json(self, json_data: Dict, output_name: Optional[str] = None, open_freecad: bool = True) -> Dict[str, Any]:
-
+    def process_from_json(self, json_data: Dict, output_name: Optional[str] = None, open_freecad: bool = True,
+                          prompt: Optional[str] = None) -> Dict[str, Any]:
+        """Build a model from SCL JSON. With *prompt*, also compare it with that request."""
         try:
             # Remove any _comment keys the LLM may have injected (copied from schema examples)
             json_data = self._strip_llm_comments(json_data)
@@ -620,6 +619,11 @@ class SynthoCadPipeline:
             report: Dict[str, Any] = {}
             step_file = self.execute_cadquery_code(py_file, output_name, report=report)
 
+            if prompt is None:
+                problems = report["ineffective"] + geometry_warnings(report["geometry"])
+            else:
+                problems = find_problems(prompt, step_file, report["geometry"], report["ineffective"])
+
             params_result = self.extract_parameters(py_file)
 
             if open_freecad:
@@ -634,8 +638,9 @@ class SynthoCadPipeline:
                 "step_file": step_file,
                 "parameters": params_result,
                 "freecad_opened": freecad_opened,
-                "geometry": report.get("geometry"),
-                "warnings": report.get("warnings", []),
+                "geometry": report["geometry"],
+                "warnings": report["warnings"] + problems,
+                "problems": problems,
             }
 
         except SynthoCadError as e:
@@ -646,7 +651,10 @@ class SynthoCadPipeline:
             return {"status": "error", "error": {"code": "UNKNOWN_ERROR", "message": str(e)}}
 
     def process_from_prompt(self, prompt: str, open_freecad: bool = True) -> Dict[str, Any]:
-        """Generate a model, retrying with feedback until the geometry is usable."""
+        """Generate a model, retrying with feedback until it is valid and matches the request.
+
+        If no attempt matches completely, the closest one is returned with warnings.
+        """
         try:
             self.validate_prompt(prompt)
         except SynthoCadError as e:
@@ -654,6 +662,9 @@ class SynthoCadPipeline:
 
         feedback = None
         last_error: Dict[str, Any] = {}
+        best: Optional[Dict[str, Any]] = None  # closest attempt so far
+        best_json: Dict[str, Any] = {}
+        built_last = False  # whether the files on disk are the best attempt's
         for attempt in range(1, config.GENERATION_MAX_ATTEMPTS + 1):
             self.logger.info(f"Generation attempt {attempt}/{config.GENERATION_MAX_ATTEMPTS}")
             try:
@@ -666,17 +677,44 @@ class SynthoCadPipeline:
                 feedback = e.message[-2000:]
                 continue
 
-            result = self.process_from_json(json_data, open_freecad=open_freecad)
+            result = self.process_from_json(json_data, open_freecad=False, prompt=prompt)
             if result.get("status") == "success":
                 result["generation_mode"] = "gemini"
                 result["attempts"] = attempt
-                return result
+                improved = best is None or len(result["problems"]) < len(best["problems"])
+                if improved:
+                    best, best_json = result, json_data
+                built_last = improved
+                if not result["problems"]:
+                    break
+                self.logger.warning(f"Model does not match the request: {result['problems']}")
+                feedback = (
+                    "The JSON was valid, but the model does not match the request:\n- "
+                    + "\n- ".join(result["problems"])
+                    + "\nThe finished model spans " + ", ".join(
+                        f"{axis} {low:g} to {high:g}"
+                        for axis, (low, high) in zip("XYZ", result["geometry"]["range_mm"])
+                    ) + ". Check the outline, position and direction of every part."
+                    + f"\nPrevious JSON: {json.dumps(json_data)}"
+                )
+                continue
 
+            built_last = False
             last_error = result["error"]
             feedback = (
                 f"Error: {str(last_error.get('message', ''))[-2000:]}\n"
                 f"Previous JSON: {json.dumps(json_data)}"
             )
+
+        if best is not None:
+            if not built_last:
+                # A later, worse attempt may have overwritten files of the same name.
+                attempts = best["attempts"]
+                best = self.process_from_json(best_json, open_freecad=False, prompt=prompt)
+                best.update(generation_mode="gemini", attempts=attempts)
+            if open_freecad:
+                best["freecad_opened"] = self.open_in_freecad(best["step_file"])
+            return best
 
         fallback = _basic_shape_from_prompt(prompt)
         if fallback is not None:
@@ -707,7 +745,7 @@ if __name__ == "__main__":
     with open(json_file_path, "r") as f:
         json_data = json.load(f)
 
-    pipeline = SynthoCadPipeline(rag_provider=config.get_rag_provider())
+    pipeline = SynthoCadPipeline()
     result = pipeline.process_from_json(json_data, open_freecad=False)
 
     if result["status"] == "success":

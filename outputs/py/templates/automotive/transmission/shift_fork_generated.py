@@ -14,7 +14,7 @@ result = wp
 wp = cq.Workplane('XY').transformed(
     offset=(0.0, 0.0, 30.0),
     rotate=(90.0, 0.0, 0.0)
-)
+).transformed(offset=(0, 0, -4.0))
 wp = wp.moveTo(-45.0, -4.0)
 wp = wp.lineTo(45.0, -4.0)
 wp = wp.lineTo(45.0, 4.0)
@@ -22,7 +22,6 @@ wp = wp.lineTo(-45.0, 4.0)
 wp = wp.lineTo(-45.0, -4.0)
 wp = wp.close()
 wp = wp.extrude(8.0)
-wp = wp.translate((0, 0, -4.0))
 result = result.union(wp)
 
 # --- part_3: Left_Arm ---

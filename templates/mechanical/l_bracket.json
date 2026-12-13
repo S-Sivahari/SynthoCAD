@@ -1,89 +1,124 @@
 {
   "final_name": "L_Bracket",
   "units": "mm",
-  "coordinate_system": {
-    "Origin": [0, 0, 0],
-    "X Axis": [1, 0, 0],
-    "Y Axis": [0, 1, 0]
-  },
   "parts": {
-    "Body1": {
-      "profiles": {
-        "Profile1": {
-          "sketch_plane": {
-            "origin": [0, 0, 0],
-            "x_dir": [1, 0, 0],
-            "y_dir": [0, 1, 0]
-          },
-          "profile_id": "l_shape",
-          "loops": [
-            {
-              "loop_id": "base",
-              "curves": [
-                {
-                  "curve_id": "line_1",
-                  "type": "line",
-                  "start_point": [0, 0],
-                  "end_point": [80, 0]
-                },
-                {
-                  "curve_id": "line_2",
-                  "type": "line",
-                  "start_point": [80, 0],
-                  "end_point": [80, 20]
-                },
-                {
-                  "curve_id": "line_3",
-                  "type": "line",
-                  "start_point": [80, 20],
-                  "end_point": [20, 20]
-                },
-                {
-                  "curve_id": "line_4",
-                  "type": "line",
-                  "start_point": [20, 20],
-                  "end_point": [20, 60]
-                },
-                {
-                  "curve_id": "line_5",
-                  "type": "line",
-                  "start_point": [20, 60],
-                  "end_point": [0, 60]
-                },
-                {
-                  "curve_id": "line_6",
-                  "type": "line",
-                  "start_point": [0, 60],
-                  "end_point": [0, 0]
-                }
+    "part_1": {
+      "coordinate_system": {
+        "Euler Angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Translation Vector": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "description": {
+        "name": "extrude_1",
+        "shape": "Extrude",
+        "length": 0,
+        "width": 0,
+        "height": 0
+      },
+      "sketch": {
+        "face_1": {
+          "loop_1": {
+            "line_1": {
+              "Start Point": [
+                0,
+                0
+              ],
+              "End Point": [
+                80,
+                0
+              ]
+            },
+            "line_2": {
+              "Start Point": [
+                80,
+                0
+              ],
+              "End Point": [
+                80,
+                20
+              ]
+            },
+            "line_3": {
+              "Start Point": [
+                80,
+                20
+              ],
+              "End Point": [
+                23,
+                20
+              ]
+            },
+            "arc_4": {
+              "Start Point": [
+                23,
+                20
+              ],
+              "Mid Point": [
+                20.8787,
+                20.8787
+              ],
+              "End Point": [
+                20,
+                23
+              ]
+            },
+            "line_5": {
+              "Start Point": [
+                20,
+                23
+              ],
+              "End Point": [
+                20,
+                60
+              ]
+            },
+            "line_6": {
+              "Start Point": [
+                20,
+                60
+              ],
+              "End Point": [
+                0,
+                60
+              ]
+            },
+            "line_7": {
+              "Start Point": [
+                0,
+                60
+              ],
+              "End Point": [
+                0,
+                0
               ]
             }
-          ]
+          }
         }
       },
-      "operations": [
-        {
-          "operation_id": "extrude_1",
-          "type": "extrude",
-          "profile_id": "Profile1",
-          "distance": 10,
-          "direction": [0, 0, 1],
-          "operation_type": "NewBodyFeatureOperation"
-        }
-      ],
-      "features": [
-        {
-          "feature_id": "fillet_1",
-          "type": "fillet",
-          "radius": 3.0,
-          "edge_selector": "inner_corner",
-          "_comment": "Fillet on inner corner of L-bracket"
-        }
-      ]
+      "extrusion": {
+        "extrude_depth_towards_normal": 10,
+        "extrude_depth_opposite_normal": 0,
+        "sketch_scale": 1,
+        "operation": "NewBodyFeatureOperation"
+      }
     }
   },
-  "_description": "L-shaped mounting bracket 80×60×10mm with 20mm thickness and 3mm fillet",
+  "_description": "L-shaped mounting bracket 80\u00d760\u00d710mm with 20mm thickness and 3mm fillet",
   "_template_category": "mechanical",
-  "_editable_parameters": ["base_length", "vertical_length", "thickness", "depth", "fillet_radius"],
-  "_engineering_note": "Suitable for 90-degree mounting applications"
+  "_editable_parameters": [
+    "base_length",
+    "vertical_length",
+    "thickness",
+    "depth",
+    "fillet_radius"
+  ],
+  "_engineering_note": "Suitable for 90-degree mounting applications",
+  "final_shape": "L_Bracket"
 }

@@ -246,6 +246,10 @@ def refresh_catalog(sync_zip: bool = True, force_sync: bool = False) -> Dict[str
             if prev.get('build_status') == 'failed' and item['build_status'] != 'ready':
                 item['build_status'] = 'failed'
             item['last_built_at'] = prev.get('last_built_at')
+            outdated = prev.get('checksum') != item['checksum'] or prev.get('build_status') == 'pending'
+            if outdated and item['build_status'] == 'ready':
+                # The JSON was edited after the STEP file was built; only a rebuild clears this.
+                item['build_status'] = 'pending'
             if prev.get('error') and item.get('build_status') == 'failed':
                 item['error'] = prev.get('error')
 
@@ -256,7 +260,11 @@ def refresh_catalog(sync_zip: bool = True, force_sync: bool = False) -> Dict[str
         'summary': _summarize(templates),
         'templates': templates,
     }
-    save_catalog(catalog)
+    # The catalog is tracked in git: only rewrite it when a template changed.
+    if any(catalog[key] != existing.get(key) for key in ('source', 'summary', 'templates')):
+        save_catalog(catalog)
+    else:
+        catalog['last_sync_at'] = existing.get('last_sync_at')
     return catalog
 
 

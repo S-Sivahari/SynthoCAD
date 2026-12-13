@@ -36,9 +36,9 @@ SynthoCAD turns **plain English into 3D CAD models** and lets you **edit existin
 | **3D viewer** | Rotate, zoom, wireframe, preset views | No |
 | **7-view preview** | Isometric, top, bottom, front, back, left, right images | No |
 | **Parameters panel** | Change hole or boss radius and position; move or resize flat faces | No |
-| **Text editing** | "Make the hole 8 mm diameter", "make the plate 5 mm thicker" | Only for complex requests (simple ones are handled by built-in rules) |
+| **Text editing** | "Make the hole 8 mm diameter", "make the plate 5 mm thicker", "fillet the top edges by 2 mm" | Only for complex requests (simple ones are handled by built-in rules) |
 | **Face groups and named points** | Name faces or points and refer to them in edit prompts | Used with text editing |
-| **Prebuilt models** | A library of 355 part definitions, 321 marked ready | No |
+| **Prebuilt models** | A library of 355 parts, all built and ready | No |
 | **File tabs** | View the JSON, Python code and STEP file | No |
 
 ---
@@ -82,7 +82,7 @@ One Flask server serves both the web page and the API. There is no database: res
       │
  1. Check the prompt      Is it about a shape? Does it include numbers?
       │
- 2. Build the AI request  Rules + file format + similar example parts
+ 2. Build the AI request  Rules + file format
       │
  3. Gemini                Returns SCL JSON
       │
@@ -94,9 +94,14 @@ One Flask server serves both the web page and the API. There is no database: res
       │
  7. Check the geometry    Is there a valid solid with volume?
       │
-      ├── No  → send the error back to Gemini and retry (up to 3 attempts)
+ 8. Compare with request  Are the stated sizes there? Right number of holes, all the way
+      │                   through, right distance from the edge? One connected piece?
+      │
+      ├── No  → tell Gemini what is wrong and retry (up to 3 attempts)
       └── Yes → STEP file → 3D viewer and parameters panel
 ```
+
+If no attempt matches completely, the closest one is shown **with a warning** saying what differs.
 
 If Gemini is unavailable, plain boxes, cylinders and tubes are built locally. Anything more complex shows an error instead of guessing.
 
@@ -153,7 +158,7 @@ Example for a flange: *create cylinder → cut centre bore → repeat a bolt hol
 |---|---|---|
 | AI produces | A description of sketches and features | A step-by-step list of operations |
 | Good for | Profiles, extrusions, revolved parts | Parts built from simple solids, repeated holes |
-| "Up" direction | Z | Y |
+| "Up" direction | Z | Z |
 | Shows | JSON and Python code | Operation timeline |
 
 ### 5.4 Editing by text
@@ -175,7 +180,7 @@ Example for a flange: *create cylinder → cut centre bore → repeat a bolt hol
                  loaded so the next edit continues from it
 ```
 
-Actions: resize a hole or boss, move it, delete a feature, push or pull a flat face, add a hole, boss, cylinder or cone.
+Actions: resize a hole or boss, move it, delete a feature, push or pull a flat face, add a hole, boss, cylinder or cone, fillet or chamfer edges.
 
 The AI only **chooses the action**. The original file is modified directly, not redrawn.
 
@@ -188,6 +193,7 @@ The AI only **chooses the action**. The original file is modified directly, not 
 | Move | `move the hole to (15, 20)`, `move the hole to the centre`, `move the hole by 10 mm along x` |
 | Thickness / size | `make the plate 5 mm thicker`, `make it 4 mm thinner`, `make the plate 20mm thick`, `make it 10 mm longer`, `make the plate 5 mm wider` |
 | Add | `add a 6 mm hole at (10, 10)`, `add a 4 mm hole 3 mm deep at (10, 30)`, `add an 8 mm pin 12 mm tall at (45, 20)` |
+| Edges | `fillet the top edges by 2 mm`, `chamfer all edges by 1 mm`, `round the vertical edges by 3 mm` |
 | By face ID | `make hole f211 9 mm diameter`, `extrude f2 by 5 mm`, `push f5 in by 3 mm` |
 
 When a part has several holes, say which one: by face ID (`f3`), or with `largest`, `smallest`, or `all`. Requests that combine two changes ("make it thinner and remove the hole") or need reasoning ("move the hole 10 mm closer to the left edge") go to the AI.
@@ -231,6 +237,7 @@ SynthoCAD/
 │       ├── api.js             Calls to the server
 │       └── step-viewer.js     3D viewer
 ├── backend/
+│   ├── cli.py                 Command-line use
 │   ├── api/                   Flask server
 │   │   ├── app.py             Start point
 │   │   └── routes/            One file per API group
@@ -240,6 +247,7 @@ SynthoCAD/
 │   │   ├── schema_loader.py   Instructions sent to the AI
 │   │   ├── scl_schema.json    Definition of the SCL format
 │   │   ├── geometry_check.py  Rejects empty or invalid models
+│   │   ├── request_check.py   Compares the model with the request
 │   │   ├── brep_generator.py  B-Rep planning
 │   │   └── brep_engine.py     B-Rep execution
 │   ├── step_editor/           Analysis, editing, preview
@@ -295,6 +303,7 @@ All start with `/api/v1`.
 ## 9. Reliability and safety
 
 - **Geometry check:** empty or invalid models are reported as errors, not success.
+- **Request check:** stated sizes and hole counts, depths and edge distances are measured on the finished model. Features that miss the part are reported.
 - **Retry with feedback:** the AI is told what went wrong and tries again.
 - **Isolated execution:** model building and hole or boss edits run in separate processes, so a crash there does not stop the server.
 - **Local only:** the server accepts connections from your own computer by default. It has no login.
@@ -311,8 +320,8 @@ All start with `/api/v1`.
    GEMINI_API_KEY=your_key_here
    GEMINI_MODEL=gemini-2.5-flash
    ```
-3. On macOS, run `./start_demo.command`. It installs the requirements and starts the server.
-4. Open `http://localhost:5000`. The 3D viewer needs an internet connection.
+3. On macOS, run `./start_demo.command`. It installs the requirements, starts the server and opens the browser.
+4. If the browser does not open, use the address shown in the terminal (normally `http://localhost:5050`). The 3D viewer needs an internet connection.
 
 Never share or commit the `.env` file.
 
@@ -338,17 +347,18 @@ uv pip install --python .venv-demo/bin/python -r backend/requirements-dev.txt
 
 Be upfront about these if asked.
 
-- **AI results are not guaranteed.** In the latest small live test, 4 of 6 tasks were exactly right. An L bracket had a wrong dimension, and a stepped shaft failed.
-- The geometry check confirms a model is valid, **not that its size matches your request**.
+- **AI results are not guaranteed.** In live tests, common parts (plates, flanges, stepped shafts, brackets, nuts, pulleys) came out exactly right after the AI instructions were tuned on them. A rectangular tube with holes in its top wall still failed, with a warning. Expect more mistakes on unfamiliar shapes.
+- Gemini is sometimes overloaded. The app retries for a while, then asks you to try again.
+- The request check compares sizes, hole counts, through holes and edge distances. It **cannot confirm that every feature is in the right place**, so look at the model before using it.
 - The free Gemini tier allows a limited number of requests per day.
-- Text editing changes one kind of feature at a time well; it cannot add fillets, chamfers, slots or text, and holes are always drilled straight down (along -Z) from the top.
+- Text editing changes one kind of feature at a time well; it cannot add slots or text, and holes are always drilled straight down (along -Z) from the top.
 - The Qwen (local AI) option needs Ollama and applies only to editing. Simple edit prompts work with either option, because the built-in rules handle them first.
-- Some templates are broken: 34 fail validation.
+- The templates are simplified display parts, not manufacturing drawings. All 355 build, but 47 consist of several separate bodies, and some of those are meant to be one piece.
 - Parameter editing does not cover cones, spheres or fillets.
 - Large or multi-part STEP assemblies have not been properly tested.
 - Face groups, named points, history and drag and drop have not been tested.
 
-**Possible next steps:** compare results with requested dimensions, support a local AI for generation, repair templates, and add STL export and undo.
+**Possible next steps:** support a local AI for generation, join up the multi-body templates, and add STL export and undo.
 
 ---
 
@@ -361,7 +371,7 @@ No. It writes a structured description or picks an edit action. CadQuery builds 
 JSON can be checked against a fixed format before anything runs, which is safer and easier to correct.
 
 **How do you know the result is valid?**
-The exported file is read back and checked for a valid solid with volume. Dimensions still need a human check.
+The exported file is read back and checked for a valid solid with volume. The stated sizes and holes are then measured and compared with the request. A person should still look at the result.
 
 **Does it work without internet?**
 Not fully. The AI features and the 3D viewer libraries need it.

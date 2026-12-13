@@ -100,6 +100,47 @@ cq.exporters.export(result, p['step_out'])
 """
 
 
+_EDGE_WORKER = """
+import sys, json, cadquery as cq
+from OCP.TopAbs import TopAbs_EDGE, TopAbs_FACE
+from OCP.TopExp import TopExp
+from OCP.TopTools import TopTools_IndexedDataMapOfShapeListOfShape
+p = json.loads(sys.argv[1])
+model = cq.importers.importStep(p['step_in'])
+scope, size = p['scope'], p['size']
+if scope == 'face':
+    target = cq.Vector(*p['face_center'])
+    face = min(model.faces().vals(), key=lambda f: (f.Center() - target).Length)
+    picked = cq.Workplane(obj=face).edges()
+elif scope in ('top', 'bottom'):
+    picked = model.faces('>Z' if scope == 'top' else '<Z').edges()
+elif scope == 'vertical':
+    picked = model.edges('|Z')
+else:
+    picked = model.edges()
+
+# The seam of a hole or cylinder borders a single face; it is not a real corner.
+owners = TopTools_IndexedDataMapOfShapeListOfShape()
+TopExp.MapShapesAndAncestors_s(model.val().wrapped, TopAbs_EDGE, TopAbs_FACE, owners)
+def is_corner(edge):
+    if not owners.Contains(edge.wrapped):
+        return False
+    faces = list(owners.FindFromKey(edge.wrapped))
+    return len(faces) == 2 and not faces[0].IsSame(faces[1])
+edges = [e for e in picked.vals() if is_corner(e)]
+if not edges:
+    raise ValueError('There are no matching edges.')
+solid = model.solids().vals()
+if len(solid) != 1:
+    raise ValueError('Edges can only be rounded or bevelled on a single solid.')
+result = solid[0].fillet(size, edges) if p['kind'] == 'fillet' else solid[0].chamfer(size, None, edges)
+if not result.isValid():
+    raise ValueError('The size is too large for the selected edges.')
+cq.exporters.export(cq.Workplane(obj=result), p['step_out'])
+print(len(edges))
+"""
+
+
 def _run_isolated_worker(worker_script: str, params: dict, label: str, timeout: int = 120) -> "cq.Workplane":
     """
     Generic helper: exports current_model (keyed as 'step_in') to a temp file,
@@ -264,6 +305,53 @@ def _isolated_create(
             except OSError: pass
 
 
+def _isolated_edge_treatment(current_model: "cq.Workplane", kind: str, size: float, scope: str,
+                             face_center: tuple = None, timeout: int = 120) -> "cq.Workplane":
+    """Fillet or chamfer edges in an isolated subprocess."""
+    with tempfile.TemporaryDirectory() as folder:
+        params = {
+            'step_in': os.path.join(folder, 'in.step'), 'step_out': os.path.join(folder, 'out.step'),
+            'kind': kind, 'size': size, 'scope': scope, 'face_center': face_center,
+        }
+        cq.exporters.export(current_model, params['step_in'])
+        try:
+            return _run_isolated_worker(_EDGE_WORKER, params, kind.capitalize(), timeout)
+        except ValueError as e:
+            logger.warning(f"[Execute] {kind} failed: {e}")
+            raise ValueError(
+                f"A {_fmt(size)} mm {kind} does not fit on those edges. Try a smaller size, "
+                "or fewer edges (for example only the top edges)."
+            ) from None
+
+
+def _find_current_face(current_model: "cq.Workplane", original: "cq.Face") -> "cq.Face":
+    """The face of the edited model that corresponds to *original*.
+
+    Earlier actions in the same request may have reshaped a face: filling a hole
+    completes the surface around it, and thickening a part makes its sides and
+    holes longer. Using the old outline would leave plugs and steps behind.
+    """
+    kind = original.geomType()
+    if kind not in ("PLANE", "CYLINDER"):
+        return original
+
+    def same_surface(face):
+        if face.geomType() != kind:
+            return False
+        if kind == "PLANE":
+            normal = original.normalAt()
+            return (face.normalAt().dot(normal) > 1 - 1e-6
+                    and abs((face.Center() - original.Center()).dot(normal)) < 1e-3)
+        a, b = BRepAdaptor_Surface(face.wrapped).Cylinder(), BRepAdaptor_Surface(original.wrapped).Cylinder()
+        return abs(a.Radius() - b.Radius()) < 1e-3 and any(
+            b.Axis().IsCoaxial(axis, 1e-6, 1e-3) for axis in (a.Axis(), a.Axis().Reversed()))
+
+    matches = [f for f in current_model.faces().vals() if same_surface(f) and f.distance(original) < 1e-3]
+    if not matches:
+        return original
+    return min(matches, key=lambda f: ((f.Center() - original.Center()).Length, -f.Area()))
+
+
 def _get_action_from_llm(prompt: str, features: dict, provider: str = 'gemini') -> list:
     sys.path.append(str(Path(__file__).parent.parent))
 
@@ -334,6 +422,9 @@ Supported actions:
    {{"action": "create_cylinder", "location": [x, y, z], "axis": [0, 0, 1], "radius": 5.0, "height": 20.0, "is_hole": false}}
 6. Create a brand-new Cone:
    {{"action": "create_cone", "location": [x, y, z], "axis": [0, 0, 1], "base_radius": 10.0, "top_radius": 0.0, "height": 15.0, "is_hole": false}}
+7. Round (fillet) or bevel (chamfer) edges. "edges" is "all", "top", "bottom", "vertical", or "face" together with a "face_id":
+   {{"action": "fillet_edges", "edges": "top", "size": 2.0}}
+   {{"action": "chamfer_edges", "edges": "face", "face_id": "f5", "size": 1.0}}
 
 Output ONLY the raw JSON array.
 """
@@ -533,7 +624,7 @@ def execute_edit_from_prompt(step_path: str, prompt: str, pre_analyzed_features:
         if not commands:
             raise ValueError(
                 "This request could not be turned into a supported edit (resize, move or remove "
-                "a hole or boss, push or pull a flat face, add a cylinder, cone or hole). "
+                "a hole or boss, push or pull a flat face, round or bevel edges, add a cylinder, cone or hole). "
                 + _SIMPLE_EXAMPLES
             )
         commands = _validate_and_guard_actions(commands, prompt, features)
@@ -673,7 +764,7 @@ def execute_action(step_path: str, commands: List[dict], original_features: dict
             distance = float(command.get("distance", 0))
             if distance == 0:
                 continue
-            target_face = faces[idx]
+            target_face = _find_current_face(current_model, faces[idx])
             if target_face.geomType() != "PLANE":
                 raise ValueError(f"Face {face_id} is not flat, so it cannot be pushed or pulled.")
             try:
@@ -695,7 +786,11 @@ def execute_action(step_path: str, commands: List[dict], original_features: dict
 
         elif action in ("resize_hole", "reposition"):
             idx = _face_index(face_id, len(faces))
-            span = _cylinder_span(faces, idx)
+            current_faces = current_model.faces().vals()
+            current = _find_current_face(current_model, faces[idx])
+            current_idx = next((i for i, f in enumerate(current_faces) if f.isSame(current)), None)
+            span = (_cylinder_span(current_faces, current_idx) if current_idx is not None
+                    else _cylinder_span(faces, idx))
             new_radius = float(command.get("new_radius", span["radius"]))
             if new_radius <= 0:
                 raise ValueError("The new radius must be greater than 0.")
@@ -748,6 +843,23 @@ def execute_action(step_path: str, commands: List[dict], original_features: dict
             what = ("hole" if is_hole else "boss") if feat == "cylinder" else ("conical hole" if is_hole else "cone")
             summary.append(f"Added Ø{_fmt(radius * 2)} mm {what} at {_fmt_point(loc[:2])}"
                            + ("" if is_hole else f", {_fmt(float(command.get('display_height', height)))} mm tall"))
+
+        elif action in ("fillet_edges", "chamfer_edges"):
+            kind = action.split("_")[0]
+            size = float(command.get("size", 0))
+            scope = str(command.get("edges", "all")).lower()
+            if size <= 0:
+                raise ValueError(f"The {kind} size must be greater than 0.")
+            if scope not in ("all", "top", "bottom", "vertical", "face"):
+                raise ValueError(f"Unknown edge selection: {scope!r}.")
+            center = None
+            if scope == "face":
+                idx = _face_index(face_id, len(faces))
+                center = _find_current_face(current_model, faces[idx]).Center().toTuple()
+            current_model = _isolated_edge_treatment(current_model, kind, size, scope, center)
+            where = f"edges of {face_id}" if scope == "face" else f"{scope} edges"
+            summary.append(f"Applied a {_fmt(size)} mm {kind} to the {where}" if scope != "all"
+                           else f"Applied a {_fmt(size)} mm {kind} to all edges")
 
         else:
             raise ValueError(f"Unsupported action: {action}")

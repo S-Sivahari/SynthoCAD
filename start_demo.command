@@ -29,12 +29,29 @@ if [[ ! -x "$VENV_PYTHON" ]]; then
 fi
 
 if command -v uv >/dev/null 2>&1; then
-  uv pip install --python "$VENV_PYTHON" -r backend/requirements-demo.txt
+  uv pip install --python "$VENV_PYTHON" -r backend/requirements.txt
 else
-  "$VENV_PYTHON" -m pip install -r backend/requirements-demo.txt
+  "$VENV_PYTHON" -m pip install -r backend/requirements.txt
 fi
 
-export DISABLE_RAG=true
-export PORT="${PORT:-5000}"
-print "SynthoCAD is starting. Open http://localhost:${PORT} in your browser."
+# Port 5000 belongs to AirPlay on macOS, so start at 5050 and take the first free port.
+export PORT="${PORT:-5050}"
+while lsof -nP -iTCP:"$PORT" -sTCP:LISTEN >/dev/null 2>&1; do
+  PORT=$((PORT + 1))
+done
+
+URL="http://localhost:${PORT}"
+print "SynthoCAD is starting. Your browser will open ${URL} when it is ready."
+
+# Open the browser once the server answers (the first start can take a minute).
+(
+  for _ in {1..120}; do
+    if curl -fs -o /dev/null "${URL}/api/v1/health"; then
+      [[ -n "$NO_BROWSER" ]] || open "$URL"
+      exit 0
+    fi
+    sleep 1
+  done
+) &
+
 exec "$VENV_PYTHON" backend/api/app.py

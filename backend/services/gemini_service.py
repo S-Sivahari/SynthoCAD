@@ -145,8 +145,6 @@ def _call_gemini_internal(prompt: str, model: Optional[str] = None, max_tokens: 
     
     # Build request
     url = f"{BASE_URL}/models/{model}:generateContent"
-    print(f"[DEBUG] Request URL: {url}")
-    
     gen_config = {"temperature": float(temperature)}
     if max_tokens is not None:
         gen_config["maxOutputTokens"] = int(max_tokens)
@@ -185,9 +183,11 @@ def _call_gemini_internal(prompt: str, model: Optional[str] = None, max_tokens: 
         
         if resp.status_code >= 500:
             # Server error - retryable
-            if ERROR_RECOVERY_ENABLED:
-                raise RetryableError(f"Gemini server error: {resp.status_code}")
-            raise RuntimeError(f"Gemini server error: {resp.status_code}")
+            message = (
+                "Gemini is overloaded right now (503). Please try again in a minute."
+                if resp.status_code == 503 else f"Gemini server error: {resp.status_code}"
+            )
+            raise (RetryableError if ERROR_RECOVERY_ENABLED else RuntimeError)(message)
         
         try:
             resp.raise_for_status()

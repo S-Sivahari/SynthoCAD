@@ -135,7 +135,7 @@ def create_app():
 
 if __name__ == '__main__':
     app = create_app()
-    port = int(os.environ.get('PORT', 5000))
+    port = int(os.environ.get('PORT', 5050))  # 5000 is taken by AirPlay on macOS
     debug = os.environ.get('FLASK_DEBUG', '0') == '1'
     host = security.bind_host()
     api_logger.info(f"Starting SynthoCAD API server on {host}:{port}...")

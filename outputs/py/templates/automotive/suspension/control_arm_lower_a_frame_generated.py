@@ -6,11 +6,11 @@ wp = cq.Workplane('XY').transformed(
     offset=(0.0, 0.0, 0.0),
     rotate=(0.0, 0.0, 0.0)
 )
-wp = wp.moveTo(-190.0, -75.0)
-wp = wp.lineTo(190.0, -75.0)
-wp = wp.lineTo(190.0, 75.0)
-wp = wp.lineTo(-190.0, 75.0)
-wp = wp.lineTo(-190.0, -75.0)
+wp = wp.moveTo(0.0, 0.0)
+wp = wp.lineTo(380.0, 0.0)
+wp = wp.lineTo(380.0, 150.0)
+wp = wp.lineTo(0.0, 150.0)
+wp = wp.lineTo(0.0, 0.0)
 wp = wp.close()
 wp = wp.extrude(15.0)
 result = wp

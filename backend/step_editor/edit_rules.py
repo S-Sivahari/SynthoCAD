@@ -20,6 +20,8 @@ _INCREASE = r"\b(?:increase|enlarge|expand|grow|widen|bigger|larger)\b"
 _DECREASE = r"\b(?:decrease|reduce|shrink|narrow|smaller)\b"
 _DIAMETER = r"(?:\bdiameter\b|\bdia\b|ø)"
 _RADIUS = r"\bradius\b"
+_FILLET = r"\b(?:fillet(?:s|ed)?|round(?:ed)?\s+(?:off\s+)?(?:(?:the|all|every)\s+)*(?:\w+\s+)?(?:edges?|corners?))\b"
+_CHAMFER = r"\b(?:chamfer(?:s|ed)?|bevel(?:s|led|ed)?)\b"
 
 
 def strip_context(prompt: str) -> str:
@@ -404,11 +406,40 @@ def _rule_add(text, groups, features):
              "radius": radius, "height": h + 0.01, "display_height": h, "is_hole": False}]
 
 
+def _rule_edges(text, groups, features):
+    """"fillet the edges by 2 mm", "chamfer the top edges 1 mm", "round the corners by 5 mm"."""
+    if re.search(_MOVE + "|" + _REMOVE, text):
+        return None
+    sizes = re.findall(NUM + r"\s*mm\b", text) or re.findall(r"\b(?:by|of|radius|to)\s+" + NUM, text)
+    if len(sizes) != 1 or float(sizes[0]) <= 0:
+        return None
+    action = {"action": "chamfer_edges" if re.search(_CHAMFER, text) else "fillet_edges",
+              "size": float(sizes[0])}
+
+    if _face_ids(text) or _kind(text) is not None:
+        ids = _face_ids(text)
+        if len(ids) == 1:
+            return [{**action, "edges": "face", "face_id": ids[0]}]
+        targets = _targets(text, groups, _kind(text))
+        if not targets:
+            return None
+        return [{**action, "edges": "face", "face_id": g["id"]} for g in targets]
+
+    scopes = [scope for scope, words in (
+        ("top", r"\b(?:top|upper)\b"), ("bottom", r"\b(?:bottom|lower)\b"),
+        ("vertical", r"\b(?:vertical|corners?|side)\b")) if re.search(words, text)]
+    if len(scopes) > 1:
+        return None
+    if not scopes and re.search(r"\b(?:left|right|front|back|inner|inside|outer|outside)\b", text):
+        return None
+    return [{**action, "edges": scopes[0] if scopes else "all"}]
+
+
 _RULES = (_rule_remove, _rule_move, _rule_add, _rule_resize, _rule_extrude)
 
 _VERBS = (r"(?:make|move|remove|add|drill|change|set|increase|decrease|reduce|enlarge|shift|"
           r"delete|fill|cut|extrude|push|pull|resize|put|place|insert|create|shrink|widen|"
-          r"thicken|shorten|lengthen|relocate|reposition)")
+          r"thicken|shorten|lengthen|relocate|reposition|fillet|round|chamfer|bevel)")
 # "make it thinner and remove the hole": several edits at once go to the LLM.
 _COMPOUND = re.compile(r"(?:\b(?:and|then|also|plus)\b|[,;])\s*(?:then\s+|also\s+)?" + _VERBS + r"\b")
 
@@ -421,7 +452,9 @@ def interpret(prompt: str, features: dict) -> Optional[List[Dict]]:
         return None
     groups = feature_groups(features)
     results = []
-    for rule in _RULES:
+    # "Add a 2 mm fillet" must not be read as adding or resizing a hole.
+    rules = (_rule_edges,) if re.search(_FILLET + "|" + _CHAMFER, text) else _RULES
+    for rule in rules:
         try:
             actions = rule(text, groups, features)
         except (KeyError, IndexError, TypeError, ValueError):

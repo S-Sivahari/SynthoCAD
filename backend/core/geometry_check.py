@@ -30,14 +30,15 @@ def check_step(step_path: str) -> Dict[str, Any]:
         raise GeometryError("The result has no volume.")
 
     boxes = [solid.BoundingBox() for solid in solids]
-    bbox = [
-        max(getattr(b, f"{axis}max") for b in boxes) - min(getattr(b, f"{axis}min") for b in boxes)
+    ranges = [
+        (min(getattr(b, f"{axis}min") for b in boxes), max(getattr(b, f"{axis}max") for b in boxes))
         for axis in "xyz"
     ]
     return {
         "solids": len(solids),
         "volume_mm3": round(volume, 3),
-        "bbox_mm": [round(v, 3) for v in bbox],
+        "bbox_mm": [round(high - low, 3) for low, high in ranges],
+        "range_mm": [[round(low, 3) + 0.0, round(high, 3) + 0.0] for low, high in ranges],
     }
 
 

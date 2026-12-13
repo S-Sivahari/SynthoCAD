@@ -14,16 +14,159 @@
   "_engineering_note": "Intercooler end tank distributes compressed charge air across core tubes. Cast aluminium, pressure-rated to 2.5 bar. Port is typical 50mm turbo pipe OD.",
   "parts": {
     "part_1": {
-      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
-      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 80.0, "Y": 60.0}}, "loop_2": {"Rectangle": {"X": 74.0, "Y": 54.0}}}},
-      "extrusion": {"extrude_depth_towards_normal": 50.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
-      "description": {"name": "End Tank Box", "shape": "Hollow Rectangular Box", "length": 80.0, "width": 60.0, "height": 50.0}
+      "coordinate_system": {
+        "Euler Angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Translation Vector": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "sketch": {
+        "face_1": {
+          "loop_1": {
+            "line_1": {
+              "Start Point": [
+                0,
+                0
+              ],
+              "End Point": [
+                80.0,
+                0
+              ]
+            },
+            "line_2": {
+              "Start Point": [
+                80.0,
+                0
+              ],
+              "End Point": [
+                80.0,
+                60.0
+              ]
+            },
+            "line_3": {
+              "Start Point": [
+                80.0,
+                60.0
+              ],
+              "End Point": [
+                0,
+                60.0
+              ]
+            },
+            "line_4": {
+              "Start Point": [
+                0,
+                60.0
+              ],
+              "End Point": [
+                0,
+                0
+              ]
+            }
+          },
+          "loop_2": {
+            "line_1": {
+              "Start Point": [
+                0,
+                0
+              ],
+              "End Point": [
+                74.0,
+                0
+              ]
+            },
+            "line_2": {
+              "Start Point": [
+                74.0,
+                0
+              ],
+              "End Point": [
+                74.0,
+                54.0
+              ]
+            },
+            "line_3": {
+              "Start Point": [
+                74.0,
+                54.0
+              ],
+              "End Point": [
+                0,
+                54.0
+              ]
+            },
+            "line_4": {
+              "Start Point": [
+                0,
+                54.0
+              ],
+              "End Point": [
+                0,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "extrusion": {
+        "extrude_depth_towards_normal": 50.0,
+        "extrude_depth_opposite_normal": 0.0,
+        "sketch_scale": 1.0,
+        "operation": "NewBodyFeatureOperation"
+      },
+      "description": {
+        "name": "End Tank Box",
+        "shape": "Hollow Rectangular Box",
+        "length": 80.0,
+        "width": 60.0,
+        "height": 50.0
+      }
     },
     "part_2": {
-      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 50.0]},
-      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 25.0}}}},
-      "extrusion": {"extrude_depth_towards_normal": 30.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
-      "description": {"name": "Charge Air Port", "shape": "Cylinder", "length": 50.0, "width": 50.0, "height": 30.0}
+      "coordinate_system": {
+        "Euler Angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Translation Vector": [
+          0.0,
+          0.0,
+          50.0
+        ]
+      },
+      "sketch": {
+        "face_1": {
+          "loop_1": {
+            "circle_1": {
+              "Center": [
+                0.0,
+                0.0
+              ],
+              "Radius": 25.0
+            }
+          }
+        }
+      },
+      "extrusion": {
+        "extrude_depth_towards_normal": 30.0,
+        "extrude_depth_opposite_normal": 0.0,
+        "sketch_scale": 1.0,
+        "operation": "JoinFeatureOperation"
+      },
+      "description": {
+        "name": "Charge Air Port",
+        "shape": "Cylinder",
+        "length": 50.0,
+        "width": 50.0,
+        "height": 30.0
+      }
     }
   }
 }

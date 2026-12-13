@@ -336,27 +336,8 @@ class SynthoCADAPI {
         });
     }
 
-    async getTemplates() {
-        const response = await this.request('/templates', {
-            method: 'GET'
-        });
-        return response.templates || [];
-    }
-
-    async getTemplateCatalog(mode = 'edit') {
-        return this.request(`/templates/catalog?mode=${encodeURIComponent(mode)}`, {
-            method: 'GET'
-        });
-    }
-
-    async getTemplatesByCategory(categoryPath) {
-        return this.request(`/templates/by-category/${encodeURIComponent(categoryPath)}`, {
-            method: 'GET'
-        });
-    }
-
-    async getTemplate(name) {
-        return this.request(`/templates/${name}`, {
+    async getTemplateCatalog() {
+        return this.request('/templates/catalog', {
             method: 'GET'
         });
     }

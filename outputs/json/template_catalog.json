@@ -1,11 +1,11 @@
 {
   "version": 1,
   "source": "templates directory",
-  "last_sync_at": "2026-11-27T03:05:37.247129+00:00",
+  "last_sync_at": "2026-12-13T09:56:15.933670+00:00",
   "summary": {
     "total": 355,
-    "ready": 321,
-    "failed": 34,
+    "ready": 355,
+    "failed": 0,
     "pending": 0
   },
   "templates": [
@@ -949,8 +949,8 @@
       "step_url": "/outputs/step/templates/Fasteners/square_nut.step",
       "thumbnail_url": "/outputs/previews/templates/Fasteners/square_nut.svg",
       "build_status": "ready",
-      "last_built_at": "2026-03-20T06:49:47.210057+00:00",
-      "checksum": "e6f92b5fe77b81f68bf9ed6adde90e94d2ed51aa2803186e9f2720aa542cc4a2",
+      "last_built_at": "2026-12-13T09:54:50.596777+00:00",
+      "checksum": "801bbf295cab30605b36e057efbc0a0b01ec48e7882e2cfa9ef2b5ddd61d0113",
       "description": "",
       "editable_parameters": {
         "thread_dia": 8.0,
@@ -1267,8 +1267,8 @@
       "step_url": "/outputs/step/templates/Structural/din_rail.step",
       "thumbnail_url": "/outputs/previews/templates/Structural/din_rail.svg",
       "build_status": "ready",
-      "last_built_at": "2026-03-20T06:51:55.959374+00:00",
-      "checksum": "895c2afa3a60dfde178d03487c8b7c0e7ffea08e7a51a432761d2da51819526e",
+      "last_built_at": "2026-12-13T09:54:52.139367+00:00",
+      "checksum": "b726fa87f56319d74ffe0e70f420840c2f1f3794b8e994dfcf10abc21c0d8490",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -1306,8 +1306,8 @@
       "step_url": "/outputs/step/templates/Structural/enclosure_wall.step",
       "thumbnail_url": "/outputs/previews/templates/Structural/enclosure_wall.svg",
       "build_status": "ready",
-      "last_built_at": "2026-03-20T06:51:58.937535+00:00",
-      "checksum": "a8baac4e5f40b7909e8b57577037754839b30f829505be1cb42971f3a57dc8d3",
+      "last_built_at": "2026-12-13T09:54:53.603673+00:00",
+      "checksum": "05103b63b9113e6237830641326af64c1dbe2c3d74763cf34310dbe1697ee6c4",
       "description": "",
       "editable_parameters": {
         "panel_width": 300.0,
@@ -1416,8 +1416,8 @@
       "step_url": "/outputs/step/templates/Structural/heatsink_fin_array.step",
       "thumbnail_url": "/outputs/previews/templates/Structural/heatsink_fin_array.svg",
       "build_status": "ready",
-      "last_built_at": "2026-03-20T06:52:06.682986+00:00",
-      "checksum": "6f8ae4f380f5a2d5151933b6f660e0b3497eef3510ec7b29fd333a04610db523",
+      "last_built_at": "2026-12-13T09:54:55.289838+00:00",
+      "checksum": "a9416a4542503cb87ed68a84365e3020ba04186337f74cca378f4fc19d63a33a",
       "description": "",
       "editable_parameters": {
         "base_length": 100.0,
@@ -1531,8 +1531,8 @@
       "step_url": "/outputs/step/templates/Structural/latch_draw_toggle.step",
       "thumbnail_url": "/outputs/previews/templates/Structural/latch_draw_toggle.svg",
       "build_status": "ready",
-      "last_built_at": "2026-03-20T06:52:14.002696+00:00",
-      "checksum": "a35dad68c0856c4661a57dbdba0b83c076a4267fee3b8ef145189d6ed9233e8b",
+      "last_built_at": "2026-12-13T09:54:56.722844+00:00",
+      "checksum": "d361ada202c2fc160f721d819246fcf48798b1f0d2167f898895c14a247a2d61",
       "description": "",
       "editable_parameters": {
         "body_length": 70.0,
@@ -1645,8 +1645,8 @@
       "step_url": "/outputs/step/templates/Structural/slot_tab_connection.step",
       "thumbnail_url": "/outputs/previews/templates/Structural/slot_tab_connection.svg",
       "build_status": "ready",
-      "last_built_at": "2026-03-20T06:52:21.437132+00:00",
-      "checksum": "3f341bf3b098657ad5f9743002dabe9386b3106fd3956a44ff599b517c14bdc4",
+      "last_built_at": "2026-12-13T09:54:58.175179+00:00",
+      "checksum": "ea67f2c2ee32f292cce606b4f6fafcf8402ba6f9e863a565a016ecf40c894f3c",
       "description": "",
       "editable_parameters": {
         "tab_width": 12.0,
@@ -1733,8 +1733,8 @@
       "step_url": "/outputs/step/templates/Structural/t_slot_4040.step",
       "thumbnail_url": "/outputs/previews/templates/Structural/t_slot_4040.svg",
       "build_status": "ready",
-      "last_built_at": "2026-03-20T06:52:27.406567+00:00",
-      "checksum": "4601eed7b580136980ab3bf9ee40b94834e700dfb6cac3d5c702b10b13d3406b",
+      "last_built_at": "2026-12-13T09:54:59.626656+00:00",
+      "checksum": "47441ecdbd57084a6efa90724e6e8759cd1efa5a16355e9743c12e70f5348e7b",
       "description": "",
       "editable_parameters": {
         "profile_width": 40.0,
@@ -1821,8 +1821,8 @@
       "step_url": "/outputs/step/templates/automotive/body_aero/air_scoop_intake.step",
       "thumbnail_url": "/outputs/previews/templates/automotive/body_aero/air_scoop_intake.svg",
       "build_status": "ready",
-      "last_built_at": "2026-03-20T07:02:50.425972+00:00",
-      "checksum": "88263afc0c23a4d88cad0d704b3f362eaf32640a1b3acfcabc20ee7e00751a3e",
+      "last_built_at": "2026-12-13T09:55:01.057895+00:00",
+      "checksum": "b011a26ae973f9366b3dab1bf664d28173928c3a565a60b85204b11d400d09b3",
       "description": "",
       "editable_parameters": {
         "inlet_width": 80.0,
@@ -2014,8 +2014,8 @@
       "step_url": "/outputs/step/templates/automotive/body_aero/skid_plate_aluminum.step",
       "thumbnail_url": "/outputs/previews/templates/automotive/body_aero/skid_plate_aluminum.svg",
       "build_status": "ready",
-      "last_built_at": "2026-03-20T06:43:42.518062+00:00",
-      "checksum": "11d79d59d265209c593dd72ea8be521ee46a88e9f328928d7fd799e71474034c",
+      "last_built_at": "2026-12-13T09:55:02.529137+00:00",
+      "checksum": "feb1094999b621974afebf6542504811d834cd48fd1f865c31d80f1fd5e0e06b",
       "description": "",
       "editable_parameters": {
         "plate_length": 600.0,
@@ -2087,8 +2087,8 @@
       "step_url": "/outputs/step/templates/automotive/body_structural/a_pillar_inner.step",
       "thumbnail_url": "/outputs/previews/templates/automotive/body_structural/a_pillar_inner.svg",
       "build_status": "ready",
-      "last_built_at": "2026-03-20T06:43:47.974720+00:00",
-      "checksum": "be014e1daa9ac428be95508d687c90bb5ef38223e0ddda5d91c9465329494106",
+      "last_built_at": "2026-12-13T09:55:03.966515+00:00",
+      "checksum": "1b1c4baa4225a66a52174e3d2286950d62994b5ba8ff1294d1d231c046492bcd",
       "description": "",
       "editable_parameters": {
         "pillar_height": 900.0,
@@ -2180,10 +2180,10 @@
       "relative_json_path": "templates/automotive/body_structural/chassis_rail_c_channel.json",
       "relative_step_path": "outputs/step/templates/automotive/body_structural/chassis_rail_c_channel.step",
       "step_url": "/outputs/step/templates/automotive/body_structural/chassis_rail_c_channel.step",
-      "thumbnail_url": "/outputs/previews/templates/automotive/body_structural/chassis_rail_c_channel.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "2532da6376e8cb13e0e380a02c35e88fa74c2d960756551577a79144e6c3537d",
+      "thumbnail_url": "/outputs/previews/templates/automotive/body_structural/chassis_rail_c_channel.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:05.411463+00:00",
+      "checksum": "b58673c24ccbd101fc2c89f9600e6246e881cc63560f638dff08301dfee590cb",
       "description": "",
       "editable_parameters": {
         "rail_length": 2000.0,
@@ -2191,11 +2191,7 @@
         "web_height": 100.0,
         "wall_thickness": 4.0
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_1 -> sketch -> face_1 -> loop_1 -> line_1': 'Start Point' is a required property",
-        "last_attempt_at": "2026-03-20T07:03:07.679095+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "automotive/body_structural/door_hinge_pivot",
@@ -2209,8 +2205,8 @@
       "step_url": "/outputs/step/templates/automotive/body_structural/door_hinge_pivot.step",
       "thumbnail_url": "/outputs/previews/templates/automotive/body_structural/door_hinge_pivot.svg",
       "build_status": "ready",
-      "last_built_at": "2026-03-20T06:43:55.228637+00:00",
-      "checksum": "80c0e1d20f057a85fe1e2b4b994d341a824f7615ee62f9b872970bd3d65c2385",
+      "last_built_at": "2026-12-13T09:55:06.892159+00:00",
+      "checksum": "b317e0a28652e5f73e5371e729b840641e7bf955a0ab8a690fe66b6d465b8680",
       "description": "",
       "editable_parameters": {
         "plate_width": 50.0,
@@ -2283,8 +2279,8 @@
       "step_url": "/outputs/step/templates/automotive/body_structural/quarter_panel_rear.step",
       "thumbnail_url": "/outputs/previews/templates/automotive/body_structural/quarter_panel_rear.svg",
       "build_status": "ready",
-      "last_built_at": "2026-03-20T06:44:00.792731+00:00",
-      "checksum": "ee409d51e6d6cad03cf45fc2096d8ddff7202301753cf9ae0e0a2d8c94d6461c",
+      "last_built_at": "2026-12-13T09:55:08.383461+00:00",
+      "checksum": "85e9acbe9e94e2d2a369561655552bd935a0bd2212f9dd2153d5786182d04000",
       "description": "",
       "editable_parameters": {
         "panel_length": 900.0,
@@ -2405,8 +2401,8 @@
       "step_url": "/outputs/step/templates/automotive/body_structural/wiper_pivot_housing.step",
       "thumbnail_url": "/outputs/previews/templates/automotive/body_structural/wiper_pivot_housing.svg",
       "build_status": "ready",
-      "last_built_at": null,
-      "checksum": "319df6955a2b205b25826e710d31b6bdcef71127a34dff3b7209f6ecc92d9115",
+      "last_built_at": "2026-12-13T09:55:09.896744+00:00",
+      "checksum": "6024990289a85c4b04c87630a7cef90accad04a5c2cefc2c43e0f76a2f02f9ea",
       "description": "",
       "editable_parameters": {
         "spindle_od": 28.0,
@@ -2601,8 +2597,8 @@
       "step_url": "/outputs/step/templates/automotive/brakes/pedal_arm_brake.step",
       "thumbnail_url": "/outputs/previews/templates/automotive/brakes/pedal_arm_brake.svg",
       "build_status": "ready",
-      "last_built_at": "2026-03-20T06:44:24.797829+00:00",
-      "checksum": "eeb0af2d49dedd9003270ded44ee232e4f050dce6dba5604248456ea184588fb",
+      "last_built_at": "2026-12-13T09:55:11.321625+00:00",
+      "checksum": "43a3d16425c02df18891b1a38bbadb3ed6527c66a70c6e74750e73d57935b7bc",
       "description": "",
       "editable_parameters": {
         "arm_height": 280.0,
@@ -2728,10 +2724,10 @@
       "relative_json_path": "templates/automotive/drivetrain/diff_carrier_bearing_cap.json",
       "relative_step_path": "outputs/step/templates/automotive/drivetrain/diff_carrier_bearing_cap.step",
       "step_url": "/outputs/step/templates/automotive/drivetrain/diff_carrier_bearing_cap.step",
-      "thumbnail_url": "/outputs/previews/templates/automotive/drivetrain/diff_carrier_bearing_cap.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "96f96c576c6aa85f5b8800b9387fad32fb3c11ec22e44232cc0f87e72a590dcc",
+      "thumbnail_url": "/outputs/previews/templates/automotive/drivetrain/diff_carrier_bearing_cap.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:12.795691+00:00",
+      "checksum": "7aa88e980318e73dbc44b528f968301d3457c4a848d573513abde4ef9b9bb45d",
       "description": "",
       "editable_parameters": {
         "cap_width": 80.0,
@@ -2741,11 +2737,7 @@
         "bolt_hole_diameter": 12.0,
         "bolt_spacing": 55.0
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_1 -> sketch -> face_1 -> loop_1 -> arc_1': 'Mid Point' is a required property",
-        "last_attempt_at": "2026-03-20T07:03:07.687869+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "automotive/drivetrain/differential_cover",
@@ -3741,8 +3733,8 @@
       "step_url": "/outputs/step/templates/automotive/engine/intercooler_end_tank.step",
       "thumbnail_url": "/outputs/previews/templates/automotive/engine/intercooler_end_tank.svg",
       "build_status": "ready",
-      "last_built_at": "2026-03-20T06:45:59.156720+00:00",
-      "checksum": "37575418ab1327bffae120ae458f2bcccd28a8cd90572f95513c1dff250a804c",
+      "last_built_at": "2026-12-13T09:55:14.230921+00:00",
+      "checksum": "a6a6a30d0862ec23723fc8d5fd3fc97d06e5f211888ba59b5698539e2971cb0f",
       "description": "",
       "editable_parameters": {
         "tank_width": 80.0,
@@ -3933,10 +3925,10 @@
       "relative_json_path": "templates/automotive/engine/pedal_arm_throttle.json",
       "relative_step_path": "outputs/step/templates/automotive/engine/pedal_arm_throttle.step",
       "step_url": "/outputs/step/templates/automotive/engine/pedal_arm_throttle.step",
-      "thumbnail_url": "/outputs/previews/templates/automotive/engine/pedal_arm_throttle.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "ad393efe7eca79184b11d72ca7d3bf6bca0cc1809d2ebbf7c49eb6c3d19f6c2a",
+      "thumbnail_url": "/outputs/previews/templates/automotive/engine/pedal_arm_throttle.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:15.706344+00:00",
+      "checksum": "315f5f6390712a9302087b4dab03908dc60afe8fa322664196b5d7c8ac269d6a",
       "description": "",
       "editable_parameters": {
         "arm_height": 200.0,
@@ -3946,11 +3938,7 @@
         "pad_width": 60.0,
         "pad_height": 40.0
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_2': Additional properties are not allowed ('coordinate_region' was unexpected)",
-        "last_attempt_at": "2026-03-20T07:03:07.697199+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "automotive/engine/piston",
@@ -3983,7 +3971,7 @@
     },
     {
       "template_id": "automotive/engine/piston_crown",
-      "name": "Piston Crown",
+      "name": "Piston_Crown",
       "category_path": [
         "automotive",
         "engine"
@@ -3991,17 +3979,19 @@
       "relative_json_path": "templates/automotive/engine/piston_crown.json",
       "relative_step_path": "outputs/step/templates/automotive/engine/piston_crown.step",
       "step_url": "/outputs/step/templates/automotive/engine/piston_crown.step",
-      "thumbnail_url": "/outputs/previews/templates/automotive/engine/piston_crown.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "d1febbb84e19548e67aafced6cf322c06517eef08d650028b6048fa82370f438",
+      "thumbnail_url": "/outputs/previews/templates/automotive/engine/piston_crown.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:17.157015+00:00",
+      "checksum": "4e989da71d8490752c5988f145d4aa0c0161d383e7bce74f96e032f53f8556eb",
       "description": "",
-      "editable_parameters": [],
-      "error": {
-        "stage": "unknown",
-        "message": "Extra data: line 1 column 893 (char 892)",
-        "last_attempt_at": "2026-03-20T07:03:07.697199+00:00"
-      }
+      "editable_parameters": {
+        "piston_dia": 86.0,
+        "crown_height": 20.0,
+        "ring_groove_depth": 3.5,
+        "top_land_height": 5.0,
+        "compression_height": 42.0
+      },
+      "error": null
     },
     {
       "template_id": "automotive/engine/piston_pin",
@@ -4331,10 +4321,10 @@
       "relative_json_path": "templates/automotive/engine/timing_chain_sprocket.json",
       "relative_step_path": "outputs/step/templates/automotive/engine/timing_chain_sprocket.step",
       "step_url": "/outputs/step/templates/automotive/engine/timing_chain_sprocket.step",
-      "thumbnail_url": "/outputs/previews/templates/automotive/engine/timing_chain_sprocket.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "7b3ddc060a33381456a11fa8a440d047c77525327b19652b889baedee91bfd65",
+      "thumbnail_url": "/outputs/previews/templates/automotive/engine/timing_chain_sprocket.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:19.091324+00:00",
+      "checksum": "3f848ec94fd191016ce8cd0c7f7ab2f1414c6d8647c54a64fa3907bc24f6a408",
       "description": "",
       "editable_parameters": {
         "num_teeth": 24,
@@ -4348,11 +4338,7 @@
         "keyway_width": 8.0,
         "keyway_depth": 3.5
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_2 -> post_processing -> 0': {'type': 'fillet', 'radius': 1.5, 'edge_selector': 'all_vertical'} is not valid under any of the given schemas",
-        "last_attempt_at": "2026-03-20T07:03:07.703228+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "automotive/engine/turbocharger_volute",
@@ -4388,10 +4374,10 @@
       "relative_json_path": "templates/automotive/engine/valve_exhaust.json",
       "relative_step_path": "outputs/step/templates/automotive/engine/valve_exhaust.step",
       "step_url": "/outputs/step/templates/automotive/engine/valve_exhaust.step",
-      "thumbnail_url": "/outputs/previews/templates/automotive/engine/valve_exhaust.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "6d22b7dcfd39aa0572482f4b73d4d4ca5f963642c6d897ec689c08ebacc735b9",
+      "thumbnail_url": "/outputs/previews/templates/automotive/engine/valve_exhaust.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:20.563590+00:00",
+      "checksum": "bbc89b477446b4f22cd7578b9f93b4fd1892ca4cb20995ce51295775f99ed2ed",
       "description": "",
       "editable_parameters": {
         "head_diameter": 28.0,
@@ -4399,11 +4385,7 @@
         "stem_length": 97.0,
         "face_angle_deg": 45.0
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_1 -> revolve': 'axis' is a required property",
-        "last_attempt_at": "2026-03-20T07:03:07.711480+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "automotive/engine/valve_guide_sleeve",
@@ -4438,10 +4420,10 @@
       "relative_json_path": "templates/automotive/engine/valve_intake.json",
       "relative_step_path": "outputs/step/templates/automotive/engine/valve_intake.step",
       "step_url": "/outputs/step/templates/automotive/engine/valve_intake.step",
-      "thumbnail_url": "/outputs/previews/templates/automotive/engine/valve_intake.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "4f3ba8dbcb8b22b68164061f64d8361311bbb07ae99f0b097ab548785082d3ba",
+      "thumbnail_url": "/outputs/previews/templates/automotive/engine/valve_intake.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:21.995818+00:00",
+      "checksum": "611871d1e7d30f6fb81e4bcefa207465eec87866cfceaa054eed610daabbf48d",
       "description": "",
       "editable_parameters": {
         "head_diameter": 33.0,
@@ -4452,11 +4434,7 @@
         "keeper_groove_depth": 1.2,
         "keeper_groove_width": 3.0
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_1 -> revolve': 'axis' is a required property",
-        "last_attempt_at": "2026-03-20T07:03:07.719679+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "automotive/engine/valve_retainer",
@@ -4468,10 +4446,10 @@
       "relative_json_path": "templates/automotive/engine/valve_retainer.json",
       "relative_step_path": "outputs/step/templates/automotive/engine/valve_retainer.step",
       "step_url": "/outputs/step/templates/automotive/engine/valve_retainer.step",
-      "thumbnail_url": "/outputs/previews/templates/automotive/engine/valve_retainer.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "cf5beb65a3ed30bb22cf27c15e1a1c56a02d039a0fba32e2ce2f716459cb1fdf",
+      "thumbnail_url": "/outputs/previews/templates/automotive/engine/valve_retainer.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:23.419892+00:00",
+      "checksum": "f4251a48dfed133e63692b7ebb65b28655a52c60b90ea8ce79a6e5acf53296ce",
       "description": "",
       "editable_parameters": {
         "od": 28.0,
@@ -4480,11 +4458,7 @@
         "height": 10.0,
         "keeper_groove_angle_deg": 10.0
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_1 -> revolve': 'axis' is a required property",
-        "last_attempt_at": "2026-03-20T07:03:07.726191+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "automotive/engine/valve_seat_insert",
@@ -4642,8 +4616,8 @@
       "step_url": "/outputs/step/templates/automotive/interior/battery_tray_bracket.step",
       "thumbnail_url": "/outputs/previews/templates/automotive/interior/battery_tray_bracket.svg",
       "build_status": "ready",
-      "last_built_at": "2026-03-20T06:46:58.197002+00:00",
-      "checksum": "021303ffd976163a525f576202f2544930386ea1ee2eefb5597261ac1faaccd6",
+      "last_built_at": "2026-12-13T09:55:24.908623+00:00",
+      "checksum": "7f8d51578d67d80ed75f2b3be8251bf3b3a342679b462a4083ccc7bff4cf2fd6",
       "description": "",
       "editable_parameters": {
         "tray_length": 350.0,
@@ -4858,10 +4832,10 @@
       "relative_json_path": "templates/automotive/interior/window_regulator_track.json",
       "relative_step_path": "outputs/step/templates/automotive/interior/window_regulator_track.step",
       "step_url": "/outputs/step/templates/automotive/interior/window_regulator_track.step",
-      "thumbnail_url": "/outputs/previews/templates/automotive/interior/window_regulator_track.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "ff817cf37c0d741d6f915d903beba4137b335436055a5c7866cb765947efd2a5",
+      "thumbnail_url": "/outputs/previews/templates/automotive/interior/window_regulator_track.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:26.398394+00:00",
+      "checksum": "ef5f8d981c0446293b6203c2704393ba4bb889b3d4a2d66edd0cfc6798cc8132",
       "description": "",
       "editable_parameters": {
         "rail_height": 450.0,
@@ -4870,11 +4844,7 @@
         "track_spacing": 150.0,
         "drum_diameter": 60.0
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_1 -> sketch -> face_1 -> loop_1 -> line_1': 'Start Point' is a required property",
-        "last_attempt_at": "2026-03-20T07:03:07.736932+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "automotive/interior/wiring_channel",
@@ -4886,10 +4856,10 @@
       "relative_json_path": "templates/automotive/interior/wiring_channel.json",
       "relative_step_path": "outputs/step/templates/automotive/interior/wiring_channel.step",
       "step_url": "/outputs/step/templates/automotive/interior/wiring_channel.step",
-      "thumbnail_url": "/outputs/previews/templates/automotive/interior/wiring_channel.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "3a4f577a66c2130dae4346f6a58ccc7549670175cb26c92c6f3d2cbb67ab505f",
+      "thumbnail_url": "/outputs/previews/templates/automotive/interior/wiring_channel.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:27.870593+00:00",
+      "checksum": "60a7fe9164e539aa5aec266b1082868e909947dac3f73883ee026ad5afe5def7",
       "description": "",
       "editable_parameters": {
         "channel_length": 400.0,
@@ -4898,11 +4868,7 @@
         "wall_thickness": 2.5,
         "tab_spacing": 100.0
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_1 -> sketch -> face_1 -> loop_1 -> line_1': 'Start Point' is a required property",
-        "last_attempt_at": "2026-03-20T07:03:07.745643+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "automotive/steering/pitman_arm_splined",
@@ -5135,8 +5101,8 @@
       "step_url": "/outputs/step/templates/automotive/suspension/control_arm_lower_a_frame.step",
       "thumbnail_url": "/outputs/previews/templates/automotive/suspension/control_arm_lower_a_frame.svg",
       "build_status": "ready",
-      "last_built_at": "2026-03-20T06:47:32.152409+00:00",
-      "checksum": "a794b06fa19a0f9d9b7378e8bef98078578ccf525657cbf54f6eb1a2bd0e9397",
+      "last_built_at": "2026-12-13T09:55:29.327876+00:00",
+      "checksum": "252e54f7acbbca83b88d91594e572c5d31df5af4388b481452cb8e27c6639da0",
       "description": "",
       "editable_parameters": {
         "arm_length": 380.0,
@@ -5185,8 +5151,8 @@
       "step_url": "/outputs/step/templates/automotive/suspension/leaf_spring_master.step",
       "thumbnail_url": "/outputs/previews/templates/automotive/suspension/leaf_spring_master.svg",
       "build_status": "ready",
-      "last_built_at": "2026-03-20T06:47:35.536915+00:00",
-      "checksum": "ba6e65d0c1b7ab3609c804043e0380e55e5d00e72f0e5b92833901e286db1463",
+      "last_built_at": "2026-12-13T09:55:30.817926+00:00",
+      "checksum": "3725cb892eff92cbede55e6dd04cb13a764d9fadde8da1c935f6f0b39886eb57",
       "description": "",
       "editable_parameters": {
         "leaf_length": 1200.0,
@@ -5741,7 +5707,7 @@
       "step_url": "/outputs/step/templates/automotive/transmission/shift_fork.step",
       "thumbnail_url": "/outputs/previews/templates/automotive/transmission/shift_fork.svg",
       "build_status": "ready",
-      "last_built_at": "2026-03-20T06:48:17.758497+00:00",
+      "last_built_at": "2026-12-13T09:55:32.303977+00:00",
       "checksum": "e80bd51b3debf149f870b855baea0881f60f4681d32b5762f8247388d67cc6cb",
       "description": "",
       "editable_parameters": {
@@ -5975,21 +5941,17 @@
       "relative_json_path": "templates/basic/tube.json",
       "relative_step_path": "outputs/step/templates/basic/tube.step",
       "step_url": "/outputs/step/templates/basic/tube.step",
-      "thumbnail_url": "/outputs/previews/templates/basic/tube.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "5294aaf15a946e1154d8ef474ec819eac5fbed55e87d9efb2a3bf3e3965e5e36",
+      "thumbnail_url": "/outputs/previews/templates/basic/tube.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:33.769401+00:00",
+      "checksum": "50a315e6920c8d1f7a44a3deb787ab91e65108dc984f32ff44da91ed34ce5a7a",
       "description": "Hollow cylindrical tube with 25mm outer radius, 20mm inner radius, 100mm height",
       "editable_parameters": [
         "outer_radius",
         "inner_radius",
         "height"
       ],
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_1': Additional properties are not allowed ('operations', 'profiles' were unexpected); part_1: No geometry defined (need sketch, revolve_profile, or hole_feature)",
-        "last_attempt_at": "2026-11-24T14:50:08.766340+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "enclosures/electronics_enclosure_ip67",
@@ -6000,10 +5962,10 @@
       "relative_json_path": "templates/enclosures/electronics_enclosure_ip67.json",
       "relative_step_path": "outputs/step/templates/enclosures/electronics_enclosure_ip67.step",
       "step_url": "/outputs/step/templates/enclosures/electronics_enclosure_ip67.step",
-      "thumbnail_url": "/outputs/previews/templates/enclosures/electronics_enclosure_ip67.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "27e143e2b7db9ac823cdbcac1afcae104991c71fcd903c1b7d59c18cf1aa1247",
+      "thumbnail_url": "/outputs/previews/templates/enclosures/electronics_enclosure_ip67.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:35.319561+00:00",
+      "checksum": "3fec9ed1dd9067e4e3d39617192ac2e97d00bf41a592a6f920971c9c19c55270",
       "description": "",
       "editable_parameters": {
         "outer_length": 200,
@@ -6024,11 +5986,7 @@
         "din_rail_width": 35,
         "din_rail_length": 160
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_2 -> hole_feature': 'position' is a required property",
-        "last_attempt_at": "2026-03-20T07:03:07.762904+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "enclosures/lathe_tailstock_body",
@@ -6039,10 +5997,10 @@
       "relative_json_path": "templates/enclosures/lathe_tailstock_body.json",
       "relative_step_path": "outputs/step/templates/enclosures/lathe_tailstock_body.step",
       "step_url": "/outputs/step/templates/enclosures/lathe_tailstock_body.step",
-      "thumbnail_url": "/outputs/previews/templates/enclosures/lathe_tailstock_body.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "69802f2c34af3c23543d2622fc31d6bf0d4e0804cfa333059bd13d3b5cf9a7e6",
+      "thumbnail_url": "/outputs/previews/templates/enclosures/lathe_tailstock_body.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:37.314259+00:00",
+      "checksum": "21df8b75ec55ee081d509451a3afc75783a357fd74a68d15e3ec7ced79763ec9",
       "description": "",
       "editable_parameters": {
         "body_length": 180,
@@ -6059,11 +6017,7 @@
         "taper_bore_diameter": 25,
         "taper_bore_depth": 50
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_7': {'coordinate_system': {'Euler Angles': [0.0, 0.0, 0.0], 'Translation Vector': [0.0, 0.0, 0.0]}, 'post_processing': {'fillet': {'edge_selector': 'all_edges', 'radius': 3.0}}, 'description': {'name': 'Casting_Radii', 'shape': 'Fillet Radii (Casting Draft)', 'length': 180.0, 'width': 120.0, 'height': 3.0}} is not valid under any of the given schemas; part_7: No geometry defined (need sketch, revolve_profile, or hole_feature)",
-        "last_attempt_at": "2026-03-20T07:03:07.768541+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "enclosures/nema_motor_mount",
@@ -6074,10 +6028,10 @@
       "relative_json_path": "templates/enclosures/nema_motor_mount.json",
       "relative_step_path": "outputs/step/templates/enclosures/nema_motor_mount.step",
       "step_url": "/outputs/step/templates/enclosures/nema_motor_mount.step",
-      "thumbnail_url": "/outputs/previews/templates/enclosures/nema_motor_mount.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "d220d60fbdc2995b14bca945b6c71e67424a1785128c3896e43f4a67a1c25d03",
+      "thumbnail_url": "/outputs/previews/templates/enclosures/nema_motor_mount.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:38.899418+00:00",
+      "checksum": "6497177d61a51af6b94346c27deb0a4d5a6c871b2d69a8635c0cd9b69afc6bf4",
       "description": "",
       "editable_parameters": {
         "mount_width": 120,
@@ -6096,11 +6050,7 @@
         "gusset_thickness": 8,
         "gusset_height": 60
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_4 -> hole_feature': 'position' is a required property",
-        "last_attempt_at": "2026-03-20T07:03:07.785312+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "fluid_power/ball_valve_sphere",
@@ -6231,10 +6181,10 @@
       "relative_json_path": "templates/fluid_power/expansion_tank.json",
       "relative_step_path": "outputs/step/templates/fluid_power/expansion_tank.step",
       "step_url": "/outputs/step/templates/fluid_power/expansion_tank.step",
-      "thumbnail_url": "/outputs/previews/templates/fluid_power/expansion_tank.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "090ba98d8b9f8e4d5f70aa493e0f7811b98c918a17906614ba76f81853fa0a4c",
+      "thumbnail_url": "/outputs/previews/templates/fluid_power/expansion_tank.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:40.384688+00:00",
+      "checksum": "340f9a530203f849d82ac68173cc8e752d77524d9d0fc4801f6b640eca82a8dd",
       "description": "",
       "editable_parameters": {
         "tank_od": 120.0,
@@ -6243,11 +6193,7 @@
         "neck_od": 38.0,
         "neck_height": 25.0
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_2 -> extrusion -> sketch_scale': 0.0 is less than or equal to the minimum of 0; part_2: sketch_scale must be > 0",
-        "last_attempt_at": "2026-03-20T07:03:07.793592+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "fluid_power/filter_housing_canister",
@@ -6350,10 +6296,10 @@
       "relative_json_path": "templates/fluid_power/heat_exchanger_tube_sheet.json",
       "relative_step_path": "outputs/step/templates/fluid_power/heat_exchanger_tube_sheet.step",
       "step_url": "/outputs/step/templates/fluid_power/heat_exchanger_tube_sheet.step",
-      "thumbnail_url": "/outputs/previews/templates/fluid_power/heat_exchanger_tube_sheet.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "0e6dbb65ff95b5b581e250aec150ba7f494ec7ee3f00562dbd18dd66a9156671",
+      "thumbnail_url": "/outputs/previews/templates/fluid_power/heat_exchanger_tube_sheet.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:42.605482+00:00",
+      "checksum": "69690ff8b42787e69cfc21717c1870709dad64b23bf25630288dd3aea6181062",
       "description": "",
       "editable_parameters": {
         "plate_diameter": 200,
@@ -6371,11 +6317,7 @@
         "gasket_groove_depth": 2,
         "gasket_groove_width": 5
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_2 -> hole_feature': 'position' is a required property",
-        "last_attempt_at": "2026-03-20T07:03:07.802397+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "fluid_power/hose_barb_straight",
@@ -6480,10 +6422,10 @@
       "relative_json_path": "templates/fluid_power/hydraulic_manifold_block.json",
       "relative_step_path": "outputs/step/templates/fluid_power/hydraulic_manifold_block.step",
       "step_url": "/outputs/step/templates/fluid_power/hydraulic_manifold_block.step",
-      "thumbnail_url": "/outputs/previews/templates/fluid_power/hydraulic_manifold_block.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "31a2b438912952f5a703d9b96a090d572683ff230fcbc1a6b4c0f23c85172bb3",
+      "thumbnail_url": "/outputs/previews/templates/fluid_power/hydraulic_manifold_block.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:44.582337+00:00",
+      "checksum": "1b01291e14f64dabff75ad4ed8075f018bed1b31a0c150ed107aff9ad0cd9542",
       "description": "",
       "editable_parameters": {
         "block_length": 120,
@@ -6496,11 +6438,7 @@
         "mounting_hole_diameter": 10,
         "sae_port_diameter": 19
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_2 -> hole_feature': 'position' is a required property",
-        "last_attempt_at": "2026-03-20T07:03:07.810449+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "fluid_power/hydraulic_piston_rod",
@@ -6581,10 +6519,10 @@
       "relative_json_path": "templates/fluid_power/pipe_cap_threaded.json",
       "relative_step_path": "outputs/step/templates/fluid_power/pipe_cap_threaded.step",
       "step_url": "/outputs/step/templates/fluid_power/pipe_cap_threaded.step",
-      "thumbnail_url": "/outputs/previews/templates/fluid_power/pipe_cap_threaded.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "290ac40b1421c2d558f4514af89b85ab21257885f23315b06a26b83164967887",
+      "thumbnail_url": "/outputs/previews/templates/fluid_power/pipe_cap_threaded.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:46.034447+00:00",
+      "checksum": "7af9432dfe6067034f68e53f565a8913639dc21942de6bea4dfed2af96e332aa",
       "description": "",
       "editable_parameters": {
         "hex_width": 27.0,
@@ -6593,11 +6531,7 @@
         "dome_height": 8.0,
         "bore_depth": 14.0
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_2 -> extrusion -> sketch_scale': 0.0 is less than or equal to the minimum of 0; part_2: sketch_scale must be > 0",
-        "last_attempt_at": "2026-03-20T07:03:07.818741+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "fluid_power/pipe_cross_fitting",
@@ -6860,10 +6794,10 @@
       "relative_json_path": "templates/fluid_power/venturi_nozzle.json",
       "relative_step_path": "outputs/step/templates/fluid_power/venturi_nozzle.step",
       "step_url": "/outputs/step/templates/fluid_power/venturi_nozzle.step",
-      "thumbnail_url": "/outputs/previews/templates/fluid_power/venturi_nozzle.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "a155f1580942e5449ace0f0a238f7c6eb1ba49f2d9756ab31a431cebf2fcf961",
+      "thumbnail_url": "/outputs/previews/templates/fluid_power/venturi_nozzle.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:47.707275+00:00",
+      "checksum": "f0ef63658b732a01337d42f519036577d71faefb32fd5f1b8b5cde075fb72bfe",
       "description": "",
       "editable_parameters": {
         "inlet_diameter": 50,
@@ -6881,11 +6815,7 @@
         "tap_hole_diameter": 3,
         "tap_hole_depth": 8
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_1 -> revolve': 'axis' is a required property",
-        "last_attempt_at": "2026-03-20T07:03:07.827232+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "linkages/knuckle_joint",
@@ -6896,10 +6826,10 @@
       "relative_json_path": "templates/linkages/knuckle_joint.json",
       "relative_step_path": "outputs/step/templates/linkages/knuckle_joint.step",
       "step_url": "/outputs/step/templates/linkages/knuckle_joint.step",
-      "thumbnail_url": "/outputs/previews/templates/linkages/knuckle_joint.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "bcf700b09367e6803602cc1ce0d64c51f62003595766c01513dbea7d52247db5",
+      "thumbnail_url": "/outputs/previews/templates/linkages/knuckle_joint.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:49.395003+00:00",
+      "checksum": "507cdb7247e2812e6314d760d9b93a6f329446373f95ac2ff530bb0c1d725b0b",
       "description": "",
       "editable_parameters": {
         "rod_diameter": 25,
@@ -6916,11 +6846,7 @@
         "collar_diameter": 28,
         "collar_thickness": 3
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_7 -> hole_feature': 'position' is a required property",
-        "last_attempt_at": "2026-03-20T07:03:07.835786+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "linkages/rod_end_bearing_housing",
@@ -6931,10 +6857,10 @@
       "relative_json_path": "templates/linkages/rod_end_bearing_housing.json",
       "relative_step_path": "outputs/step/templates/linkages/rod_end_bearing_housing.step",
       "step_url": "/outputs/step/templates/linkages/rod_end_bearing_housing.step",
-      "thumbnail_url": "/outputs/previews/templates/linkages/rod_end_bearing_housing.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "00b0e9ac51c3a71b32923ac6286903d20eb64294871674c7fe58a9d1c3706b97",
+      "thumbnail_url": "/outputs/previews/templates/linkages/rod_end_bearing_housing.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:50.946031+00:00",
+      "checksum": "0b4b2bf0a5fcce5df02010d537451e3081352f4586db0b0898e2b372b88ab303",
       "description": "",
       "editable_parameters": {
         "housing_outer_diameter": 35,
@@ -6949,11 +6875,7 @@
         "grease_nipple_diameter": 4,
         "body_transition_length": 10
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_6 -> hole_feature': 'position' is a required property",
-        "last_attempt_at": "2026-03-20T07:03:07.846421+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "linkages/universal_coupling_yoke",
@@ -6964,10 +6886,10 @@
       "relative_json_path": "templates/linkages/universal_coupling_yoke.json",
       "relative_step_path": "outputs/step/templates/linkages/universal_coupling_yoke.step",
       "step_url": "/outputs/step/templates/linkages/universal_coupling_yoke.step",
-      "thumbnail_url": "/outputs/previews/templates/linkages/universal_coupling_yoke.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "6ec5b13a92482f5a44fa462d52f05d1ef41e56f76a8142d8220b660e629e0ece",
+      "thumbnail_url": "/outputs/previews/templates/linkages/universal_coupling_yoke.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:52.515618+00:00",
+      "checksum": "77ffa47f0bcb27886217550dd260cd71ed4723ad0477973114bf85cc84935e4a",
       "description": "",
       "editable_parameters": {
         "yoke_width": 60,
@@ -6983,11 +6905,7 @@
         "keyway_depth": 4,
         "set_screw_diameter": 6
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_5 -> hole_feature': 'position' is a required property",
-        "last_attempt_at": "2026-03-20T07:03:07.852885+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "mechanical/ball_bearing",
@@ -7015,10 +6933,10 @@
       "relative_json_path": "templates/mechanical/flange.json",
       "relative_step_path": "outputs/step/templates/mechanical/flange.step",
       "step_url": "/outputs/step/templates/mechanical/flange.step",
-      "thumbnail_url": "/outputs/previews/templates/mechanical/flange.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "7c4e14688bbbd3b039ab59b671a79a03a9e66675fb9a6816dcdf9e582bb790e1",
+      "thumbnail_url": "/outputs/previews/templates/mechanical/flange.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:54.038724+00:00",
+      "checksum": "02f79c95c8b7d6f665d8c34d193c3ff1ce2ca6d2141367b7642e9b5434976a4c",
       "description": "Circular flange 100mm diameter with 25mm center hole and 6\u00d7 M5 bolt holes on 70mm PCD",
       "editable_parameters": [
         "outer_diameter",
@@ -7028,11 +6946,7 @@
         "bolt_circle_diameter",
         "bolt_count"
       ],
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_1': Additional properties are not allowed ('features', 'operations', 'profiles' were unexpected); part_1: No geometry defined (need sketch, revolve_profile, or hole_feature)",
-        "last_attempt_at": "2026-03-20T07:03:07.862956+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "mechanical/flanged_bushing",
@@ -7060,10 +6974,10 @@
       "relative_json_path": "templates/mechanical/l_bracket.json",
       "relative_step_path": "outputs/step/templates/mechanical/l_bracket.step",
       "step_url": "/outputs/step/templates/mechanical/l_bracket.step",
-      "thumbnail_url": "/outputs/previews/templates/mechanical/l_bracket.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "ed70e911296b6dddc31d42ddcc91e7900a91da499850beeb0531b502e7aa6678",
+      "thumbnail_url": "/outputs/previews/templates/mechanical/l_bracket.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:55.489862+00:00",
+      "checksum": "3c442e553bfa462bb5de02be6cfe464eb0cbc73a21e692d52bcb53e2a257ca10",
       "description": "L-shaped mounting bracket 80\u00d760\u00d710mm with 20mm thickness and 3mm fillet",
       "editable_parameters": [
         "base_length",
@@ -7072,11 +6986,7 @@
         "depth",
         "fillet_radius"
       ],
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_1': Additional properties are not allowed ('features', 'operations', 'profiles' were unexpected); part_1: No geometry defined (need sketch, revolve_profile, or hole_feature)",
-        "last_attempt_at": "2026-03-20T07:03:07.869074+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "mechanical/lead_screw",
@@ -7208,8 +7118,8 @@
       "step_url": "/outputs/step/templates/mechanical/swivel_caster.step",
       "thumbnail_url": "/outputs/previews/templates/mechanical/swivel_caster.svg",
       "build_status": "ready",
-      "last_built_at": "2026-03-20T06:50:56.159011+00:00",
-      "checksum": "765991827d45f46590a3e2d3bdb080bab3c461d9452e5f33f55bf1de20ada589",
+      "last_built_at": "2026-12-13T09:55:57.141789+00:00",
+      "checksum": "10f42a90487c98ca6d38191cb2d9bb42e357adf58407651b2586f09db75c9ad9",
       "description": "",
       "editable_parameters": [],
       "error": null
@@ -7274,10 +7184,10 @@
       "relative_json_path": "templates/patterns/bolt_circle.json",
       "relative_step_path": "outputs/step/templates/patterns/bolt_circle.step",
       "step_url": "/outputs/step/templates/patterns/bolt_circle.step",
-      "thumbnail_url": "/outputs/previews/templates/patterns/bolt_circle.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "7ef8d6cc22f1ce077c6ab5f3138b0393f1f7687eec54f64a425d192c2141beeb",
+      "thumbnail_url": "/outputs/previews/templates/patterns/bolt_circle.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:55:58.640195+00:00",
+      "checksum": "56e09d3f2c0d4b7822ffbe087ac1f3aacaa16685d987d3f2549383df6eb8430e",
       "description": "Polar pattern template - 6 holes equally spaced on a 60mm diameter circle",
       "editable_parameters": [
         "hole_diameter",
@@ -7285,11 +7195,7 @@
         "hole_count",
         "base_thickness"
       ],
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_1': Additional properties are not allowed ('operations', 'profiles' were unexpected); part_1: No geometry defined (need sketch, revolve_profile, or hole_feature)",
-        "last_attempt_at": "2026-03-20T07:03:07.877467+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "patterns/linear_array",
@@ -7300,10 +7206,10 @@
       "relative_json_path": "templates/patterns/linear_array.json",
       "relative_step_path": "outputs/step/templates/patterns/linear_array.step",
       "step_url": "/outputs/step/templates/patterns/linear_array.step",
-      "thumbnail_url": "/outputs/previews/templates/patterns/linear_array.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "3e6734deb025fce27bb2ac510a740dfa023bb57db37bd8f4efe03219ae3e1027",
+      "thumbnail_url": "/outputs/previews/templates/patterns/linear_array.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:56:00.178941+00:00",
+      "checksum": "d145bac8a850ab3d06a6b932c18d0980a20db97f2731880fe976b43536ecde7c",
       "description": "Linear pattern template - 8 square slots spaced 20mm apart",
       "editable_parameters": [
         "slot_size",
@@ -7313,11 +7219,7 @@
         "base_width",
         "base_thickness"
       ],
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_1': Additional properties are not allowed ('operations', 'profiles' were unexpected); part_1: No geometry defined (need sketch, revolve_profile, or hole_feature)",
-        "last_attempt_at": "2026-03-20T07:03:07.879686+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "power_transmission/2_bolt_flange_bearing",
@@ -7417,10 +7319,10 @@
       "relative_json_path": "templates/power_transmission/ball_screw_nut.json",
       "relative_step_path": "outputs/step/templates/power_transmission/ball_screw_nut.step",
       "step_url": "/outputs/step/templates/power_transmission/ball_screw_nut.step",
-      "thumbnail_url": "/outputs/previews/templates/power_transmission/ball_screw_nut.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "9eee274bcd58abb0cb5be9c31760e506b2e3d8e5b1334b185a70aca292d67d0e",
+      "thumbnail_url": "/outputs/previews/templates/power_transmission/ball_screw_nut.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:56:01.778650+00:00",
+      "checksum": "e6c57190c2e41470cc6035e24395c2c1dfedea3cc4dbe5b4acddc10458ce57d6",
       "description": "",
       "editable_parameters": {
         "nut_outer_diameter": 36,
@@ -7434,11 +7336,7 @@
         "bolt_hole_diameter": 5.5,
         "ball_return_hole_diameter": 4
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_6': {'coordinate_system': {'Euler Angles': [0.0, 0.0, 0.0], 'Translation Vector': [0.0, 0.0, 0.0]}, 'post_processing': {'chamfer': {'edge_selector': 'top_edges', 'distance': 1.5}}, 'description': {'name': 'Nut_End_Chamfer', 'shape': 'Edge Chamfer', 'length': 36.0, 'width': 36.0, 'height': 1.5}} is not valid under any of the given schemas; part_6: No geometry defined (need sketch, revolve_profile, or hole_feature)",
-        "last_attempt_at": "2026-03-20T07:03:07.891966+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "power_transmission/ball_screw_spindle",
@@ -7494,10 +7392,10 @@
       "relative_json_path": "templates/power_transmission/cv_joint_housing.json",
       "relative_step_path": "outputs/step/templates/power_transmission/cv_joint_housing.step",
       "step_url": "/outputs/step/templates/power_transmission/cv_joint_housing.step",
-      "thumbnail_url": "/outputs/previews/templates/power_transmission/cv_joint_housing.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "b75434d3935d780ba8b67bb017770368f3b7f2168db6b780a18623825da99778",
+      "thumbnail_url": "/outputs/previews/templates/power_transmission/cv_joint_housing.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:56:03.328366+00:00",
+      "checksum": "10e7119d32521cca403086df77caffe08dfde6ab8f641cac4137b242e94d682a",
       "description": "",
       "editable_parameters": {
         "outer_diameter": 80,
@@ -7510,11 +7408,7 @@
         "num_bolts": 6,
         "bolt_hole_diameter": 8
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_1 -> revolve': 'axis' is a required property",
-        "last_attempt_at": "2026-03-20T07:03:07.900701+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "power_transmission/geneva_drive",
@@ -7575,10 +7469,10 @@
       "relative_json_path": "templates/power_transmission/helical_gear.json",
       "relative_step_path": "outputs/step/templates/power_transmission/helical_gear.step",
       "step_url": "/outputs/step/templates/power_transmission/helical_gear.step",
-      "thumbnail_url": "/outputs/previews/templates/power_transmission/helical_gear.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "285e099445e5e786ae4433b67fbd216d07e3c4b3efe1e44ad063112648f049f6",
+      "thumbnail_url": "/outputs/previews/templates/power_transmission/helical_gear.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:56:05.202933+00:00",
+      "checksum": "7a74a774f5669b1a04fa39d5587e113bb66d28a8f77cdf54676ccab0b08b3842",
       "description": "",
       "editable_parameters": {
         "num_teeth": 20,
@@ -7593,11 +7487,7 @@
         "helix_angle_deg": 20,
         "pressure_angle_deg": 20
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_5': {'coordinate_system': {'Euler Angles': [0.0, 0.0, 0.0], 'Translation Vector': [0.0, 0.0, 0.0]}, 'post_processing': {'chamfer': {'edge_selector': 'top_edges', 'distance': 1.0}}, 'description': {'name': 'Top_Edge_Chamfer', 'shape': 'Edge Chamfer', 'length': 44.0, 'width': 44.0, 'height': 1.0}} is not valid under any of the given schemas; part_5: No geometry defined (need sketch, revolve_profile, or hole_feature)",
-        "last_attempt_at": "2026-03-20T07:03:07.910577+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "power_transmission/helical_gear_lh",
@@ -7856,10 +7746,10 @@
       "relative_json_path": "templates/power_transmission/spline_shaft.json",
       "relative_step_path": "outputs/step/templates/power_transmission/spline_shaft.step",
       "step_url": "/outputs/step/templates/power_transmission/spline_shaft.step",
-      "thumbnail_url": "/outputs/previews/templates/power_transmission/spline_shaft.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "b43cbb3723a2ee4253796b50df7dbace3a37f7c5a9bcf44026e5d26435678c90",
+      "thumbnail_url": "/outputs/previews/templates/power_transmission/spline_shaft.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:56:07.276721+00:00",
+      "checksum": "05a9b823b5abf28420a557a73329f969fddfacb7ae78b8fc57608d99841b659a",
       "description": "",
       "editable_parameters": {
         "shaft_diameter": 25,
@@ -7873,11 +7763,7 @@
         "bearing_journal_diameter": 20,
         "bearing_journal_length": 25
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_4': {'coordinate_system': {'Euler Angles': [90.0, 0.0, 0.0], 'Translation Vector': [0.0, 0.0, 0.0]}, 'post_processing': {'chamfer': {'edge_selector': 'all_edges', 'distance': 0.5}}, 'description': {'name': 'Shaft_End_Chamfers', 'shape': 'Edge Chamfers', 'length': 25.0, 'width': 25.0, 'height': 0.5}} is not valid under any of the given schemas; part_4: No geometry defined (need sketch, revolve_profile, or hole_feature)",
-        "last_attempt_at": "2026-03-20T07:03:07.913198+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "power_transmission/splined_hub",
@@ -8171,10 +8057,10 @@
       "relative_json_path": "templates/tooling/drill_jig_bushing_carrier.json",
       "relative_step_path": "outputs/step/templates/tooling/drill_jig_bushing_carrier.step",
       "step_url": "/outputs/step/templates/tooling/drill_jig_bushing_carrier.step",
-      "thumbnail_url": "/outputs/previews/templates/tooling/drill_jig_bushing_carrier.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "7bb5f9e1be8510805c746c8bc18ef8dba93d2506428423611eb7f5605c75b4ed",
+      "thumbnail_url": "/outputs/previews/templates/tooling/drill_jig_bushing_carrier.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:56:08.845761+00:00",
+      "checksum": "2018bc81ed5441fde0d6d504e78117185688c49ac3b2e513829a2b8728b49ca2",
       "description": "",
       "editable_parameters": {
         "plate_length": 150,
@@ -8190,11 +8076,7 @@
         "clamp_slot_width": 12,
         "clamp_slot_length": 30
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_4 -> hole_feature': 'position' is a required property",
-        "last_attempt_at": "2026-03-20T07:03:07.926993+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "tooling/index_plunger_knob",
@@ -8230,10 +8112,10 @@
       "relative_json_path": "templates/tooling/indexing_plate.json",
       "relative_step_path": "outputs/step/templates/tooling/indexing_plate.step",
       "step_url": "/outputs/step/templates/tooling/indexing_plate.step",
-      "thumbnail_url": "/outputs/previews/templates/tooling/indexing_plate.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "d58093f39cfe52681264ecc4ee36f4390921038829a8002e27221c212eaa787a",
+      "thumbnail_url": "/outputs/previews/templates/tooling/indexing_plate.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:56:11.255234+00:00",
+      "checksum": "771f4b6a9546504af563af68d6e6aabfa9e620f60cc3cd3346f726a9a8351082",
       "description": "",
       "editable_parameters": {
         "plate_diameter": 200,
@@ -8253,11 +8135,7 @@
         "keyway_width": 8,
         "keyway_depth": 4
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_4 -> hole_feature': 'position' is a required property",
-        "last_attempt_at": "2026-03-20T07:03:07.935358+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "tooling/locating_pin_diamond",
@@ -8293,10 +8171,10 @@
       "relative_json_path": "templates/tooling/plummer_block_housing.json",
       "relative_step_path": "outputs/step/templates/tooling/plummer_block_housing.step",
       "step_url": "/outputs/step/templates/tooling/plummer_block_housing.step",
-      "thumbnail_url": "/outputs/previews/templates/tooling/plummer_block_housing.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "a52f2295ca66e059839798f8b1f94f4031f6fb08ce8f46395a9eb6f77ae3d812",
+      "thumbnail_url": "/outputs/previews/templates/tooling/plummer_block_housing.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:56:12.875265+00:00",
+      "checksum": "d83f286168b159ff7eb75ff1c11fc13931340be1bffbb6d6e20995a62e7fe670",
       "description": "",
       "editable_parameters": {
         "bearing_bore": 50,
@@ -8312,11 +8190,7 @@
         "cap_bolt_diameter": 12,
         "oil_hole_diameter": 6
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_7': {'coordinate_system': {'Euler Angles': [0.0, 0.0, 0.0], 'Translation Vector': [0.0, 0.0, 0.0]}, 'post_processing': {'fillet': {'edge_selector': 'bottom_edges', 'radius': 5.0}}, 'description': {'name': 'Base_Fillets', 'shape': 'Fillet Transitions', 'length': 160.0, 'width': 52.0, 'height': 5.0}} is not valid under any of the given schemas; part_7: No geometry defined (need sketch, revolve_profile, or hole_feature)",
-        "last_attempt_at": "2026-03-20T07:03:07.943904+00:00"
-      }
+      "error": null
     },
     {
       "template_id": "tooling/strap_clamp_point",
@@ -8376,8 +8250,8 @@
       "step_url": "/outputs/step/templates/tooling/toggle_clamp_handle.step",
       "thumbnail_url": "/outputs/previews/templates/tooling/toggle_clamp_handle.svg",
       "build_status": "ready",
-      "last_built_at": "2026-03-20T06:52:42.468805+00:00",
-      "checksum": "583481b41ac6af4da373511ee4a17f0cf31f3c0e94c7a19a98064be3431471fd",
+      "last_built_at": "2026-12-13T09:56:14.293339+00:00",
+      "checksum": "c10da38c804ebc1c2205ec99ff9b81f0468f8a73859779b85edd1c0be710929e",
       "description": "",
       "editable_parameters": {
         "arm_length": 110.0,
@@ -8398,10 +8272,10 @@
       "relative_json_path": "templates/tooling/vise_jaw.json",
       "relative_step_path": "outputs/step/templates/tooling/vise_jaw.step",
       "step_url": "/outputs/step/templates/tooling/vise_jaw.step",
-      "thumbnail_url": "/outputs/previews/templates/tooling/vise_jaw.png",
-      "build_status": "failed",
-      "last_built_at": null,
-      "checksum": "e87fcc305ccecd198398d2483a69d92d44dcb28febdf1ff5fd0b61c40dc70bff",
+      "thumbnail_url": "/outputs/previews/templates/tooling/vise_jaw.svg",
+      "build_status": "ready",
+      "last_built_at": "2026-12-13T09:56:15.933568+00:00",
+      "checksum": "ade23c7984eac5c9fac7066f2a5f49df91ed2ebca6a5a23d78356e2ed6fd2866",
       "description": "",
       "editable_parameters": {
         "jaw_length": 100,
@@ -8417,11 +8291,7 @@
         "serration_count": 10,
         "serration_depth": 0.5
       },
-      "error": {
-        "stage": "validation",
-        "message": "Schema violation at 'parts -> part_5 -> hole_feature': 'position' is a required property",
-        "last_attempt_at": "2026-03-20T07:03:07.952697+00:00"
-      }
+      "error": null
     }
   ]
 }

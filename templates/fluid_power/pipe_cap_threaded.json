@@ -13,22 +13,156 @@
   "_engineering_note": "Threaded pipe cap seals open pipe end. Internal thread (NPT or BSPT). Rounded dome resists pressure. Hex exterior for wrench tightening. Galvanised steel or brass.",
   "parts": {
     "part_1": {
-      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
-      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 27.0, "Y": 27.0}}}},
-      "extrusion": {"extrude_depth_towards_normal": 18.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
-      "description": {"name": "Hex Cap Body", "shape": "Square Prism (hex approx)", "length": 27.0, "width": 27.0, "height": 18.0}
+      "coordinate_system": {
+        "Euler Angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Translation Vector": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "sketch": {
+        "face_1": {
+          "loop_1": {
+            "polygon_1": {
+              "Center": [
+                0.0,
+                0.0
+              ],
+              "Sides": 6,
+              "Across Flats": 27.0
+            }
+          }
+        }
+      },
+      "extrusion": {
+        "extrude_depth_towards_normal": 18.0,
+        "extrude_depth_opposite_normal": 0.0,
+        "sketch_scale": 1.0,
+        "operation": "NewBodyFeatureOperation"
+      },
+      "description": {
+        "name": "Hex Cap Body",
+        "shape": "Hexagonal Prism",
+        "length": 27.0,
+        "width": 27.0,
+        "height": 18.0
+      }
     },
     "part_2": {
-      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-13.5, -13.5, 18.0]},
-      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 13.5}}}},
-      "extrusion": {"extrude_depth_towards_normal": 8.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 0.0, "operation": "JoinFeatureOperation"},
-      "description": {"name": "Dome Top", "shape": "Cone (dome)", "length": 27.0, "width": 27.0, "height": 8.0}
+      "coordinate_system": {
+        "Euler Angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Translation Vector": [
+          0.0,
+          0.0,
+          18.0
+        ]
+      },
+      "description": {
+        "name": "Dome Top",
+        "shape": "Cone (dome)",
+        "length": 27.0,
+        "width": 27.0,
+        "height": 8.0
+      },
+      "revolve_profile": {
+        "face_1": {
+          "loop_1": {
+            "line_1": {
+              "Start Point": [
+                0.0,
+                0.0
+              ],
+              "End Point": [
+                13.5,
+                0.0
+              ]
+            },
+            "line_2": {
+              "Start Point": [
+                13.5,
+                0.0
+              ],
+              "End Point": [
+                0.0,
+                8.0
+              ]
+            },
+            "line_3": {
+              "Start Point": [
+                0.0,
+                8.0
+              ],
+              "End Point": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "revolve": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "angle": 360,
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "operation": "JoinFeatureOperation"
+      }
     },
     "part_3": {
-      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [-10.65, -10.65, 4.0]},
-      "sketch": {"face_1": {"loop_1": {"circle_1": {"Center": [0.0, 0.0], "Radius": 10.65}}}},
-      "extrusion": {"extrude_depth_towards_normal": 14.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "CutFeatureOperation"},
-      "description": {"name": "Thread Bore", "shape": "Cylinder Cut (threaded)", "length": 21.3, "width": 21.3, "height": 14.0}
+      "coordinate_system": {
+        "Euler Angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Translation Vector": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "sketch": {
+        "face_1": {
+          "loop_1": {
+            "circle_1": {
+              "Center": [
+                0.0,
+                0.0
+              ],
+              "Radius": 10.65
+            }
+          }
+        }
+      },
+      "extrusion": {
+        "extrude_depth_towards_normal": 14.0,
+        "extrude_depth_opposite_normal": 0.0,
+        "sketch_scale": 1.0,
+        "operation": "CutFeatureOperation"
+      },
+      "description": {
+        "name": "Thread Bore",
+        "shape": "Cylinder Cut (threaded)",
+        "length": 21.3,
+        "width": 21.3,
+        "height": 14.0
+      }
     }
   }
 }

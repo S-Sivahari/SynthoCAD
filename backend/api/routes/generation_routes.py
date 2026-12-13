@@ -9,12 +9,11 @@ from core.main import SynthoCadPipeline
 from services.gemini_service import GeminiQuotaError
 from utils.logger import api_logger
 from utils.errors import PromptValidationError, JSONValidationError, CodeGenerationError, SynthoCadError
-from core import config
 
 
 bp = Blueprint('generation', __name__)
 prompt_validator = PromptValidator()
-pipeline = SynthoCadPipeline(rag_provider=config.get_rag_provider())
+pipeline = SynthoCadPipeline()
 
 
 @bp.route('/validate-prompt', methods=['POST'])

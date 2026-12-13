@@ -7,6 +7,7 @@ Three modes:
                       Saves images in outputs/previews/<stem>/ folder.
 """
 import os
+import re
 import math
 import cadquery as cq
 from pathlib import Path
@@ -190,6 +191,26 @@ def _compute_model_depth_range(all_edge_pts, view_dir):
 
 # ─── Plain render ─────────────────────────────────────────────────────────────
 
+def _fit_viewbox(svg_path: Path, margin: float = 10.0) -> None:
+    """Frame the drawing with a viewBox so browsers scale and centre it, never crop it."""
+    text = svg_path.read_text(encoding="utf-8")
+    transform = re.search(r'scale\(([-\d.e]+),\s*([-\d.e]+)\)\s*translate\(([-\d.e]+),\s*([-\d.e]+)\)', text)
+    points = [
+        tuple(map(float, pair))
+        for path in re.findall(r'<path d="([^"]*)"', text)
+        for pair in re.findall(r'[ML]\s*([-\d.e]+),([-\d.e]+)', path)
+    ]
+    if not transform or not points:
+        return
+    sx, sy, dx, dy = map(float, transform.groups())
+    xs = [(x + dx) * sx for x, _ in points]
+    ys = [(y + dy) * sy for _, y in points]
+    box = (min(xs) - margin, min(ys) - margin,
+           max(xs) - min(xs) + 2 * margin, max(ys) - min(ys) + 2 * margin)
+    text = re.sub(r'(<svg)(?: viewBox="[^"]*")?', lambda m: '<svg viewBox="%.1f %.1f %.1f %.1f"' % box, text, count=1)
+    svg_path.write_text(text, encoding="utf-8")
+
+
 def render(step_path: str, output_path: Optional[str] = None) -> str:
     """Render a STEP file to an SVG/PNG image (isometric view)."""
     step_path = Path(step_path).resolve()
@@ -212,6 +233,7 @@ def render(step_path: str, output_path: Optional[str] = None) -> str:
         "hiddenColor": (0, 100, 0),
         "showHidden": False,
     })
+    _fit_viewbox(svg_path)
 
     try:
         import cairosvg

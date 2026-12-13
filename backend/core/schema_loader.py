@@ -208,6 +208,16 @@ COORDINATES:
 - Both "sketch" and "revolve_profile" are nested as face_1 -> loop_1 -> line_1, line_2, ... Never put a loop directly inside them: "revolve_profile": {"face_1": {"loop_1": {"line_1": {"Start Point": [0, 0], "End Point": [10, 0]}}}}
 - revolve_profile + revolve: profile points are [radius, height] pairs; height runs along +Z. Draw the closed half cross-section on the positive-radius side, with axis [0,0,1] and origin [0,0,0].
 - hole_feature: a cylinder at position [x, y] that cuts from the Translation Vector towards +Z for "depth" mm.
+- Euler Angles [90, 0, 0]: sketch X -> +X, sketch Y -> +Z, and the extrusion goes towards -Y. A depth D starting at Translation Vector Y = D fills y = 0 to y = D (the Y offset must equal the extrusion depth).
+- Euler Angles [0, 90, 0]: sketch X -> -Z, sketch Y -> +Y, and the extrusion goes towards +X.
+- Stack round parts (stepped shafts, pins, hubs) along +Z with Euler Angles [0, 0, 0], unless another direction is requested: each section's Translation Vector Z is the total length of the sections before it.
+- A boss or pin H mm tall on a plate T mm thick is measured from the plate's top face: Translation Vector Z = T, depth = H, unless the prompt gives a total height.
+- A groove around a round part is never a separate sideways cut. Make the whole part ONE revolve whose [radius, height] outline includes the groove. Outer radius R, bore radius B (0 if solid), length W, groove from height P to Q with floor radius F:
+  (B,0) (R,0) (R,P) (F,P) (F,Q) (R,Q) (R,W) (B,W).
+- Build L, U, T and similar constant sections as ONE outline extruded along the part, rather than as separate rotated plates. Go around the outline once, without repeating a point. With Euler Angles [90, 0, 0], Translation Vector [0, D, 0] and extrusion depth D, for overall width W, height H and wall T:
+  L section: (0,0) (W,0) (W,T) (T,T) (T,H) (0,H).
+  U section, open at the top: (0,0) (W,0) (W,H) (W-T,H) (W-T,T) (T,T) (T,H) (0,H).
+- Regular polygons (hex nuts, bolt heads) use one "polygon_1" in their loop: {"Center": [0, 0], "Sides": 6, "Across Flats": 13}. Never compute the corners yourself.
 - For features on side walls (for example holes through a vertical bracket leg), set Euler Angles so the extrusion direction is normal to that wall, and work out the Translation Vector so the tool passes fully through the material.
 
 STRUCTURE:
@@ -215,6 +225,8 @@ STRUCTURE:
 - Each part has exactly one of: sketch + extrusion, revolve_profile + revolve, or hole_feature.
 - "operation" goes inside "extrusion" or "revolve", never directly on the part.
 - part_1 uses NewBodyFeatureOperation. Later parts use JoinFeatureOperation, CutFeatureOperation or IntersectFeatureOperation.
+- Every cut must overlap existing material. Before writing a cut, check the X, Y and Z range of the material it should remove.
+- Through holes must span the full thickness of the material at that spot.
 - Joined parts must touch or overlap so the result is one solid.
 - The overall bounding box must match the requested outer dimensions exactly.
 """

@@ -38,6 +38,37 @@ def _in_sketch_plane(vector):
     return [x, z if abs(z) > 1e-9 else y, 0.0]
 
 
+def _follow_outline(items: list) -> list:
+    """Order lines and arcs so each one starts where the previous one ended.
+
+    Edges may be numbered per kind (line_1, line_2, arc_1, line_3), so the numbers
+    alone do not give the drawing order. If the edges do not form one connected
+    chain, the numbered order is returned unchanged.
+    """
+    if len(items) < 2 or any(kind == "circle" for _, kind, _ in items):
+        return items
+
+    def meets(a, b):
+        return math.dist(_vec(a, 2), _vec(b, 2)) < 1e-4
+
+    chain, remaining = [items[0]], items[1:]
+    while remaining:
+        end = chain[-1][2]["End Point"]
+        following = next((i for i in remaining if meets(i[2]["Start Point"], end)), None)
+        if following:
+            chain.append(following)
+        else:
+            following = next((i for i in remaining if meets(i[2]["End Point"], end)), None)
+            if not following:
+                return items
+            number, kind, edge = following
+            chain.append((number, kind, {
+                **edge, "Start Point": edge["End Point"], "End Point": edge["Start Point"],
+            }))
+        remaining.remove(following)
+    return chain
+
+
 class CadQueryGenerator:
     def __init__(self, json_data, output_name: Optional[str] = None):
         if isinstance(json_data, str):
@@ -102,17 +133,24 @@ class CadQueryGenerator:
 
     def generate_profile(self, loop_data, scale):
         """Draw one sketch loop on the current workplane."""
+        for key, polygon in loop_data.items():
+            if key.startswith("polygon_"):
+                self.generate_polygon(polygon, scale)
+                return
+
         items = []
         for key in loop_data:
             for kind in ("line", "arc", "circle"):
                 if key.startswith(f"{kind}_"):
                     items.append((int(key.split("_")[1]), kind, loop_data[key]))
         items.sort(key=lambda x: x[0])
+        items = _follow_outline(items)
 
         def point(values):
             x, y = _vec(values, 2)
             return x * scale, y * scale
 
+        position = None
         for idx, (_, item_type, item_data) in enumerate(items):
             if item_type == "circle":
                 cx, cy = point(item_data["Center"])
@@ -123,16 +161,28 @@ class CadQueryGenerator:
             if idx == 0:
                 sx, sy = point(item_data["Start Point"])
                 self.add_line(f"wp = wp.moveTo({sx}, {sy})")
+                position = (sx, sy)
 
             ex, ey = point(item_data["End Point"])
             if item_type == "line":
+                if math.dist(position, (ex, ey)) < 1e-6:
+                    continue  # a zero-length line cannot be built
                 self.add_line(f"wp = wp.lineTo({ex}, {ey})")
             else:
                 mx, my = point(item_data["Mid Point"])
                 self.add_line(f"wp = wp.threePointArc(({mx}, {my}), ({ex}, {ey}))")
+            position = (ex, ey)
 
         if items and not any(t == "circle" for _, t, _ in items):
             self.add_line("wp = wp.close()")
+
+    def generate_polygon(self, polygon, scale):
+        """Draw a regular polygon (hex nuts, bolt heads) from its size across flats."""
+        sides = int(polygon["Sides"])
+        cx, cy = (v * scale for v in _vec(polygon["Center"], 2))
+        # CadQuery wants the corner-to-corner (circumscribed) diameter.
+        diameter = _num(polygon["Across Flats"]) * scale / math.cos(math.pi / sides)
+        self.add_line(f"wp = wp.center({cx}, {cy}).polygon({sides}, {diameter}).center({-cx}, {-cy})")
 
     def generate_loops(self, faces_data, scale):
         faces = sorted(faces_data.items(), key=lambda x: int(x[0].split("_")[1]))
@@ -141,11 +191,12 @@ class CadQueryGenerator:
             for _, loop_data in loops:
                 self.generate_profile(loop_data, scale)
 
-    def start_workplane(self, plane, euler, trans):
-        self.add_line(f"wp = cq.Workplane('{plane}').transformed(")
+    def start_workplane(self, euler, trans, offset=0.0):
+        """Open a workplane, optionally shifted by *offset* along its own normal."""
+        self.add_line(f"wp = cq.Workplane('XY').transformed(")
         self.add_line(f"    offset=({trans[0]}, {trans[1]}, {trans[2]}),")
         self.add_line(f"    rotate=({euler[0]}, {euler[1]}, {euler[2]})")
-        self.add_line(")")
+        self.add_line(f").transformed(offset=(0, 0, {offset}))" if offset else ")")
 
     def combine(self, part_num, operation, result_var):
         if part_num == "1":
@@ -168,7 +219,8 @@ class CadQueryGenerator:
         depth_opposite = _num(extrusion.get("extrude_depth_opposite_normal", 0))
         draft_angle = _num(extrusion.get("draft_angle") or 0)
 
-        self.start_workplane("XY", euler, trans)
+        # A two-sided extrusion starts below the sketch, measured along the sketch normal.
+        self.start_workplane(euler, trans, offset=-depth_opposite)
         self.generate_loops(part["sketch"], scale)
 
         total_depth = depth_normal + depth_opposite
@@ -176,9 +228,6 @@ class CadQueryGenerator:
             self.add_line(f"wp = wp.extrude({total_depth}, taper={draft_angle})")
         else:
             self.add_line(f"wp = wp.extrude({total_depth})")
-
-        if depth_opposite > 0:
-            self.add_line(f"wp = wp.translate((0, 0, -{depth_opposite}))")
 
         if "pattern" in part:
             self.generate_pattern(part["pattern"], "wp")
@@ -193,7 +242,10 @@ class CadQueryGenerator:
         direction = _in_sketch_plane(revolve["axis"])
         axis_end = [o + d for o, d in zip(origin, direction)]
 
-        self.start_workplane("XZ", euler, trans)
+        # Place the part first, then stand the sketch upright (X, Z) inside it, so the
+        # Translation Vector means the same as for every other part.
+        self.start_workplane(euler, trans)
+        self.add_line("wp = wp.transformed(rotate=(90, 0, 0))")
         self.generate_loops(part["revolve_profile"], 1.0)
 
         self.add_line(
@@ -214,24 +266,28 @@ class CadQueryGenerator:
         depth = _num(hole["depth"])
         px, py = _vec(hole["position"], 2)
 
-        self.start_workplane("XY", euler, trans)
+        self.start_workplane(euler, trans)
 
         radius = diameter / 2
         self.add_line(f"wp = wp.moveTo({px}, {py}).circle({radius}).extrude({depth})")
 
+        # The hole runs from the Translation Vector along the part's normal, so its
+        # open end (where a screw head sits) is at "depth".
+        frame = (f"cq.Workplane('XY').transformed(offset=({trans[0]}, {trans[1]}, {trans[2]}), "
+                 f"rotate=({euler[0]}, {euler[1]}, {euler[2]}))")
+
         if hole_type == "Counterbore" and "counterbore_diameter" in hole:
             cb_radius = _num(hole["counterbore_diameter"]) / 2
-            cb_depth = _num(hole["counterbore_depth"])
-            self.add_line(f"cb = cq.Workplane('XY').transformed(offset=({trans[0]}, {trans[1]}, {trans[2] + depth - cb_depth}))")
-            self.add_line(f"cb = cb.moveTo({px}, {py}).circle({cb_radius}).extrude({cb_depth})")
-            self.add_line("wp = wp.union(cb)")
+            cb_depth = _num(hole.get("counterbore_depth", diameter / 2))
+            self.add_line(f"cb = {frame}.transformed(offset=({px}, {py}, {depth - cb_depth}))")
+            self.add_line(f"wp = wp.union(cb.circle({cb_radius}).extrude({cb_depth}))")
 
-        elif hole_type == "Countersink" and "countersink_angle" in hole:
+        elif hole_type == "Countersink":
+            # A cone twice the hole diameter at the surface, narrowing to the hole.
             cs_angle = _num(hole.get("countersink_angle", 82))
-            cs_depth = diameter / (2 * math.tan(math.radians(cs_angle / 2)))
-            cs_radius = diameter / 2
-            self.add_line(f"cs = cq.Workplane('XY').transformed(offset=({trans[0]}, {trans[1]}, {trans[2] + depth}))")
-            self.add_line(f"cs = cs.moveTo({px}, {py}).circle({cs_radius * 2}).extrude({cs_depth}, taper={-cs_angle/2})")
+            cs_depth = radius / math.tan(math.radians(cs_angle / 2))
+            self.add_line(f"cs = {frame}.transformed(offset=({px}, {py}, {depth - cs_depth}))")
+            self.add_line(f"cs = cs.circle({radius}).workplane(offset={cs_depth}).circle({diameter}).loft()")
             self.add_line("wp = wp.union(cs)")
 
         if "pattern" in part:

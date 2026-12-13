@@ -12,22 +12,223 @@
   "_engineering_note": "Sheet metal enclosure side wall. 90-degree lip bends on all four edges form flange for jointing to adjacent panels. 2mm mild steel, zinc-plated or powder-coated. IP54 rated when sealed with gasket.",
   "parts": {
     "part_1": {
-      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
-      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 300.0, "Y": 200.0}}}},
-      "extrusion": {"extrude_depth_towards_normal": 2.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
-      "description": {"name": "Main Panel", "shape": "Flat Sheet", "length": 300.0, "width": 200.0, "height": 2.0}
+      "coordinate_system": {
+        "Euler Angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Translation Vector": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "sketch": {
+        "face_1": {
+          "loop_1": {
+            "line_1": {
+              "Start Point": [
+                0,
+                0
+              ],
+              "End Point": [
+                300.0,
+                0
+              ]
+            },
+            "line_2": {
+              "Start Point": [
+                300.0,
+                0
+              ],
+              "End Point": [
+                300.0,
+                200.0
+              ]
+            },
+            "line_3": {
+              "Start Point": [
+                300.0,
+                200.0
+              ],
+              "End Point": [
+                0,
+                200.0
+              ]
+            },
+            "line_4": {
+              "Start Point": [
+                0,
+                200.0
+              ],
+              "End Point": [
+                0,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "extrusion": {
+        "extrude_depth_towards_normal": 2.0,
+        "extrude_depth_opposite_normal": 0.0,
+        "sketch_scale": 1.0,
+        "operation": "NewBodyFeatureOperation"
+      },
+      "description": {
+        "name": "Main Panel",
+        "shape": "Flat Sheet",
+        "length": 300.0,
+        "width": 200.0,
+        "height": 2.0
+      }
     },
     "part_2": {
-      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 2.0]},
-      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 300.0, "Y": 15.0}}}},
-      "extrusion": {"extrude_depth_towards_normal": 15.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
-      "description": {"name": "Bottom Lip Flange", "shape": "Bent Flange Strip", "length": 300.0, "width": 15.0, "height": 15.0}
+      "coordinate_system": {
+        "Euler Angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Translation Vector": [
+          0.0,
+          0.0,
+          2.0
+        ]
+      },
+      "sketch": {
+        "face_1": {
+          "loop_1": {
+            "line_1": {
+              "Start Point": [
+                0,
+                0
+              ],
+              "End Point": [
+                300.0,
+                0
+              ]
+            },
+            "line_2": {
+              "Start Point": [
+                300.0,
+                0
+              ],
+              "End Point": [
+                300.0,
+                15.0
+              ]
+            },
+            "line_3": {
+              "Start Point": [
+                300.0,
+                15.0
+              ],
+              "End Point": [
+                0,
+                15.0
+              ]
+            },
+            "line_4": {
+              "Start Point": [
+                0,
+                15.0
+              ],
+              "End Point": [
+                0,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "extrusion": {
+        "extrude_depth_towards_normal": 15.0,
+        "extrude_depth_opposite_normal": 0.0,
+        "sketch_scale": 1.0,
+        "operation": "JoinFeatureOperation"
+      },
+      "description": {
+        "name": "Bottom Lip Flange",
+        "shape": "Bent Flange Strip",
+        "length": 300.0,
+        "width": 15.0,
+        "height": 15.0
+      }
     },
     "part_3": {
-      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 185.0, 2.0]},
-      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 300.0, "Y": 15.0}}}},
-      "extrusion": {"extrude_depth_towards_normal": 15.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
-      "description": {"name": "Top Lip Flange", "shape": "Bent Flange Strip", "length": 300.0, "width": 15.0, "height": 15.0}
+      "coordinate_system": {
+        "Euler Angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Translation Vector": [
+          0.0,
+          185.0,
+          2.0
+        ]
+      },
+      "sketch": {
+        "face_1": {
+          "loop_1": {
+            "line_1": {
+              "Start Point": [
+                0,
+                0
+              ],
+              "End Point": [
+                300.0,
+                0
+              ]
+            },
+            "line_2": {
+              "Start Point": [
+                300.0,
+                0
+              ],
+              "End Point": [
+                300.0,
+                15.0
+              ]
+            },
+            "line_3": {
+              "Start Point": [
+                300.0,
+                15.0
+              ],
+              "End Point": [
+                0,
+                15.0
+              ]
+            },
+            "line_4": {
+              "Start Point": [
+                0,
+                15.0
+              ],
+              "End Point": [
+                0,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "extrusion": {
+        "extrude_depth_towards_normal": 15.0,
+        "extrude_depth_opposite_normal": 0.0,
+        "sketch_scale": 1.0,
+        "operation": "JoinFeatureOperation"
+      },
+      "description": {
+        "name": "Top Lip Flange",
+        "shape": "Bent Flange Strip",
+        "length": 300.0,
+        "width": 15.0,
+        "height": 15.0
+      }
     }
   }
 }

@@ -13,7 +13,7 @@ const stepViewer = (() => {
     let animFrameId = null;
     let currentMeshes = [];
     let gridHelper = null;
-    let gridBaseY = 0;
+    let gridBaseZ = 0;
     let _fitCenter = null;
     let _fitDistance = 300;
     let _fitUp = 120;
@@ -94,6 +94,7 @@ const stepViewer = (() => {
 
         // Large grid + camera-follow gives an "infinite" ground-plane effect.
         gridHelper = new THREE.GridHelper(6000, 1200, 0x2a2a2a, 0x2a2a2a);
+        gridHelper.rotation.x = Math.PI / 2;   // lie in the XY plane: STEP models are Z-up
         scene.add(gridHelper);
 
         // Lighting
@@ -101,22 +102,26 @@ const stepViewer = (() => {
         scene.add(ambient);
 
         const hemi = new THREE.HemisphereLight(0xffffff, 0x333344, 0.5);
+        hemi.position.set(0, 0, 1);
         scene.add(hemi);
 
         const dirA = new THREE.DirectionalLight(0xffffff, 0.9);
-        dirA.position.set(80, 120, 60);
+        dirA.position.set(80, -60, 120);
         dirA.castShadow = true;
         scene.add(dirA);
 
         const dirB = new THREE.DirectionalLight(0xaabbff, 0.35);
-        dirB.position.set(-60, -40, -80);
+        dirB.position.set(-60, 80, -40);
         scene.add(dirB);
 
         // Camera — orthographic (CAD-style): a part keeps the same on-screen size no
         // matter how near or far it is, so moving parts never looks like resizing them.
         // Zooming changes camera.zoom (handled by OrbitControls) instead of distance.
         camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -50000, 50000);
-        camera.position.set(200, 150, 200);
+        // Z is up, as in the STEP file and the edit engine ("top" is +Z, "front" is -Y).
+        // Must be set before OrbitControls is created, which reads it once.
+        camera.up.set(0, 0, 1);
+        camera.position.set(200, -200, 150);
         _applyFrustum();
 
         // OrbitControls — loaded via CDN addons
@@ -253,7 +258,7 @@ const stepViewer = (() => {
             model.pivot.position.set(
                 existing.max.x + gap + size.x / 2,
                 existing.min.y + size.y / 2,
-                existing.max.z - size.z / 2
+                existing.min.z + size.z / 2
             );
         }
 
@@ -518,8 +523,8 @@ const stepViewer = (() => {
         // Anchor to orbit target (model focus) so zooming does not make the model look like it is floating.
         const anchor = controls.target;
         gridHelper.position.x = Math.round(anchor.x / GRID_STEP) * GRID_STEP;
-        gridHelper.position.z = Math.round(anchor.z / GRID_STEP) * GRID_STEP;
-        gridHelper.position.y = gridBaseY;
+        gridHelper.position.y = Math.round(anchor.y / GRID_STEP) * GRID_STEP;
+        gridHelper.position.z = gridBaseZ;
     }
 
     function _resize() {
@@ -817,7 +822,7 @@ const stepViewer = (() => {
         box.getSize(size);
 
         // Place the infinite grid just below the model to avoid visual overlap.
-        gridBaseY = box.min.y - 0.1;
+        gridBaseZ = box.min.z - 0.1;
 
         const maxDim = Math.max(size.x, size.y, size.z, 1e-3);
         // Same framing the old 45° perspective view gave: ~1.8× the largest dimension.
@@ -828,8 +833,8 @@ const stepViewer = (() => {
         _fitCenter = center.clone();
 
         camera.position.copy(center);
-        camera.position.z += camDist;
-        camera.position.y += camDist * 0.4;
+        camera.position.y -= camDist;
+        camera.position.z += camDist * 0.4;
         camera.position.x += camDist * 0.3;
         // Generous clip range (negative near is valid for orthographic) so a part
         // dragged toward the viewer is never cut off.
@@ -851,26 +856,26 @@ const stepViewer = (() => {
 
         switch ((viewName || '').toLowerCase()) {
             case 'top':
-                camera.position.set(center.x, center.y + d, center.z);
+                camera.position.set(center.x, center.y, center.z + d);
                 break;
             case 'bottom':
-                camera.position.set(center.x, center.y - d, center.z);
+                camera.position.set(center.x, center.y, center.z - d);
                 break;
             case 'front':
-                camera.position.set(center.x, center.y + up, center.z + d);
+                camera.position.set(center.x, center.y - d, center.z + up);
                 break;
             case 'back':
-                camera.position.set(center.x, center.y + up, center.z - d);
+                camera.position.set(center.x, center.y + d, center.z + up);
                 break;
             case 'left':
-                camera.position.set(center.x - d, center.y + up, center.z);
+                camera.position.set(center.x - d, center.y, center.z + up);
                 break;
             case 'right':
-                camera.position.set(center.x + d, center.y + up, center.z);
+                camera.position.set(center.x + d, center.y, center.z + up);
                 break;
             case 'isometric':
             default:
-                camera.position.set(center.x + d * 0.85, center.y + d * 0.7, center.z + d * 0.85);
+                camera.position.set(center.x + d * 0.85, center.y - d * 0.85, center.z + d * 0.7);
                 break;
         }
 

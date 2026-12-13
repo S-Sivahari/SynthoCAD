@@ -14,21 +14,9 @@ const state = {
     templateScaleFactor: 1.0,
 
     // Unified template system
-    allTemplates: [],              // All templates (generation + prebuilt)
-    currentTemplates: [],          // Currently displayed templates
-    templateMode: 'prebuilt',      // prebuilt-only in unified toolkit
+    currentTemplates: [],          // every template in the catalog
     selectedCategory: '',
     selectedTemplateId: '',
-    selectedPromptCategory: '',
-    selectedPromptTemplateId: '',
-    selectedPromptTemplate: null,
-    selectedEditCategory: '',
-    selectedEditTemplateId: '',
-    promptTemplates: [],
-    editTemplates: [],
-
-    // Legacy - keep for backward compatibility during transition
-    templates: [],
 
     // Workflow phase (replaces mode system)
     workflowPhase: 'initial',      // 'initial' | 'generated' | 'editing'
@@ -69,12 +57,6 @@ const DOM = {
     promptInput: () => document.getElementById('prompt-input'),
     generateBtn: () => document.getElementById('smart-action-btn') || document.getElementById('generate-btn'),
     errorMessage: () => document.getElementById('error-message'),
-    promptTemplateTree: () => document.getElementById('template-tree') || document.getElementById('prompt-template-tree'),
-    promptTemplateGrid: () => document.getElementById('template-grid') || document.getElementById('prompt-template-grid'),
-    promptTemplateSummary: () => document.getElementById('template-summary') || document.getElementById('prompt-template-summary'),
-    editTemplateTree: () => document.getElementById('template-tree') || document.getElementById('edit-template-tree'),
-    editTemplateGrid: () => document.getElementById('template-grid') || document.getElementById('edit-template-grid'),
-    editTemplateSummary: () => document.getElementById('template-summary') || document.getElementById('edit-template-summary'),
     regenerateBtn: () => document.getElementById('regenerate-btn'),
     loadingOverlay: () => document.getElementById('loading-overlay'),
     loadingMessage: () => document.getElementById('loading-message'),
@@ -308,10 +290,6 @@ function setupEventListeners() {
     updateSmartActionButton();
 
     // Template mode internal tabs
-    const genBtn = document.getElementById('template-mode-generation-btn');
-    const prebuiltBtn = document.getElementById('template-mode-prebuilt-btn');
-    if (genBtn) genBtn.addEventListener('click', () => switchTemplateMode('generation'));
-    if (prebuiltBtn) prebuiltBtn.addEventListener('click', () => switchTemplateMode('prebuilt'));
 
     // Unified template category tree
     const templateTree = document.getElementById('template-tree');
@@ -758,8 +736,26 @@ async function loadParameters() {
 }
 
 async function loadUnifiedTemplateToolkit() {
-    await loadEditTemplateToolkit();
-    switchTemplateMode('prebuilt');
+    try {
+        const response = await api.getTemplateCatalog();
+        state.currentTemplates = (response?.catalog?.templates || []).map(_normalizeEditTemplate);
+    } catch (error) {
+        console.error('Failed to load templates:', error);
+        document.getElementById('template-summary').textContent = 'Templates unavailable';
+        document.getElementById('template-tree').innerHTML = '';
+        document.getElementById('template-grid').innerHTML =
+            '<p class="template-empty">Could not load templates from the server.</p>';
+        return;
+    }
+
+    const ready = state.currentTemplates.filter(t => t.buildStatus === 'ready').length;
+    document.getElementById('template-summary').textContent =
+        `${ready}/${state.currentTemplates.length} models ready`;
+    state.selectedCategory = state.currentTemplates
+        .map(t => t.categoryText).filter(Boolean)
+        .sort((a, b) => a.localeCompare(b))[0] || '';
+    _renderUnifiedTemplateCategoryTree();
+    _renderUnifiedTemplateGrid();
 }
 
 function _formatTemplateLabel(value) {
@@ -874,37 +870,6 @@ function _renderUnifiedTemplateGrid() {
         card.appendChild(meta);
         gridEl.appendChild(card);
     });
-}
-
-function switchTemplateMode(mode) {
-    const normalizedMode = 'prebuilt';
-    state.templateMode = normalizedMode;
-    state.currentTemplates = state.editTemplates || [];
-
-    const genBtn = document.getElementById('template-mode-generation-btn');
-    const prebuiltBtn = document.getElementById('template-mode-prebuilt-btn');
-    if (genBtn) genBtn.classList.toggle('active', normalizedMode === 'generation');
-    if (prebuiltBtn) prebuiltBtn.classList.toggle('active', normalizedMode === 'prebuilt');
-
-    const summaryEl = document.getElementById('template-summary');
-    const readyCount = state.currentTemplates.filter(t => t.buildStatus === 'ready').length;
-    if (summaryEl) summaryEl.textContent = `${readyCount}/${state.currentTemplates.length} models ready`;
-
-    const categories = [...new Set(
-        state.currentTemplates
-            .map(t => t.categoryText)
-            .filter(Boolean)
-    )].sort((a, b) => a.localeCompare(b));
-
-    if (!categories.includes(state.selectedCategory)) {
-        state.selectedCategory = categories[0] || '';
-    }
-    if (state.selectedTemplateId && !state.currentTemplates.some(t => t.templateId === state.selectedTemplateId)) {
-        state.selectedTemplateId = '';
-    }
-
-    _renderUnifiedTemplateCategoryTree();
-    _renderUnifiedTemplateGrid();
 }
 
 function handleTemplateCategorySelect(categoryPath) {
@@ -1682,187 +1647,6 @@ function _injectPointContext(prompt) {
 // ========================================
 // Templates
 // ========================================
-async function loadPromptTemplateToolkit() {
-    const treeEl = DOM.promptTemplateTree();
-    const gridEl = DOM.promptTemplateGrid();
-    const summaryEl = DOM.promptTemplateSummary();
-    if (!treeEl || !gridEl || !summaryEl) return;
-
-    try {
-        const response = await api.getTemplateCatalog('prompt');
-        const catalogTemplates = response?.catalog?.templates || [];
-
-        state.promptTemplates = catalogTemplates.map(_normalizeEditTemplate);
-        state.templates = state.promptTemplates;
-
-        if (state.promptTemplates.length === 0) {
-            const fallback = await api.getTemplates();
-            state.promptTemplates = fallback.map(_normalizeEditTemplate);
-            state.templates = state.promptTemplates;
-        }
-
-        const categories = [...new Set(
-            state.promptTemplates
-                .map(t => t.categoryText)
-                .filter(Boolean)
-        )].sort((a, b) => a.localeCompare(b));
-
-        state.selectedPromptCategory = categories[0] || '';
-
-        const readyCount = state.promptTemplates.filter(t => t.buildStatus === 'ready').length;
-        summaryEl.textContent = `${readyCount}/${state.promptTemplates.length} ready`;
-
-        renderPromptTemplateCategoryTree();
-        renderPromptTemplateGrid();
-    } catch (error) {
-        console.error('Failed to load prompt template toolkit:', error);
-        summaryEl.textContent = 'Templates unavailable';
-        treeEl.innerHTML = '<p class="edit-template-empty">Could not load template categories.</p>';
-        gridEl.innerHTML = '<p class="edit-template-empty">Could not load templates from backend.</p>';
-    }
-}
-
-function renderPromptTemplateCategoryTree() {
-    const treeEl = DOM.promptTemplateTree();
-    if (!treeEl) return;
-
-    if (!state.promptTemplates.length) {
-        treeEl.innerHTML = '<p class="edit-template-empty">No template categories found.</p>';
-        return;
-    }
-
-    const categories = [...new Set(
-        state.promptTemplates
-            .map(t => t.categoryText)
-            .filter(Boolean)
-    )].sort((a, b) => a.localeCompare(b));
-
-    treeEl.innerHTML = '';
-
-    categories.forEach((category) => {
-        const depth = category.split('/').length - 1;
-        const button = document.createElement('button');
-        button.className = `edit-template-category${state.selectedPromptCategory === category ? ' active' : ''}`;
-        button.style.paddingLeft = `${8 + depth * 14}px`;
-        button.dataset.categoryPath = category;
-        button.textContent = category.split('/').pop() || category;
-        button.title = category;
-        treeEl.appendChild(button);
-    });
-}
-
-function renderPromptTemplateGrid() {
-    const gridEl = DOM.promptTemplateGrid();
-    if (!gridEl) return;
-
-    const selected = state.selectedPromptCategory;
-    const templates = state.promptTemplates
-        .filter(t => !selected || t.categoryText === selected || t.categoryText.startsWith(`${selected}/`))
-        .sort((a, b) => a.name.localeCompare(b.name));
-
-    if (templates.length === 0) {
-        gridEl.innerHTML = '<p class="edit-template-empty">No templates in this category.</p>';
-        return;
-    }
-
-    gridEl.innerHTML = '';
-    const BASE = APP_ORIGIN;
-
-    templates.forEach((template) => {
-        const card = document.createElement('div');
-        card.className = `edit-template-card${state.selectedPromptTemplateId === template.templateId ? ' active' : ''}`;
-        card.dataset.templateId = template.templateId;
-        card.title = `Use ${template.name} for generation`;
-
-        // NEW: Make ready templates with STEP files draggable
-        if (template.stepUrl) {
-            card.draggable = true;
-            card.addEventListener('dragstart', handleTemplateDragStart);
-            card.addEventListener('dragend', handleTemplateDragEnd);
-        }
-
-        const thumbWrap = document.createElement('div');
-        thumbWrap.className = 'edit-template-thumb-wrap';
-
-        if (template.thumbnailUrl) {
-            const img = document.createElement('img');
-            img.className = 'edit-template-thumb';
-            img.src = template.thumbnailUrl.startsWith('http') ? template.thumbnailUrl : `${BASE}${template.thumbnailUrl}`;
-            img.alt = template.name;
-            img.loading = 'lazy';
-            img.onerror = () => {
-                img.remove();
-                const fallback = document.createElement('span');
-                fallback.className = 'edit-template-no-thumb';
-                fallback.textContent = 'No preview';
-                thumbWrap.appendChild(fallback);
-            };
-            thumbWrap.appendChild(img);
-        } else {
-            const fallback = document.createElement('span');
-            fallback.className = 'edit-template-no-thumb';
-            fallback.textContent = 'No preview';
-            thumbWrap.appendChild(fallback);
-        }
-
-        const name = document.createElement('div');
-        name.className = 'edit-template-name';
-        name.textContent = template.name;
-
-        const meta = document.createElement('div');
-        meta.className = 'edit-template-meta';
-        meta.textContent = template.categoryText || 'general';
-
-        card.appendChild(thumbWrap);
-        card.appendChild(name);
-        card.appendChild(meta);
-        gridEl.appendChild(card);
-    });
-}
-
-function handlePromptTemplateCategorySelect(categoryPath) {
-    state.selectedPromptCategory = categoryPath;
-    renderPromptTemplateCategoryTree();
-    renderPromptTemplateGrid();
-}
-
-function handlePromptTemplateSelect(templateId) {
-    const template = state.promptTemplates.find(t => t.templateId === templateId);
-    if (!template) return;
-
-    state.selectedPromptTemplate = {
-        ...template,
-        category: template.categoryText,
-    };
-    state.selectedPromptTemplateId = template.templateId;
-
-    const promptInput = DOM.promptInput();
-    const defaultPrompt = template.description || `Create a ${template.name}`;
-    promptInput.value = defaultPrompt;
-
-    renderPromptTemplateGrid();
-}
-
-function buildGenerationPrompt() {
-    const userPrompt = DOM.promptInput().value.trim();
-    const selectedTemplate = state.selectedPromptTemplate;
-    if (!selectedTemplate) return userPrompt;
-
-    const templateName = selectedTemplate.name || 'Unnamed template';
-    const category = selectedTemplate.category || 'general';
-    const description = selectedTemplate.description || '';
-
-    const templateContext = [
-        '[Template Context]',
-        `Template: ${templateName}`,
-        `Category: ${category}`,
-        description ? `Description: ${description}` : null,
-        '',
-    ].filter(Boolean).join('\n');
-
-    return `${templateContext}\n${userPrompt}`.trim();
-}
-
 function _normalizeEditTemplate(item) {
     const categoryPath = Array.isArray(item.category_path)
         ? item.category_path
@@ -1879,198 +1663,6 @@ function _normalizeEditTemplate(item) {
     };
 }
 
-async function loadEditTemplateToolkit() {
-    const treeEl = DOM.editTemplateTree();
-    const gridEl = DOM.editTemplateGrid();
-    const summaryEl = DOM.editTemplateSummary();
-    if (!treeEl || !gridEl || !summaryEl) return;
-
-    try {
-        const response = await api.getTemplateCatalog('edit');
-        const catalogTemplates = response?.catalog?.templates || [];
-
-        state.editTemplates = catalogTemplates.map(_normalizeEditTemplate);
-        if (state.editTemplates.length === 0) {
-            const fallback = await api.getTemplates();
-            state.editTemplates = fallback.map(_normalizeEditTemplate);
-        }
-
-        const categories = [...new Set(
-            state.editTemplates
-                .map(t => t.categoryText)
-                .filter(Boolean)
-        )].sort((a, b) => a.localeCompare(b));
-
-        state.selectedEditCategory = categories[0] || '';
-
-        const readyCount = state.editTemplates.filter(t => t.buildStatus === 'ready').length;
-        summaryEl.textContent = `${readyCount}/${state.editTemplates.length} ready`;
-
-        renderEditTemplateCategoryTree();
-        renderEditTemplateGrid();
-    } catch (error) {
-        console.error('Failed to load edit template toolkit:', error);
-        summaryEl.textContent = 'Templates unavailable';
-        treeEl.innerHTML = '<p class="edit-template-empty">Could not load template categories.</p>';
-        gridEl.innerHTML = '<p class="edit-template-empty">Could not load templates from backend.</p>';
-    }
-}
-
-function renderEditTemplateCategoryTree() {
-    const treeEl = DOM.editTemplateTree();
-    if (!treeEl) return;
-
-    if (!state.editTemplates.length) {
-        treeEl.innerHTML = '<p class="edit-template-empty">No template categories found.</p>';
-        return;
-    }
-
-    const categories = [...new Set(
-        state.editTemplates
-            .map(t => t.categoryText)
-            .filter(Boolean)
-    )].sort((a, b) => a.localeCompare(b));
-
-    treeEl.innerHTML = '';
-
-    categories.forEach((category) => {
-        const depth = category.split('/').length - 1;
-        const button = document.createElement('button');
-        button.className = `edit-template-category${state.selectedEditCategory === category ? ' active' : ''}`;
-        button.style.paddingLeft = `${8 + depth * 14}px`;
-        button.dataset.categoryPath = category;
-        button.textContent = category.split('/').pop() || category;
-        button.title = category;
-        treeEl.appendChild(button);
-    });
-}
-
-function renderEditTemplateGrid() {
-    const gridEl = DOM.editTemplateGrid();
-    if (!gridEl) return;
-
-    const selected = state.selectedEditCategory;
-    const templates = state.editTemplates
-        .filter(t => !selected || t.categoryText === selected || t.categoryText.startsWith(`${selected}/`))
-        .sort((a, b) => {
-            if (a.buildStatus === b.buildStatus) return a.name.localeCompare(b.name);
-            if (a.buildStatus === 'ready') return -1;
-            if (b.buildStatus === 'ready') return 1;
-            return a.name.localeCompare(b.name);
-        });
-
-    if (templates.length === 0) {
-        gridEl.innerHTML = '<p class="edit-template-empty">No templates in this category.</p>';
-        return;
-    }
-
-    gridEl.innerHTML = '';
-    const BASE = APP_ORIGIN;
-
-    templates.forEach((template) => {
-        const card = document.createElement('div');
-        const isReady = template.buildStatus === 'ready';
-        card.className = `edit-template-card${!isReady ? ' disabled' : ''}${state.selectedEditTemplateId === template.templateId ? ' active' : ''}`;
-        card.dataset.templateId = template.templateId;
-        card.title = isReady ? `Load ${template.name} in Edit mode` : `Template not ready (${template.buildStatus})`;
-
-        // NEW: Make ready templates draggable
-        if (template.stepUrl) {
-            card.draggable = true;
-            card.addEventListener('dragstart', handleTemplateDragStart);
-            card.addEventListener('dragend', handleTemplateDragEnd);
-        }
-
-        const thumbWrap = document.createElement('div');
-        thumbWrap.className = 'edit-template-thumb-wrap';
-
-        if (template.thumbnailUrl) {
-            const img = document.createElement('img');
-            img.className = 'edit-template-thumb';
-            img.src = template.thumbnailUrl.startsWith('http') ? template.thumbnailUrl : `${BASE}${template.thumbnailUrl}`;
-            img.alt = template.name;
-            img.loading = 'lazy';
-            img.onerror = () => {
-                img.remove();
-                const fallback = document.createElement('span');
-                fallback.className = 'edit-template-no-thumb';
-                fallback.textContent = 'No preview';
-                thumbWrap.appendChild(fallback);
-            };
-            thumbWrap.appendChild(img);
-        } else {
-            const fallback = document.createElement('span');
-            fallback.className = 'edit-template-no-thumb';
-            fallback.textContent = 'No preview';
-            thumbWrap.appendChild(fallback);
-        }
-
-        const name = document.createElement('div');
-        name.className = 'edit-template-name';
-        name.textContent = template.name;
-
-        const meta = document.createElement('div');
-        meta.className = 'edit-template-meta';
-        meta.textContent = template.buildStatus;
-
-        card.appendChild(thumbWrap);
-        card.appendChild(name);
-        card.appendChild(meta);
-        gridEl.appendChild(card);
-    });
-}
-
-function handleEditTemplateCategorySelect(categoryPath) {
-    state.selectedEditCategory = categoryPath;
-    renderEditTemplateCategoryTree();
-    renderEditTemplateGrid();
-}
-
-async function handleEditTemplateLoad(templateId) {
-    const template = state.editTemplates.find(t => t.templateId === templateId);
-    if (!template) return;
-
-    if (!template.stepUrl) {
-        showToast(`Template "${template.name}" is not ready yet`, 'warning');
-        return;
-    }
-
-    setSidepanelView('workflow');
-    syncEditDockVisibility();
-
-    const BASE = APP_ORIGIN;
-    const stepUrl = `${BASE}${template.stepUrl}`;
-    const fileName = `${template.templateId.split('/').pop()}.step`;
-
-    showLoading(`Loading template "${template.name}"...`);
-    try {
-        const loaded = await _autoLoadStepForEditing(stepUrl, fileName);
-        if (!loaded) throw new Error('Unable to fetch template STEP file');
-
-        switchTab('viewer3d');
-        await stepViewer.loadStepUrl(stepUrl);
-        addToHistoryFromUrl(fileName, stepUrl);
-
-        await loadParameters();
-        if (state.ocpFeatures) stepViewer.setFaceFeatures(state.ocpFeatures);
-        await ensurePreviewRendered({ switchToPreviewTab: false });
-
-        state.selectedEditTemplateId = template.templateId;
-        state.ratioTemplateId = ['automotive/drivetrain/axle_shaft', 'automotive/drivetrain/axle_housing_tube'].includes(template.templateId)
-            ? template.templateId : '';
-        state.templateScaleFactor = 1.0;
-        state.workflowPhase = 'editing';
-        updateSmartActionButton();
-        renderEditTemplateGrid();
-        showToast(`Template "${template.name}" loaded in Edit mode`, 'success');
-    } catch (error) {
-        DOM.editError().textContent = `Template load failed: ${error.message}`;
-        showToast(`Template load failed: ${error.message}`, 'error');
-    } finally {
-        hideLoading();
-    }
-}
-
 // ========================================
 // Drag and Drop - Template Cards to 3D Viewer
 // ========================================
@@ -2079,11 +1671,7 @@ function handleTemplateDragStart(event) {
     const card = event.currentTarget;
     const templateId = card.dataset.templateId;
 
-    // Find template in either prompt or edit templates
-    let template = state.editTemplates.find(t => t.templateId === templateId);
-    if (!template) {
-        template = state.promptTemplates.find(t => t.templateId === templateId);
-    }
+    const template = state.currentTemplates.find(t => t.templateId === templateId);
 
     // Validate template is ready and has STEP file
     if (!template || !template.stepUrl) {
@@ -2257,7 +1845,6 @@ async function loadTemplateIntoViewer(templateData) {
         state.ocpFeatures = null;
         state.previewFeatures = null;
         state.selectedTemplateId = templateId;
-        state.selectedEditTemplateId = templateId;
 
         // Switch to 3D Viewer tab
         switchTab('viewer3d');
@@ -2288,7 +1875,6 @@ async function loadTemplateIntoViewer(templateData) {
         state.workflowPhase = 'editing';
         updateSmartActionButton();
         _renderUnifiedTemplateGrid();
-        renderEditTemplateGrid();
 
     } finally {
         hideLoading();
@@ -2299,7 +1885,7 @@ async function loadTemplateIntoViewer(templateData) {
 // Generation
 // ========================================
 async function handleGenerate() {
-        const prompt = buildGenerationPrompt();
+        const prompt = DOM.promptInput().value.trim();
         if (!prompt) { showError('Please enter a design description'); return; }
         if (state.generating) { showError('Generation already in progress'); return; }
 
@@ -2318,7 +1904,6 @@ async function handleGenerate() {
             const stepFile = extractFilename(result.step_file);
             state.currentModel = { ...result, baseName: stepFile.replace('.step', '') };
             // The new model is unrelated to any template loaded earlier.
-            state.selectedEditTemplateId = '';
             state.ratioTemplateId = '';
 
             // Show Visualize button if GLB is available
@@ -2351,10 +1936,10 @@ async function handleGenerate() {
             showToast(
                 result.generation_mode === 'basic_shape_fallback'
                     ? `Basic ${result.final_shape || 'shape'} generated locally`
-                    : 'Model generated successfully',
+                    : `Model generated${_sizeText(result.geometry)}`,
                 'success'
             );
-            (result.warnings || []).forEach(warning => showToast(warning, 'warning'));
+            _showWarnings(result.warnings);
         } catch (error) {
             showError(error.message);
             showToast(`Error: ${error.message}`, 'error');
@@ -2370,10 +1955,10 @@ async function handleBrepGenerate() {
     if (!promptInput) return;
     
     const prompt = promptInput.value.trim();
-    if (!prompt) { showError('Please enter a B-Rep design description'); return; }
-    if (state.generating) { showError('Generation already in progress'); return; }
+    if (!prompt) { DOM.brepErrorMessage().textContent = 'Please enter a B-Rep design description'; return; }
+    if (state.generating) { DOM.brepErrorMessage().textContent = 'Generation already in progress'; return; }
 
-    clearError();
+    DOM.brepErrorMessage().textContent = '';
     state.generating = true;
     setGenerating(true);
     showLoading('Generating B-Rep model pipeline (this may take up to a minute)...');
@@ -2401,7 +1986,6 @@ async function handleBrepGenerate() {
             step_url: fullStepUrl,
             baseName: fileName.replace('.step', ''),
         };
-        state.selectedEditTemplateId = '';
         state.ratioTemplateId = '';
         await _autoLoadStepForEditing(fullStepUrl, fileName);
         await Promise.all([
@@ -2422,17 +2006,20 @@ async function handleBrepGenerate() {
              result.sequence.forEach((op, idx) => {
                  const li = document.createElement('li');
                  let desc = op.type || "operation";
-                 if (op.params) {
-                     desc += ` (${JSON.stringify(op.params)})`;
+                 const params = op.tool?.params || op.params;
+                 if (op.tool?.type) desc += ` ${op.tool.type}`;
+                 if (params) {
+                     desc += ` (${Object.entries(params).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join(', ')})`;
                  }
                  li.textContent = `Step ${idx + 1}: ${desc}`;
                  timelineEl.appendChild(li);
              });
         }
 
-        showToast('B-Rep pipeline generated successfully', 'success');
+        showToast(`B-Rep model generated${_sizeText(result.geometry)}`, 'success');
+        _showWarnings(result.warnings);
     } catch (error) {
-        showError(error.message);
+        DOM.brepErrorMessage().textContent = error.message;
         showToast(`Error: ${error.message}`, 'error');
     } finally {
         state.generating = false;
@@ -2655,7 +2242,6 @@ function selectStepFile(file) {
     state.ocpFeatures = null;
     state.uploadedFilename = '';
     state.previewFile = file;
-    state.selectedEditTemplateId = '';
     state.ratioTemplateId = '';
     state.templateScaleFactor = 1.0;
     _setSelectedFileUI(file);
@@ -2684,6 +2270,7 @@ async function _autoLoadStepForEditing(stepUrl, filename) {
         const file = new File([blob], filename, { type: 'application/octet-stream' });
         state.previewFile = file;
         _setSelectedFileUI(file);
+        document.getElementById('edit-result')?.replaceChildren();   // described the previous model
         if (DOM.previewBtn()) DOM.previewBtn().disabled = false;
         if (DOM.view3dBtn()) DOM.view3dBtn().disabled = false;
         state.editDockExpanded = true;
@@ -3047,6 +2634,17 @@ function showLoading(message) {
 
 function updateLoading(message) { DOM.loadingMessage().textContent = message; }
 function hideLoading() { DOM.loadingOverlay().classList.add('hidden'); }
+
+/** " — 60 × 40 × 10 mm", or nothing when the size is unknown. */
+function _sizeText(geometry) {
+    const size = geometry?.bbox_mm;
+    return size ? ` — ${size.map(v => +v.toFixed(2)).join(' × ')} mm` : '';
+}
+
+/** Warnings say the model may not match the request, so they stay long enough to read. */
+function _showWarnings(warnings) {
+    (warnings || []).forEach(warning => showToast(warning, 'warning', 15000));
+}
 
 function showToast(message, type = 'info', duration = 4000) {
     const viewer = document.getElementById('step3d-container');

@@ -14,16 +14,150 @@
   "_engineering_note": "Draw toggle latch for case lids, instrument enclosures, and toolbox latches. Over-centre action locks lid firmly shut. zinc-plated steel or 316ss for marine use. Adjustable keeper pin sets preload tension.",
   "parts": {
     "part_1": {
-      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [0.0, 0.0, 0.0]},
-      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 70.0, "Y": 28.0}}}},
-      "extrusion": {"extrude_depth_towards_normal": 4.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "NewBodyFeatureOperation"},
-      "description": {"name": "Latch Body Plate", "shape": "Flat Rectangular Plate", "length": 70.0, "width": 28.0, "height": 4.0}
+      "coordinate_system": {
+        "Euler Angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Translation Vector": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "sketch": {
+        "face_1": {
+          "loop_1": {
+            "line_1": {
+              "Start Point": [
+                0,
+                0
+              ],
+              "End Point": [
+                70.0,
+                0
+              ]
+            },
+            "line_2": {
+              "Start Point": [
+                70.0,
+                0
+              ],
+              "End Point": [
+                70.0,
+                28.0
+              ]
+            },
+            "line_3": {
+              "Start Point": [
+                70.0,
+                28.0
+              ],
+              "End Point": [
+                0,
+                28.0
+              ]
+            },
+            "line_4": {
+              "Start Point": [
+                0,
+                28.0
+              ],
+              "End Point": [
+                0,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "extrusion": {
+        "extrude_depth_towards_normal": 4.0,
+        "extrude_depth_opposite_normal": 0.0,
+        "sketch_scale": 1.0,
+        "operation": "NewBodyFeatureOperation"
+      },
+      "description": {
+        "name": "Latch Body Plate",
+        "shape": "Flat Rectangular Plate",
+        "length": 70.0,
+        "width": 28.0,
+        "height": 4.0
+      }
     },
     "part_2": {
-      "coordinate_system": {"Euler Angles": [0.0, 0.0, 0.0], "Translation Vector": [60.0, 9.0, 4.0]},
-      "sketch": {"face_1": {"loop_1": {"Rectangle": {"X": 10.0, "Y": 10.0}}}},
-      "extrusion": {"extrude_depth_towards_normal": 18.0, "extrude_depth_opposite_normal": 0.0, "sketch_scale": 1.0, "operation": "JoinFeatureOperation"},
-      "description": {"name": "Hook Jaw", "shape": "Rectangular Hook Projection", "length": 10.0, "width": 10.0, "height": 18.0}
+      "coordinate_system": {
+        "Euler Angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Translation Vector": [
+          60.0,
+          9.0,
+          4.0
+        ]
+      },
+      "sketch": {
+        "face_1": {
+          "loop_1": {
+            "line_1": {
+              "Start Point": [
+                0,
+                0
+              ],
+              "End Point": [
+                10.0,
+                0
+              ]
+            },
+            "line_2": {
+              "Start Point": [
+                10.0,
+                0
+              ],
+              "End Point": [
+                10.0,
+                10.0
+              ]
+            },
+            "line_3": {
+              "Start Point": [
+                10.0,
+                10.0
+              ],
+              "End Point": [
+                0,
+                10.0
+              ]
+            },
+            "line_4": {
+              "Start Point": [
+                0,
+                10.0
+              ],
+              "End Point": [
+                0,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "extrusion": {
+        "extrude_depth_towards_normal": 18.0,
+        "extrude_depth_opposite_normal": 0.0,
+        "sketch_scale": 1.0,
+        "operation": "JoinFeatureOperation"
+      },
+      "description": {
+        "name": "Hook Jaw",
+        "shape": "Rectangular Hook Projection",
+        "length": 10.0,
+        "width": 10.0,
+        "height": 18.0
+      }
     }
   }
 }

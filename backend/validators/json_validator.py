@@ -1,5 +1,6 @@
 import json
 import math
+import re
 from pathlib import Path
 from typing import Union, Dict, Any, Tuple, List, Optional
 from jsonschema import validate, ValidationError
@@ -201,6 +202,12 @@ def _validate_loop(part_key, face_key, loop_key, loop_data) -> Tuple[List[str], 
                 errors.append(f"{prefix}/{ck}: Circle radius must be > 0")
         return errors, warnings
 
+    polygon_keys = [k for k in loop_data if k.startswith("polygon_")]
+    if polygon_keys:
+        if len(loop_data) > 1:
+            errors.append(f"{prefix}: A polygon must be the only shape in its loop")
+        return errors, warnings
+
     items = []
     for k in line_keys:
         items.append((int(k.split("_")[1]), "line", loop_data[k]))
@@ -262,7 +269,13 @@ def repair_json(json_data: Dict[str, Any]) -> Tuple[Dict[str, Any], List[str]]:
 
     parts = data.get("parts", {})
 
-    old_keys = sorted(parts.keys())
+    # Numeric order: sorted as text, part_10 would come before part_2 and the
+    # operations would run in the wrong sequence.
+    def part_number(key):
+        match = re.search(r"\d+$", key)
+        return (int(match.group()) if match else float("inf"), key)
+
+    old_keys = sorted(parts.keys(), key=part_number)
     needs_renumber = False
     for i, key in enumerate(old_keys, 1):
         expected = f"part_{i}"
@@ -272,7 +285,7 @@ def repair_json(json_data: Dict[str, Any]) -> Tuple[Dict[str, Any], List[str]]:
 
     if needs_renumber and old_keys:
         new_parts = {}
-        for i, key in enumerate(sorted(old_keys), 1):
+        for i, key in enumerate(old_keys, 1):
             new_key = f"part_{i}"
             new_parts[new_key] = parts[key]
             if key != new_key:

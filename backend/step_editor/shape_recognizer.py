@@ -53,7 +53,7 @@ from OCP.GeomAbs import (
 )
 from OCP.TopExp import TopExp
 from OCP.TopExp import TopExp_Explorer
-from OCP.TopAbs import TopAbs_EDGE, TopAbs_FACE
+from OCP.TopAbs import TopAbs_EDGE, TopAbs_FACE, TopAbs_REVERSED
 from OCP.BRepBndLib import BRepBndLib
 from OCP.Bnd import Bnd_Box
 
@@ -133,6 +133,8 @@ class FaceInfo:
         self.radius: float = 0.0
         self.radius2: float = 0.0   # minor radius for torus; half-angle for cone
         self.bbox: Dict[str, float] = {}
+        # A reversed cylinder faces its own axis: it is a hole, not an outside surface.
+        self.is_hole: bool = occ_face.Orientation() == TopAbs_REVERSED
         self._parse()
 
     def _parse(self):
@@ -286,6 +288,17 @@ def _connected_components(adj: Dict[str, Set[str]]) -> List[Set[str]]:
 # Shape pattern classifiers
 # ---------------------------------------------------------------------------
 
+def _axis_key(face: FaceInfo) -> Tuple[float, ...]:
+    """Where a cylinder's axis crosses the plane through the origin (its position, ignoring depth)."""
+    along = sum(l * a for l, a in zip(face.location, face.axis))
+    return tuple(round(l - along * a, 2) + 0.0 for l, a in zip(face.location, face.axis))
+
+
+def _length_along(axis: List[float], bbox: Dict) -> float:
+    """Overall size along the coordinate axis closest to *axis*."""
+    return _r(bbox.get(("dx", "dy", "dz")[max(range(3), key=lambda i: abs(axis[i]))], 0))
+
+
 class _Classifiers:
     """Collection of shape classifiers – each returns (confidence, params_dict)."""
 
@@ -293,8 +306,8 @@ class _Classifiers:
     @staticmethod
     def box(faces: List[FaceInfo], adj: Dict[str, Set[str]], bbox: Dict) -> Tuple[float, Dict]:
         planes = [f for f in faces if f.is_plane]
-        non_planes = [f for f in faces if not f.is_plane]
-        if non_planes or len(planes) < 6:
+        holes = [f for f in faces if f.is_cylinder and f.is_hole]
+        if len(planes) < 6 or len(planes) + len(holes) != len(faces):
             return 0.0, {}
 
         # Collect distinct normals, expect 3 pairs
@@ -316,8 +329,11 @@ class _Classifiers:
         w = _r(bbox.get("dx", 0))
         d = _r(bbox.get("dy", 0))
         h = _r(bbox.get("dz", 0))
-        conf = 0.95 if len(planes) == 6 else 0.75
-        return conf, {"width": w, "depth": d, "height": h}
+        conf = 0.95 if len(planes) == 6 else 0.3
+        params = {"width": w, "depth": d, "height": h}
+        if holes:
+            params["holes"] = len({(h.radius, *_axis_key(h)) for h in holes})
+        return conf, params
 
     # ---- Cylinder ---------------------------------------------------------
     @staticmethod
@@ -333,7 +349,7 @@ class _Classifiers:
 
         cyl = cyls[0]
         r = cyl.radius
-        h = _r(bbox.get("dz", bbox.get("dy", bbox.get("dx", r * 2))))
+        h = _length_along(cyl.axis, bbox)
         # Check caps are perpendicular to cylinder axis
         cap_ok = all(_vecs_parallel(cyl.axis, p.normal) for p in planes)
         conf = 0.95 if cap_ok else 0.6
@@ -389,14 +405,14 @@ class _Classifiers:
 
         radii = sorted(c.radius for c in cyls)
         outer_r, inner_r = radii[1], radii[0]
-        if inner_r >= outer_r:
+        if inner_r >= outer_r or [c.is_hole for c in sorted(cyls, key=lambda c: c.radius)] != [True, False]:
             return 0.0, {}
 
         # Axes should be parallel
         if not _vecs_parallel(cyls[0].axis, cyls[1].axis):
             return 0.3, {}
 
-        h = _r(max(bbox.get("dz", 0), bbox.get("dy", 0), bbox.get("dx", 0)))
+        h = _length_along(cyls[0].axis, bbox)
         return 0.93, {
             "outer_radius": outer_r, "inner_radius": inner_r,
             "outer_diameter": _r(outer_r * 2), "inner_diameter": _r(inner_r * 2),
@@ -414,8 +430,8 @@ class _Classifiers:
         if others:
             return 0.0, {}
 
-        n_cyls = len(cyls)
-        if n_cyls not in (1, 2):
+        outer = [c for c in cyls if not c.is_hole]
+        if len(outer) != 1 or len(cyls) > 2:
             return 0.0, {}
 
         h = _r(min(bbox.get("dz", 999), bbox.get("dy", 999), bbox.get("dx", 999)))
@@ -423,8 +439,11 @@ class _Classifiers:
         if h > main_dim / 5:  # not flat enough for a disc / washer
             return 0.0, {}
 
-        if n_cyls == 1:
-            r = cyls[0].radius
+        if abs(outer[0].radius * 2 - main_dim) > main_dim * 0.01:
+            return 0.0, {}
+
+        if len(cyls) == 1:
+            r = outer[0].radius
             return 0.88, {"outer_radius": r, "outer_diameter": _r(r * 2), "thickness": h}
         else:
             radii = sorted(c.radius for c in cyls)
@@ -482,11 +501,19 @@ class _Classifiers:
         if len(lateral) != 6 or len(caps) < 2:
             return 0.0, {}
 
-        # Lateral normals should be 60° apart
-        normals_2d = [(abs(p.normal[0]), abs(p.normal[1])) for p in lateral]
-        h = _r(bbox.get("dz", 1))
-        across_flats = _r(bbox.get("dx", 0))
-        return 0.90, {"across_flats": across_flats, "height": h, "sides": 6}
+        # A regular hexagon: three pairs of parallel sides, 60° apart, equally spaced.
+        widths = []
+        for i, side in enumerate(lateral):
+            opposite = [p for p in lateral[i + 1:] if _vecs_parallel(p.normal, side.normal)]
+            if len(opposite) > 1:
+                return 0.0, {}
+            if opposite:
+                # Any point of a planar face gives its distance; box centres lie on the face.
+                delta = [x - y for x, y in zip(side.location, opposite[0].location)]
+                widths.append(abs(_vec_dot(delta, side.normal)) / _vec_len(side.normal))
+        if len(widths) != 3 or max(widths) - min(widths) > 0.01 * max(widths):
+            return 0.0, {}
+        return 0.90, {"across_flats": _r(widths[0]), "height": _r(bbox.get("dz", 1)), "sides": 6}
 
     # ---- Spur / Helical Gear --------------------------------------------
     @staticmethod
@@ -622,8 +649,9 @@ class _Classifiers:
     @staticmethod
     def bracket(faces: List[FaceInfo], adj: Dict[str, Set[str]], bbox: Dict) -> Tuple[float, Dict]:
         planes = [f for f in faces if f.is_plane]
-        non_planes = [f for f in faces if not f.is_plane]
-        if non_planes or len(planes) < 8:
+        holes = [f for f in faces if f.is_cylinder and f.is_hole]
+        # An L section extruded straight has exactly six sides and two ends.
+        if len(planes) != 8 or len(planes) + len(holes) != len(faces):
             return 0.0, {}
 
         # Look for two groups of parallel planes at ~90° to each other
@@ -633,16 +661,13 @@ class _Classifiers:
             if not any(_vecs_parallel(n_abs, u) for u in normals_unique):
                 normals_unique.append(n_abs)
 
-        if len(normals_unique) < 3:
+        if len(normals_unique) != 3:
             return 0.0, {}
 
-        # Count pairs:  an L-bracket has 3 orientation groups with 2 faces each
-        # (plus extra faces for the inner corners = may have more)
-        return 0.72, {
+        return 0.85, {
             "width": _r(bbox.get("dx", 0)),
             "depth": _r(bbox.get("dy", 0)),
             "height": _r(bbox.get("dz", 0)),
-            "bracket_type": "L-bracket" if len(normals_unique) == 3 else "bracket",
         }
 
     # ---- Flange ----------------------------------------------------------
@@ -652,39 +677,48 @@ class _Classifiers:
         cyls = [f for f in faces if f.is_cylinder]
         planes = [f for f in faces if f.is_plane]
 
-        if len(cyls) < 3 or len(planes) < 2:
+        outer = [c for c in cyls if not c.is_hole]
+        if not outer or len(cyls) < 4 or len(planes) < 2:
             return 0.0, {}
 
-        radii = sorted(c.radius for c in cyls)
-        bore_r = radii[0]
-        flange_r = radii[-1]
+        body = max(outer, key=lambda c: c.radius)
+        size = max(bbox.get("dx", 0), bbox.get("dy", 0), bbox.get("dz", 0))
+        if abs(body.radius * 2 - size) > size * 0.01:
+            return 0.0, {}
+        centre = _axis_key(body)
 
-        # Bolt holes: cylinders whose radius is << flange_r and > bore_r
-        bolt_cyls = [c for c in cyls if bore_r < c.radius < flange_r * 0.9]
-        if len(bolt_cyls) < 2:
+        # Bolt holes: equal holes parallel to the body, all at one distance from its axis.
+        around: Dict[Tuple[float, float], Set[tuple]] = defaultdict(set)
+        bores = []
+        for hole in (c for c in cyls if c.is_hole and _vecs_parallel(c.axis, body.axis)):
+            position = _axis_key(hole)
+            distance = math.dist(position, centre)
+            if distance < 1e-2:
+                bores.append(hole.radius)
+            else:
+                around[(hole.radius, round(distance, 2))].add(position)
+        if not around:
+            return 0.0, {}
+        (bolt_r, pcd_r), bolts = max(around.items(), key=lambda item: len(item[1]))
+        if len(bolts) < 3:
             return 0.0, {}
 
-        # Check bolt holes are on a PCD (circle pattern)
-        pts_2d = [(c.location[0], c.location[1]) for c in bolt_cyls]
-        on_ring, pcd_r, centre = _pts_on_ring(pts_2d)
-        if not on_ring:
-            return 0.4, {}
-
-        h = _r(bbox.get("dz", 1))
-        return 0.88, {
-            "flange_radius": flange_r, "flange_diameter": _r(flange_r * 2),
-            "bore_radius": bore_r, "bore_diameter": _r(bore_r * 2),
+        params = {
+            "flange_radius": body.radius, "flange_diameter": _r(body.radius * 2),
             "pcd_radius": _r(pcd_r), "pcd_diameter": _r(pcd_r * 2),
-            "bolt_holes": len(bolt_cyls), "bolt_hole_diameter": _r(bolt_cyls[0].radius * 2),
-            "thickness": h,
+            "bolt_holes": len(bolts), "bolt_hole_diameter": _r(bolt_r * 2),
+            "thickness": _length_along(body.axis, bbox),
         }
+        if bores:
+            params.update(bore_radius=min(bores), bore_diameter=_r(min(bores) * 2))
+        return 0.96, params
 
     # ---- Splined / Knurled Shaft -----------------------------------------
     @staticmethod
     def splined_shaft(faces: List[FaceInfo], adj: Dict[str, Set[str]], bbox: Dict
                       ) -> Tuple[float, Dict]:
         """Central cylinder + many equal-spaced lateral planes (spline teeth)."""
-        cyls = [f for f in faces if f.is_cylinder]
+        cyls = [f for f in faces if f.is_cylinder and not f.is_hole]
         planes = [f for f in faces if f.is_plane]
 
         if not cyls or len(planes) < 6:
@@ -896,7 +930,9 @@ class ShapeRecognizer:
         if shape_type in ("box", "filleted_box"):
             w, d, h = params.get("width", dx), params.get("depth", dy), params.get("height", dz)
             fr = f", fillet r={params.get('fillet_radius', 0):.2f} mm" if shape_type == "filleted_box" else ""
-            return f"{label}: {w:.2f}×{d:.2f}×{h:.2f} mm{fr}"
+            holes = params.get("holes", 0)
+            with_holes = f" with {holes} hole{'s' if holes > 1 else ''}" if holes else ""
+            return f"{label}: {w:.2f}×{d:.2f}×{h:.2f} mm{fr}{with_holes}"
 
         if shape_type in ("cylinder", "chamfered_cylinder"):
             return (f"{label}: Ø{params.get('diameter', 0):.2f} mm × "
@@ -940,8 +976,8 @@ class ShapeRecognizer:
                     f"bore Ø{params.get('bore_diameter', 0):.2f} mm")
 
         if shape_type == "flange":
-            return (f"Flange: Ø{params.get('flange_diameter', 0):.2f} mm, "
-                    f"bore Ø{params.get('bore_diameter', 0):.2f} mm, "
+            bore = f"bore Ø{params['bore_diameter']:.2f} mm, " if "bore_diameter" in params else ""
+            return (f"Flange: Ø{params.get('flange_diameter', 0):.2f} mm, {bore}"
                     f"{params.get('bolt_holes', '?')}×Ø{params.get('bolt_hole_diameter', 0):.2f} mm bolts")
 
         if shape_type == "hex_prism":

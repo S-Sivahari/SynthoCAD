@@ -7,6 +7,7 @@ from typing import Dict, Any, List
 
 from core import config
 from core.brep_engine import BRepEngine, BRepEngineError
+from core.request_check import find_problems
 from services.gemini_service import call_gemini, GeminiQuotaError, GeminiResponseError
 from utils.logger import setup_logger
 
@@ -14,6 +15,10 @@ logger = setup_logger('synthocad.brep_generator', 'brep_generator.log')
 
 class BRepSequenceError(RuntimeError):
     """The LLM answered, but not with a usable operation sequence."""
+
+
+class LLMRequestError(RuntimeError):
+    """The LLM could not be reached."""
 
 
 class BRepGenerator:
@@ -320,14 +325,6 @@ class BRepGenerator:
         
     def generate_brep_sequence_from_prompt(self, prompt: str,
                                            feedback: str = None) -> List[Dict[str, Any]]:
-        loop_pattern_extra = ""
-        loop_prompt_path = Path(__file__).resolve().parent.parent / "PROMPT_loop_patterns.md"
-        if loop_prompt_path.exists():
-            try:
-                loop_pattern_extra = "\n\n" + loop_prompt_path.read_text(encoding="utf-8").strip()
-            except Exception as e:
-                logger.warning(f"[Generator] Failed to read loop-pattern prompt file: {e}")
-
         system_prompt = """You are an architectural CAD engineer. The user will ask for a 3D model. 
 Decompose the model into a sequential list of standard Boundary Representation (B-Rep) operations.
 
@@ -339,19 +336,25 @@ CRITICAL OUTPUT COMPLETENESS RULES:
 5. Final character of the response must be `]`.
 
 CRITICAL POSITIONING RULES:
-1. Use XZ as the base plane and treat +Y as the default up/extrusion direction.
-2. `create_box` with origin [X,Y,Z] is centered on X and Z, and extends UPWARDS in Y by default.
-    - A box at [0,0,0] with length=100, width=50, height=20 spans X:[-50, 50], Z:[-25, 25], Y:[0, 20].
+1. All values are in millimetres. XY is the base plane and +Z is up.
+2. `create_box` with origin [X,Y,Z] is centered on X and Y, and extends UPWARDS in Z by default.
+    - A box at [0,0,0] with length=100, width=50, height=20 spans X:[-50, 50], Y:[-25, 25], Z:[0, 20].
     - Do NOT offset origin to corners. Origin represents the center midpoint of the bottom face.
-3. `create_cylinder` with origin [X,Y,Z] is directly centered at X,Z, and extends UPWARDS along its `axis` (Y by default).
-    - Its default axis should be [0,1,0] unless the user explicitly requests another direction.
-3. `boolean_cut` and `boolean_union` tools use the EXACT same origin rules as primitive creation. 
+3. `create_cylinder` with origin [X,Y,Z] is centered at its origin and extends from there along its `axis` (Z by default).
+    - Its axis should be [0,0,1] unless the user explicitly requests another direction.
+4. `boolean_cut` and `boolean_union` tools use the EXACT same origin rules as primitive creation. 
    - To cut a hole in the exact center of a parent box, the cut origin MUST perfectly match the parent origin X and Y coordinates.
+   - Corner holes whose centres are E mm from the edges of a length L, width W box at [0,0,0] sit at x = +-(L/2 - E), y = +-(W/2 - E). Example: L=200, W=120, E=15 gives x = +-85, y = +-45.
+   - A boss or pin H mm tall on a plate T mm thick is measured from the plate's top face: origin z = T, height = H, unless the prompt gives a total height.
+   - Sideways cylinders also START at their origin. To pass right through a body spanning x = a to b at height z: origin [a, y, z], axis [1,0,0], height b - a. The middle of a body standing at z = 0 with height H is z = H/2, not 0. For y = a to b: origin [x, a, z], axis [0,1,0].
+   - A groove around a round part: boolean_cut cannot do it with one cylinder. Stack cylinders of different radii along the axis with boolean_union, then cut the bore.
+5. Every cut must overlap existing material, and a through hole must span its full thickness.
+6. Every union must touch or overlap the existing body, so the result is one solid.
 
 OUTPUT EXACTLY ONLY A JSON ARRAY OF OPERATIONS. Do not include markdown fences, just the raw JSON.
 Supported types:
 - create_box: params: {length, width, height, origin: [x,y,z]}
-- create_cylinder: params: {radius, height, origin: [x,y,z], axis: [dx,dy,dz]} (default axis [0,1,0])
+- create_cylinder: params: {radius, height, origin: [x,y,z], axis: [dx,dy,dz]} (default axis [0,0,1])
 - create_cone: params: {base_radius, top_radius, height, origin: [x,y,z], axis: [dx,dy,dz]}
 - create_sphere: params: {radius, origin: [x,y,z]}
 - boolean_cut: tool: {type (box|cylinder|cone|sphere), params: {...same as create...}}
@@ -363,12 +366,13 @@ Supported types:
     - instances: integer >= 1
     - tool: {type (box|cylinder|cone|sphere), params: {...}}
     - linear: {step:[dx,dy,dz]} OR {direction:[dx,dy,dz], spacing:mm}
-    - circular: {center:[x,y,z], radius:mm, start_angle_deg:number, angle_step_deg:number}  // defaults to XZ circle around Y axis
+    - circular: {center:[x,y,z], radius:mm, start_angle_deg:number, angle_step_deg:number, axis:[dx,dy,dz]}  // XY circle around Z by default; center z is where each tool starts
     - parabolic: {axis:"x"|"y", x_step:mm, a:number, b:number, c:number}
 
 Loop guidance:
 - Use loop_pattern whenever repeated features are requested (array, pattern, repeated holes, bolt circle, radial copies).
 - For repeated holes or slots, prefer loop_pattern with action "cut".
+- A linear pattern runs along ONE straight line. Four corner holes are NOT a line: use two linear patterns of 2 (one per row), or four separate boolean_cut steps.
 - Keep each operation deterministic with explicit numeric values.
 
 Example creating a box with a hole in the exact dead center:
@@ -392,15 +396,12 @@ Example creating a box with a hole in the exact dead center:
         "radius": 5.0,
         "height": 20.0,
         "origin": [0, 0, 0],
-                "axis": [0, 1, 0]
+                "axis": [0, 0, 1]
       }
     }
   }
 ]
         """
-
-        if loop_pattern_extra:
-            system_prompt = f"{system_prompt}\n\n{loop_pattern_extra}"
 
         user_prompt = f"Target model description: {prompt}"
         if feedback:
@@ -439,13 +440,16 @@ Example creating a box with a hole in the exact dead center:
                 details += f" | debug_dump: {dump_path}"
             if response_text or isinstance(e, GeminiResponseError):
                 raise BRepSequenceError(details)
-            raise RuntimeError(details)
+            raise LLMRequestError(details)
 
     def run_generation_loop(self, prompt: str, max_retries: int = 3) -> Dict[str, Any]:
         """
         Generate an operation sequence and execute it. If either step fails, ask
         the LLM for a corrected sequence, passing the error back as feedback.
+        A model that does not match the request is also retried; the closest
+        attempt is returned with warnings.
         """
+        best = None
         feedback = None
         sequence: List[Dict[str, Any]] = []
         last_error = None
@@ -455,6 +459,10 @@ Example creating a box with a hole in the exact dead center:
             try:
                 sequence = self.generate_brep_sequence_from_prompt(prompt, feedback)
                 history = self.engine.execute_sequence(sequence)
+            except (GeminiQuotaError, LLMRequestError):
+                if best is not None:
+                    break
+                raise
             except BRepSequenceError as e:
                 last_error = str(e)
                 feedback = last_error[-2000:]
@@ -466,14 +474,30 @@ Example creating a box with a hole in the exact dead center:
                 continue
 
             logger.info("[Generator] Sequence executed successfully!")
-            return {
-                'status': 'success',
-                'history': history,
-                'final_step_file': history[-1]['step_file'],
-                'final_step_url': history[-1]['step_url'],
-                'sequence': sequence,
-                'attempts': attempt + 1
-            }
+            problems = find_problems(
+                prompt, history[-1]['step_file'], history[-1]['geometry'], history[-1]['ineffective'])
+            improved = best is None or len(problems) < len(best['warnings'])
+            if improved:
+                best = {
+                    'status': 'success',
+                    'history': history,
+                    'final_step_file': history[-1]['step_file'],
+                    'final_step_url': history[-1]['step_url'],
+                    'sequence': sequence,
+                    'attempts': attempt + 1,
+                    'geometry': history[-1]['geometry'],
+                    'warnings': problems,
+                }
+            if not problems:
+                break
+            logger.warning(f"[Generator] Model does not match the request: {problems}")
+            feedback = (
+                "The sequence ran, but the model does not match the request:\n- "
+                + "\n- ".join(problems) + f"\nPrevious sequence: {json.dumps(sequence)}"
+            )
+
+        if best is not None:
+            return best
 
         return {
             'status': 'error',

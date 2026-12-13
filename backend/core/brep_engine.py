@@ -1,12 +1,11 @@
 import os
 import json
 import uuid
-import tempfile
 import subprocess
 import sys
 import logging
 from pathlib import Path
-from typing import List, Dict, Any, Tuple
+from typing import List, Dict, Any
 
 from core import config
 from core.geometry_check import GeometryError, check_step
@@ -24,6 +23,9 @@ import cadquery as cq
 from OCP.gp import gp_Pnt, gp_Dir, gp_Ax2
 from OCP.BRepPrimAPI import BRepPrimAPI_MakeCylinder
 
+def total_volume(wp):
+    return sum(s.Volume() for s in wp.solids().vals()) if wp.objects else 0.0
+
 def _apply_op(model, payload):
     op_type = payload['type']
     params = payload.get('params', {})
@@ -35,7 +37,7 @@ def _apply_op(model, payload):
 
     def make_tool(tool_type, tool_params):
         loc = tool_params.get('origin', [0.0, 0.0, 0.0])
-        axis = tool_params.get('axis', [0.0, 1.0, 0.0])
+        axis = tool_params.get('axis', [0.0, 0.0, 1.0])
         plane = cq.Plane(origin=cq.Vector(*loc), normal=cq.Vector(*axis))
 
         if tool_type == 'box':
@@ -65,7 +67,7 @@ def _apply_op(model, payload):
         width = float(params.get('width', 10.0))
         height = float(params.get('height', 10.0))
         loc = params.get('origin', [0.0, 0.0, 0.0])
-        axis = params.get('axis', [0.0, 1.0, 0.0])
+        axis = params.get('axis', [0.0, 0.0, 1.0])
         plane = cq.Plane(origin=cq.Vector(*loc), normal=cq.Vector(*axis))
         primitive = cq.Workplane(plane).box(length, width, height, centered=(True, True, False))
         return append_to_model(model, primitive)
@@ -74,7 +76,7 @@ def _apply_op(model, payload):
         radius = float(params.get('radius', 5.0))
         height = float(params.get('height', 10.0))
         loc = params.get('origin', [0.0, 0.0, 0.0])
-        axis = params.get('axis', [0.0, 1.0, 0.0])
+        axis = params.get('axis', [0.0, 0.0, 1.0])
         plane = cq.Plane(origin=cq.Vector(*loc), normal=cq.Vector(*axis))
         primitive = cq.Workplane(plane).circle(radius).extrude(height)
         return append_to_model(model, primitive)
@@ -84,7 +86,7 @@ def _apply_op(model, payload):
         top_r = float(params.get('top_radius', 0.0))
         height = float(params.get('height', 10.0))
         loc = params.get('origin', [0.0, 0.0, 0.0])
-        axis = params.get('axis', [0.0, 1.0, 0.0])
+        axis = params.get('axis', [0.0, 0.0, 1.0])
         plane = cq.Plane(origin=cq.Vector(*loc), normal=cq.Vector(*axis))
         tip = max(top_r, 0.001)
         primitive = cq.Workplane(plane).circle(base_r).workplane(offset=height).circle(tip).loft()
@@ -93,7 +95,7 @@ def _apply_op(model, payload):
     elif op_type == 'create_sphere':
         radius = float(params.get('radius', 5.0))
         loc = params.get('origin', [0.0, 0.0, 0.0])
-        axis = params.get('axis', [0.0, 1.0, 0.0])
+        axis = params.get('axis', [0.0, 0.0, 1.0])
         plane = cq.Plane(origin=cq.Vector(*loc), normal=cq.Vector(*axis))
         primitive = cq.Workplane(plane).sphere(radius)
         return append_to_model(model, primitive)
@@ -127,6 +129,7 @@ def _apply_op(model, payload):
         base_origin = tool_params.get('origin', [0.0, 0.0, 0.0])
 
         result = model
+        idle = []
         for i in range(count):
             origin = list(base_origin)
 
@@ -146,7 +149,7 @@ def _apply_op(model, payload):
 
             elif pattern == 'circular':
                 circular_cfg = payload.get('circular', {})
-                center = circular_cfg.get('center', [0.0, base_origin[1], 0.0])
+                center = circular_cfg.get('center', [0.0, 0.0, base_origin[2]])
                 radius = float(circular_cfg.get('radius', 0.0))
                 start_deg = float(circular_cfg.get('start_angle_deg', 0.0))
                 if 'angle_step_deg' in circular_cfg:
@@ -155,12 +158,12 @@ def _apply_op(model, payload):
                     sweep = float(circular_cfg.get('sweep_deg', 360.0))
                     step_deg = (sweep / count) if count > 0 else 0.0
 
+                # The circle lies in the plane perpendicular to "axis" (Z by default).
                 angle = math.radians(start_deg + i * step_deg)
-                origin = [
-                    float(center[0]) + radius * math.cos(angle),
-                    float(center[1]) if len(center) > 1 else base_origin[1],
-                    float(center[2]) + radius * math.sin(angle),
-                ]
+                ring = cq.Plane(origin=cq.Vector(*center),
+                                normal=cq.Vector(*circular_cfg.get('axis', [0.0, 0.0, 1.0])))
+                origin = list(ring.toWorldCoords(
+                    (radius * math.cos(angle), radius * math.sin(angle), 0.0)).toTuple())
 
             elif pattern == 'parabolic':
                 para_cfg = payload.get('parabolic', {})
@@ -182,6 +185,7 @@ def _apply_op(model, payload):
             inst_params = dict(tool_params)
             inst_params['origin'] = origin
             tool = make_tool(tool_type, inst_params)
+            before = total_volume(result)
 
             if action == 'cut':
                 result = result.cut(tool)
@@ -194,7 +198,12 @@ def _apply_op(model, payload):
                 result = result.intersect(tool)
             else:
                 raise ValueError(f"Unsupported loop action: {action}")
+            if count > 1 and abs(total_volume(result) - before) <= 1e-6 * max(before, 1.0):
+                idle.append(str([round(float(v), 3) for v in origin]))
 
+        if idle:
+            print(f"NO EFFECT: {len(idle)} of the {count} copies in a {pattern} pattern change nothing; "
+                  f"they are at {', '.join(idle[:4])}, probably outside the part.")
         return result
 
     # Modifiers
@@ -225,7 +234,7 @@ def main():
         if step_in and os.path.exists(step_in) and os.path.getsize(step_in) > 0:
             model = cq.importers.importStep(step_in)
         else:
-            model = cq.Workplane("XZ")
+            model = cq.Workplane("XY")
             
         sequence = p.get('sequence')
         if sequence is None:
@@ -237,9 +246,17 @@ def main():
         if not isinstance(sequence, list) or len(sequence) == 0:
             raise ValueError('Expected non-empty operation sequence.')
 
+        # A cut into empty space is valid geometry, so report it explicitly.
+        effects = {'boolean_cut': 'removes no material', 'boolean_union': 'adds no material',
+                   'boolean_intersect': 'changes nothing', 'loop_pattern': 'changes nothing',
+                   'fillet_edges': 'changes nothing', 'chamfer_edges': 'changes nothing'}
         result = model
-        for op in sequence:
+        for number, op in enumerate(sequence, 1):
+            before = total_volume(result)
             result = _apply_op(result, op)
+            if op['type'] in effects and abs(total_volume(result) - before) <= 1e-6 * max(before, 1.0):
+                print(f"NO EFFECT: Step {number} ({op['type']}) {effects[op['type']]}; "
+                      "it is probably in the wrong place.")
             
         # Export
         if len(result.objects) == 0:
@@ -263,62 +280,14 @@ class BRepEngine:
     def __init__(self, timeout: int = 120):
         self.timeout = timeout
         config.STEP_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-        self.per_step_export = bool(getattr(config, 'BREP_PER_STEP_EXPORT', False))
 
     def execute_sequence(self, operations: List[Dict[str, Any]], start_step_path: str = None) -> List[Dict[str, Any]]:
         """
-        Executes a sequence of B-Rep operations iteratively.
-        Returns a list of outputs, tracking the step file for each state.
-        Throws BRepEngineError if a step fails.
+        Run the full operation sequence inside a single isolated worker process
+        and export STEP exactly once. Raises BRepEngineError if a step fails.
         """
         logger.info(f"Starting execution of {len(operations)} B-Rep operations.")
 
-        if not self.per_step_export:
-            return self._execute_sequence_batched(operations, start_step_path)
-        
-        current_step_path = start_step_path
-        history = []
-        
-        for idx, op in enumerate(operations):
-            op_id = op.get('step_id', idx + 1)
-            op_type = op.get('type')
-            logger.info(f"Executing step {op_id}: {op_type}")
-            
-            out_filename = f"brep_gen_{uuid.uuid4().hex[:8]}.step"
-            out_path = config.STEP_OUTPUT_DIR / out_filename
-            
-            try:
-                self._run_isolated_op(op, current_step_path, str(out_path))
-                current_step_path = str(out_path)
-                
-                # Analyze Bounding Box as a quick sanity check
-                bbox = self._get_bounding_box(current_step_path)
-                
-                history.append({
-                    'step_id': op_id,
-                    'status': 'success',
-                    'step_file': current_step_path,
-                    'step_url': f'/outputs/step/{out_filename}',
-                    'bounding_box': bbox,
-                    'operation': op
-                })
-            except Exception as e:
-                logger.error(f"Step {op_id} failed: {str(e)}")
-                history.append({
-                    'step_id': op_id,
-                    'status': 'error',
-                    'error': str(e),
-                    'operation': op
-                })
-                raise BRepEngineError(f"Step {op_id} failed: {str(e)}")
-                
-        return history
-
-    def _execute_sequence_batched(self, operations: List[Dict[str, Any]], start_step_path: str = None) -> List[Dict[str, Any]]:
-        """
-        Fast path: run the full operation sequence inside a single isolated worker
-        process and export STEP exactly once.
-        """
         if not operations:
             return []
 
@@ -328,14 +297,14 @@ class BRepEngine:
         logger.info(
             f"Executing batched sequence in one worker ({len(operations)} ops, single STEP export)."
         )
-        self._run_isolated_batch(operations, start_step_path, str(out_path))
+        ineffective = self._run_isolated_batch(operations, start_step_path, str(out_path))
         try:
-            check_step(out_path)
+            geometry = check_step(out_path)
         except GeometryError as e:
             out_path.unlink(missing_ok=True)
             raise BRepEngineError(f"Generated geometry is unusable: {e}")
 
-        bbox = self._get_bounding_box(str(out_path))
+        bbox = dict(zip(('x_len', 'y_len', 'z_len'), geometry['bbox_mm']))
         final_step_path = str(out_path)
         final_step_url = f'/outputs/step/{out_filename}'
 
@@ -351,39 +320,11 @@ class BRepEngine:
                 'operation': op,
             })
 
+        history[-1].update(geometry=geometry, ineffective=ineffective)
         return history
 
-    def _run_isolated_op(self, op: dict, step_in: str, step_out: str):
-        params = {
-            'type': op.get('type'),
-            'params': op.get('params', {}),
-            'tool': op.get('tool', {}),
-            'step_in': step_in,
-            'step_out': step_out
-        }
-        
-        params_json = json.dumps(params)
-        
-        try:
-            proc = subprocess.run(
-                [sys.executable, '-c', _BREP_WORKER_SCRIPT, params_json],
-                timeout=self.timeout,
-                capture_output=True,
-                text=True
-            )
-        except subprocess.TimeoutExpired:
-            raise BRepEngineError(f"Operation timed out after {self.timeout}s.")
-            
-        if proc.returncode != 0 and 'SUCCESS' not in proc.stdout:
-            stderr = proc.stderr.strip()
-            if not stderr:
-                stderr = proc.stdout.strip()
-            raise BRepEngineError(f"OCC Crash/Error: {stderr}")
-
-        if not os.path.exists(step_out) or os.path.getsize(step_out) == 0:
-            raise BRepEngineError("Subprocess succeeded but output STEP is missing or empty.")
-
-    def _run_isolated_batch(self, operations: List[Dict[str, Any]], step_in: str, step_out: str):
+    def _run_isolated_batch(self, operations: List[Dict[str, Any]], step_in: str, step_out: str) -> List[str]:
+        """Run the worker; returns descriptions of steps that changed nothing."""
         params = {
             'sequence': operations,
             'step_in': step_in,
@@ -409,15 +350,7 @@ class BRepEngine:
         if not os.path.exists(step_out) or os.path.getsize(step_out) == 0:
             raise BRepEngineError("Batched subprocess succeeded but output STEP is missing or empty.")
 
-    def _get_bounding_box(self, step_path: str) -> dict:
-        import cadquery as cq
-        try:
-            model = cq.importers.importStep(step_path)
-            bb = model.val().BoundingBox()
-            return {
-                'x_len': round(float(bb.xlen), 3),
-                'y_len': round(float(bb.ylen), 3),
-                'z_len': round(float(bb.zlen), 3)
-            }
-        except:
-            return {}
+        return [
+            line[len("NO EFFECT: "):] for line in proc.stdout.splitlines()
+            if line.startswith("NO EFFECT: ")
+        ]
